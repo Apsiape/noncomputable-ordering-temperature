@@ -1,0 +1,207 @@
+\section{The wall gas with arbitrary boundary conditions}\label{gas}
+
+A placement has two relevant sets of sites. Its wall carries the small factor that pays for the placement. Its whole box determines whether the interior may be summed without additional conditions. The two sets play different roles when the domain has holes. In this appendix and in \app{processor}, the gas decay constant denoted by \(a\) in activity bounds is independent of the left endpoint of the temperature window.
+
+\subsection{Hypotheses and geometry}
+
+In this part use a finite list of local stochastic tables, one per output register, as in \sect{factors}. All randomizers for these tables are independent. The parent graph has bounded steps in physical coordinates and strictly increasing integral height (linear form plus bounded register offsets). After a unimodular change and fixed shifts of the registers it has bounded time lag and speed. Let \(P_x\) be the product of the native output probabilities at site \(x\), allowing earlier registers at the same site among the parents. Here and below the underlying letter includes all visible registers. The blank letter \(o\) is fixed. The tables are rational polynomials in \(p=(1+e^\beta)^{-1}\), strictly positive throughout \([0,1]\) in this variable, uniform at \(p=1/2\). In particular \(P_x\ge\kappa>0\).
+
+Call pinning any predetermined subset of the individual outputs to the corresponding components of \(o\) a blank erasure. Use these two hypotheses.
+
+\begin{itemize}
+\item At a warm parameter there is fixed-pair forgetting in the native forward coupling, faster than any inverse power of height, uniformly in the blank erasures. Both initial words are fixed before the draws. It suffices to have this for whole-site erasures if changing just a bounded number of partially erased sites at a time in the cap argument is avoided as explained below.
+
+\item At a cold parameter there is a forward blank history for any set of whole-site erasures, obtained from the blank past, equivariant jointly with the erasure set and independent driving field. The limit on each finite test set is in probability, uniformly in the erasure set. A finite change of the erasure set and/or resampling a finite set of driving variables changes only finitely many outputs almost surely. For the assertion with changed erasures the two sets may be fixed before drawing the driving field.
+
+\end{itemize}
+
+The pressures below require neither forgetting assumption. The erasure hypothesis at a warm parameter will only be used for whole sites. Arbitrary deterministic exterior words are allowed in all finite Gibbs tests.
+
+Consider a list of axis-parallel lattice box shapes indexed by \(j\), with one translate per lattice point per shape. Write \(C\) for a placement, \(V_C\) for its full volume, \(\partial C\) for its inside wall of constant thickness \(w\) and \(S_C=|\partial C|\). Use \(w\) larger than four times all dependency distances plus ten. All sides are larger than \(4w\). Allow the first shape to be as large as desired. In the application the sizes strictly increase, \(S_{j+1}/S_j\to\infty\), and \(V_j\le S_j^2\). Distinct placements are incompatible precisely when their walls intersect. Disjoint walls give disjoint boxes or strict containment inside the open interior, by connectedness and separation in the nearest-neighbour lattice. In particular a chain of inclusions has a largest member in any finite family.
+
+Assume a finite alphabet of active tiles with edge ports. Each port carries zero or a color, opposite ports have to match, and all nonzero connections of a finite component give exactly a wall of the above sort. Unused ports are zero, so disjoint wall components can always be juxtaposed. A tile may have finitely many tracks. The following is the meaning of the patterns on a wall.
+
+\begin{enumerate}
+\item When it is used, its sites have fixed prescribed outputs, blank on the external part, with possible nonblank initial data on an inside face. No outside table sees these data. There are no dependencies from outside to inside. Outside, the whole box acts exactly as a blank erasure.
+
+\item A terminal factor \(f_C\) reads some inside outputs next to the wall. It lies in \([2^{-n_C},1]\). In the application \(n_C\) tests each pay 1 on success and \(1/2\) on failure. The tests are deterministic given the outputs. The tile product on the wall, summed over its allowed internal markings, is exactly the point mass on its prescription times \(f_C\). This is a pointwise identity for every interior word. At each active site the tile factor \(G_t\) is a bounded nonnegative rational local function. When checking a configuration, an incorrect marking may have factor zero.
+
+\item A terminal test using data just inside the wall must be interpreted with the actual prescriptions on any enclosed walls. In particular a test reading the very next row sees only a blank there if an inner box touches it by its outer face. Thus in the presence of enclosed boxes, the terminal factor can be evaluated with their maximal boxes erased. All such reads have range less than \(w/2\).
+
+\end{enumerate}
+
+The construction of the tiles is separate. The phrase ``inside'' means the sites after removal of the wall.
+
+\subsection{Finite positive implementation}
+
+Give each undirected lattice edge an independent uniform auxiliary letter in a fixed finite binary vector group. Put the letter at the positive edge's starting site. Use a different real character for every port color, with zero represented by the trivial character. The local weight before realizing integer energies is
+\[
+W_x=P_x+\eta\sum_{t}G_t\prod_{e\ni x}\chi_{t,e}(b_e),
+\qquad \eta=\lambda(1-2p)^2 .
+\]
+Here \(\lambda>0\) is a sufficiently small rational, the same at every site. Write \(K\) for a constant larger than \(\kappa^{-1}\sum_t\|G_t\|_\infty+2\). We can impose arbitrarily small upper bounds on \(\lambda K\). In particular \(W_x\ge P_x/2\) for all words and all \(p\in[0,1]\), and \(W_x\) is the same constant for every word at \(p=1/2\). All edge averages are with respect to uniform probability. Summing over them with counting measure simply adds a constant to the pressure. Expanding selected sites and averaging gives precisely matching of ports by orthogonality. With only free edges every finite component is closed. A selected site costs the additional factor \(\eta\).
+
+The label argument of \sect{factors} also works for this nonstochastic weight. For large common \(m\) the Bernstein coefficients of every \(W_x\) are positive. For a fixed monomial of degree \(k\) they are \((i)_k/(m)_k\), uniformly within \(O_k(1/m)\) of \((i/m)^k\) for \(0\le i\le m\), and the tables have a common positive minimum. Clearing denominators gives
+\[
+W_x=\frac{\sum_{i=0}^m a_i e^{-i\beta}}{C_0(1+e^{-\beta})^m}
+\]
+with integer multiplicities and the same positive integer \(C_0\). The sum of multiplicities is word-independent by the value at \(p=1/2\). Assign precisely this many private states at \(x\), with energy \(i\) on the corresponding consecutive sublist for the observed word. Each site has just one translated finite table, and all energies are finite. This adds only a known analytic function to the pressure. To project DLR equations sum the private letters at all factors touched by a finite change, conditioning on other visible letters.
+
+To lift, insert independent letters drawn with conditional weights \(e^{-i\beta}\) on the specified sublists. The local denominators cancel in the finite-change odds. In a fixed-boundary estimate condition on an inside collar wider than the range after summing the interior private letters, apply the visible estimate in the remainder and average. For tests of private letters add their finite neighbourhoods to the visible test. These operations also preserve exterior-tail triviality, by independent finite-range sampling.
+
+\subsection{An exact scalar gas}
+
+In a finite box take native factors for its own sites with fixed exterior parents and free auxiliary edges, omitting any exterior-child likelihood. Chronological summation gives 1 for the unmodified factors, including with any fixed subset of sites blanked. After the character expansion, distinct maximal walls have independent interiors. Their outsides are just the directed system with their full boxes blanked. In an interior \(I_C\) let \(Z_C\) denote the untested sum over all strictly enclosed walls, with native boundary given by the prescription of \(C\). Let \(Z_C^f\) denote the same sum with its terminal factor inserted. Inductively define
+\[
+R_C= Z_C^f/Z_C,\qquad z_C=\eta^{S_C}R_C,\qquad
+2^{-n_C}\le R_C\le1.                       \tag{W1}
+\]
+Translations have the same values. Only smaller shapes occur in these sums. The untested partition in any such domain is the independent-set polynomial \(\Xi\) of the wall intersection graph, with these activities. Indeed group configurations by their maximal walls. Each maximal wall contributes \(\eta^{S_C} Z_C^f=z_C Z_C\). Its untested interior \(Z_C\) is the independent-set sum on all placements in its open interior by induction.
+
+This proves the identity, including independence from the prescribed native entrance. It gives an exact sampling prescription for the visible outputs. Sample the scalar gas, keep its maximal boxes, fill their exteriors by native dynamics with those boxes blanked, and independently fill their interiors by the finite tested laws including the prescribed walls. The smaller gas boxes within a maximal box have served only to give \(Z_C\) and are discarded in this prescription.
+
+The same decomposition works with an exterior likelihood on native outputs and fixed exterior native parents, if the walls under consideration are wholly inside the region free from this likelihood. The only change to the scalar gas is a multiplicative weight
+\[
+H(\mathcal B)=\mathbb E_{\mathcal B} h ,
+\tag{W2}
+\]
+where \(\mathcal B\) is the union of the maximal boxes, the expectation is native forward sampling with this blank set and the given parents, and \(h\) is the exterior likelihood. This is because the exterior observes only blank outputs at a wall. This version allows arbitrary shapes of the set available for placements, provided all interiors are free of external conditions and every eligible wall admits the full list of its contained walls. In a punctured domain \S D.5 first conditions on the occupied boxes that meet obstructions. It applies this decomposition to the entire remaining clean list. The extra likelihood there is unchanged by blanking a selected clean box because its only possible reads in that box see the blank outer layer.
+
+By finite range and positive bounded weights, the log partition at fixed real parameter in a cube changes by \(O(|\mathrm{boundary}|)\) on changing exterior words or adding or dropping its boundary factors. The same applies to the auxiliary edge convention, which can be implemented by adding a collar. Thus the thermodynamic pressure differs from the limiting scalar gas pressure only by the analytic factors described in \S D.2 and the edge counting constant.
+
+\subsection{Dilute gas estimates}
+
+Here are elementary estimates also fixing the complex bounds used later. They apply to any finite sublist of placements, allowing arbitrary deletions and complex activities with \(|z_C|\le e^{-a S_C}\) for a sufficiently large fixed \(a\). We can take \(a\) as large as needed by shrinking \(\lambda\). A site is in \(S_j\) translated walls of shape \(j\). In particular for a fixed wall \(C\)
+\[
+\sum_{D\sim C} S_D^m e^{-b S_D}\le S_C\sum_j S_j^{m+1}e^{-bS_j}
+\]
+for \(m=0,1,2,3\), counting the wall itself as incompatible. The right coefficient can be arbitrarily small for large \(b\).
+
+All sublist sums have an analytic logarithm equal to zero at zero activity. Deleting a single placement \(D\) costs at most \(2e^{-(a-1)S_D}\) in log modulus of change, meaning the absolute value of the change of logarithm. To prove both assertions induct on list size. The ratio on adding \(D\) is \(1+z_D Q_D\), with \(Q_D\) the quotient on deleting all its earlier neighbours. The induction and the sum bound give \(|\log Q_D|\le S_D\). Use the power series for \(\log(1+z_D Q_D)\). Thus deleting every placement meeting a region \(A\) by its wall costs at most \(c_a|A|\), with \(c_a\) arbitrarily small. The same proof applies when only a subset of the corresponding neighbours is deleted.
+
+For finitely many shapes the pressure is holomorphic and bounded on every disk on which the activities meet these bounds. Indeed the divided log sums are uniformly bounded, and tiling large cubes by smaller cubes gives an error bounded by a constant times the relative volume of a boundary strip of the fixed maximum diameter. This follows by deleting straddling placements. Equivalently use the telescoping bound above and count placements meeting the cuts. This proves locally uniform convergence. The log price of excluding all placements incompatible with a \emph{fixed} test wall also has a limit, bounded by \(c_a S_C\). For a detailed way to see locality, write the recursion for each single addition logarithm as
+\[
+L_D=\log\big(1+ z_D\exp(-\textstyle\sum_{E} L_E)\big).
+\]
+The sum is over ordered neighbours in the smaller list, with the appropriate intermediate lists as they are removed. Choose the same ordering on common neighbours. At every node \(|L_D|\le 2e^{-(a-1)S_D}\). In this polydisk each partial derivative in the displayed map has modulus at most \(2e^{-(a-1)S_D}\). For two lists identical to graph distance \(m\) of the root, truncate the common recursion tree at that depth. Sum derivatives along paths, bounding the leaf difference by \(4e^{-(a-1)S_{\rm leaf}}\). The preceding neighbour sum, with one size factor passed to the previous vertex, yields exponential decay in \(m\). This proves convergence on finite-range exhaustions. All logarithms are the indicated branches. The count and insertion arguments are valid as well for a gas with one missing shape.
+
+At real activities the conditional occupation probability of a free placement is \(z_C/(1+z_C)\) if allowed, zero if blocked. We give details of the comparison bound we use. Couple two finite laws by shared uniform single-site heat bath updates at a uniformly chosen placement and take a stationary coupling (a Cesàro limit starting with the given marginals suffices). Denote disagreement probabilities by \(d_C\). If the second law's conditional probability at a common configuration differs from the ordinary rule by at most \(b_C\), then
+\[
+d_C\le b_C+ e^{-aS_C}\sum_{D\sim C} d_D.          \tag{W3}
+\]
+One may take \(b_C\) to be an expected conditional error in that second law, by comparing first with the ordinary rule on its actual neighbours. Missing placements are treated as identically empty, with direct disagreement at most \(e^{-aS_C}\) if they occur only in the ordinary system. At any placements with a separate marginal bound one may stop the iteration and use the sum of the two marginal bounds. These arguments also compare infinite-volume laws by conditioning outside a finite list, then increasing it. For ordinary gases exterior blocking causes no greater marginal probability than \(e^{-aS_C}\).
+
+For explicit spatial decay iterate along incompatible chains, allowing repeated labels and bounding remainders by the marginal bounds. A chain reaching distance \(l\) from its starting wall has \(\sum S_D\ge l/c\), since wall diameters are at most \(c S_D\). Starting with an enclosing box containing a specified point costs also at most its diameter to get to the wall. There are at most \(V_j\) choices for an initial box of shape \(j\) containing a given point. With bounds \(C(1+S_D)^k e^{-b S_D}\) at the last step, for \(b\) large and \(k\) fixed, reserve half the exponents for distances. Summing the rest by the neighbour estimate gives a convergent geometric series in chain length and a finite initial sum.
+
+This proves an exponential bound, also when the last error contains a factor \(e^{-c l'}\) with \(l'\) the remaining distance. It proves existence and uniqueness of the infinite ordinary gas by finite exhaustion (tightness is immediate and dependence on omitted long neighbours has a summable tail). An enclosing family is finite almost surely by the same first moment estimate. All these bounds apply equally to the gas with a fixed finite collection of permitted shapes or the full list.
+
+\subsection{Visible boundary law and exponential weak mixing}
+
+A one-site hole is enough to explain the difficulty with the boundary. A wall may close around that hole while staying far from the boundary collar. The fixed spin still changes the law inside the wall. We therefore bound the probability of such a placement before summing any interior that could contain a hole. The final coupling must work for the joint window \(F\).
+
+We first describe precisely the finite-volume comparison for erasures. Use Theorem~\ref{pair} with identical deterministic blank sites in both runs. Here are the needed details to include this extension. Group the last lag-many rows in spatial cells of side \(B\) of order slab height \(H\), larger than four cone widths. At the terminal interface of a slab compare the updates of three fixed entrance words on the same seeds. The probability of any mismatch in a cell is at most \(\epsilon=O(B^{d-1})\max_{H-O(1)\le s\le H} q(s)\) by two pair comparisons, uniformly in the erasures.
+
+Here \(q\) is the fixed-pair single-register error. Disjoint enlarged cells use disjoint seeds. Choose \(H\) once so \(\epsilon\) is sufficiently small. A union over chains of neighbouring cells gives exponential forward forgetting. Erased outputs have independent dummy seeds. All legal future words obey the same deterministic restrictions regardless of a nonerased root value. The ratio of future partition functions for interfaces differing at \(k\) coordinates is at most \(e^{c_0 k}\) by changing the bounded number of incident positive factors per difference. Deterministic blank factors do not change.
+
+In the proof of Theorem~\ref{pair}, keep the same erasures also in the third history. Conditional on the spliced seeds, the unused seeds still have their original law, including the dummy seeds. The entire prefix estimate therefore holds uniformly. The one-register conditional differs from its native kernel by \(O(e^{-cn})\) after \(n\) full slabs.
+
+Because the test cone lies inside the domain, the estimate holds with arbitrary positive exterior likelihoods supported outside a distance \(l\) by conditioning on the exterior of a smaller cone, with error \(O(e^{-c l})\). Chronological sampling after any earlier reveals has the same root estimate since no earlier reveal lies in the test cone. Successively couple to independent native maps, using the conditional coupling of the true letter given a map outcome on the actual parents. The maps remain independent. Union over a backward cone of depth a small fixed multiple of \(l\) costs only a polynomial factor. Coupling from its bottom uses exponential forward forgetting from the two entrances independent of its seeds.
+
+For multiple targets use common maps, a common earlier start for the reference trajectory and a union bound. This proves the window estimate with linear prefactor in its size. If the erasure sets to be compared agree only on these cones the same proof works. For the ratio on adding one whole erased site to (W2), the ratio equals the conditional expectation under the old capped law of \(1_{\{\sigma_x=o\}}/P_x\). Under uncapped chronological conditionals this product of register ratios has expectation 1 by successive conditioning in reverse order. Under the capped law each step incurs \(O(e^{-c l})\) error on the corresponding register, with boundedly many factors and \(P_x\ge\kappa\). Hence
+\[
+|\Delta\log H|\le C e^{-c l}                         \tag{W4}
+\]
+for a site at distance \(l\) from all exterior tests and domain boundaries. For small \(l\) this bound is only needed when the likelihood is a product of uniformly bounded positive local factors with bounded incidences, in which case the finite-change ratio gives a constant. No intermediate partially erased system is necessary.
+
+Now allow fixed auxiliary edges at the actual boundary. Use the product decomposition
+\[
+W_x=(1-\delta)P_x+\delta W_x^+,\qquad
+W_x^+=P_x+(\eta/\delta)\sum_t G_t\prod_e\chi_{t,e}.
+\]
+Choose \(\delta\) small, then \(\lambda\) small enough that \(P_x/2\le W_x^+\le 2P_x\). Conditional on spins and edges the choices are independent, with second-choice probability at most \(3\delta\). Thus one can reveal the connected second-choice clusters from a fixed-width boundary collar with connectivity radius \(R_0\) larger than every relevant incidence distance, smaller than the wall thickness. Reveal the collar itself and test all as yet untested sites at distance at most \(R_0\) from each reached second choice. Stop through any first choice.
+
+The revealed set is attached to the collar by paths of steps at most \(R_0\). The chance to reach a point distance \(l\) from it is at most \(C e^{-c l}\) by summing paths back from that point for small \(\delta\). A finite collar includes all factors controlled by fixed exterior letters and all exterior factors still touching unknown sites. Equivalently leave that collar unexpanded as a positive likelihood and start the exploration on its whole inner neighbourhood. Use radius \(R_0\) also for adjacency to this initial set.
+
+\textbf{1. Locate the obstructions.} Fix the exterior native letters and condition only on the choices inspected by the exploration. The stopping rule has inspected no other choices, so the uninspected sites retain \(W_x\). The separating layer of first choices leaves all edges of their active terms free of the fixed edges and the reached second choices. Restore \(P_x\) at each revealed site, dividing the corresponding weight by it. Average the reached factors and the collar factors over their own auxiliary edges. Up to constants this gives a positive native likelihood \(h_0\). Average the remaining free edges as in \S D.2. The resulting expansion over eligible walls has nonnegative terms.
+
+Let \(R\) contain \(\Lambda^c\), the collar, the revealed sites and the support of \(h_0\), with the fixed incidence buffer needed for these reads. The exploration bound still holds after this bounded enlargement. An eligible placement is \textbf{exceptional} if its full box \(C\) meets \(R\), and \textbf{clean} otherwise. Every box inside a clean box is clean. A closed wall can surround a hole even when the exploration has never crossed that wall. We have made no assertion about the interior of an exceptional box.
+
+\textbf{2. Reveal occupied exceptional placements before reducing to a scalar gas.} For any eligible \(C\), conditional on the exploration, its probability of selection in the original expansion is at most
+\[
+(\eta/\kappa)^{S_C}.
+\]
+Fix the native letters. Remove the selection of this particular wall, retaining all other selections and restoring its native factors. The summed prescription times terminal test is at most one and the restored product is at least \(\kappa^{S_C}\). Every other weight and test sees the same letters. Removal is injective for this specified \(C\), so summing proves the bound even when its interior contains exterior data.
+
+For \(x\) at depth \(D=\operatorname{dist}(x,\Lambda^c)\), take \(L=\lfloor D/4\rfloor\). The chance that \(B(x,L)\) meets \(R\) is \(O(e^{-cD})\) by summing the exploration estimate over the polynomially many sites of that ball. When the ball misses \(R\), any exceptional box reaching \(B(x,L/2)\) has diameter at least \(L/2\). The conditional probability that one is selected is bounded by
+\[
+|B(x,L/2)|\sum_{j:\,\operatorname{diam}(C_j)\ge L/2}
+V_j(\eta/\kappa)^{S_j}=O(e^{-c'L}).
+\]
+Here \(C_j\) is a representative of shape \(j\), there are at most \(V_j\) translates through a site, \(V_j\le S_j^2\), and the diameter is \(O(S_j)\). We use the smallness of \(\lambda\) from \S D.2--D.4. Bounded depths are absorbed into the prefactor.
+
+\textbf{3. Condition on the exact family \(\mathcal D\) of selected exceptional placements.} Delete all other exceptional placements and all clean placements incompatible with \(\mathcal D\). A remaining box cannot enclose a member of \(\mathcal D\), since it would then meet \(R\). By the disjointness or containment property of \S D.1, no fixed wall can cross into its interior. It can itself lie inside a fixed wall. All strictly interior placements remain eligible and compatible with the fixed family, and its interior contains no original obstruction. Thus each remaining box has its complete interior list.
+
+Restore the native factors on the fixed walls. Apart from a constant independent of the remaining choices, the likelihood becomes
+\[
+h_{\mathcal D}(\sigma)=h_0(\sigma)
+\prod_{C\in\mathcal D}
+\frac{\mathbf 1_{\{\sigma_{\partial C}=\text{prescription of } C\}}\,
+f_C(\sigma)}
+{\prod_{u\in\partial C} P_u(\sigma)} .
+\]
+The extra support lies in a fixed neighbourhood of the fixed walls. Any read into a selected clean box from outside sees only the blank outer layer, by the thickness and incidence bounds. This holds for the parent reads in the denominator and the terminal tests in the numerator. The likelihood therefore has exactly the same value after blanking every maximal selected clean box. It can vanish. The normalizers for allowable blank sets are positive because the fixed prescriptions are consistent, no fixed wall is erased and the other native factors have full support. This remains true for intermediate changes far from the likelihood support. In the distant cap argument apply the uniform estimate first to \(h_{\mathcal D}+\varepsilon\), then take \(\varepsilon\downarrow0\) in the finite sums.
+
+\textbf{4. Reduce the clean list.} Group the remaining selections by maximal clean walls. By \S D.3 each such wall contributes \(\eta^{S_C}Z_C^f=z_C Z_C\) with the unrestricted \(Z_C\). Expanding just these untested \(Z_C\)'s gives the following weights on compatible scalar families \(\mathcal A\) in the remaining list,
+\[
+\left(\prod_{C\in\mathcal A}z_C\right) H_{\mathcal D}(\mathcal A),
+\qquad
+H_{\mathcal D}(\mathcal A)=
+\mathbb E_{\text{native, blanks on }\bigcup_{C\in\mathcal A} C}
+h_{\mathcal D}.
+\]
+Unselected exceptional placements impose no additional factor. Their omission is already the native term of the expansion. Discard the auxiliary scalar descendants of maximal clean walls when filling their interiors with the usual finite tested laws. Outside these boxes use the native law with the displayed likelihood.
+
+Conditional on \(\mathcal D\), the removal in step 2 preserves that family when applied to a maximal clean wall in the original expansion. It bounds the probability of each maximal clean wall in this scalar representation, since the grouping preserves the maximal family. For a nonmaximal scalar placement condition on the maximal family and use the ordinary interior gas bound from \S D.4. Adding the two estimates gives \(O(e^{-a'S_C})\) for each placement, with \(a'\) as large as needed by the original smallness choice. This marginal estimate allows zeros of the likelihood.
+
+\textbf{5. Couple the whole window.} Given the exploration and \(\mathcal D\), choose one stationary comparison coupling as in (W3) between this conditional scalar law and the ordinary gas. One can use finite ordinary lists exhausting all placements and containing the conditional list, treating deleted coordinates as vacant, then take a joint subsequential limit. The ordinary marginal is the same for every conditioning. The coupling is chosen before choosing any target's stopping region.
+
+Off the two exceptional events of step 2 there is a ball \(B(x,s)\), \(s\) a fixed positive fraction of \(D\) up to rounding, free of obstructions, fixed boxes and likelihood support. Shrink it to allow the fixed incidence ranges. Every placement contained in its middle half with diameter at most \(s/8\) is on the conditional list. When allowed by the other scalar placements, its odds are \(z_C\) times the quotient of the two \(H_{\mathcal D}\)'s. If already enclosed, the blank union is unchanged. Otherwise add only the newly blank sites, at most \(V_C\), even if some smaller boxes were already blank.
+
+For one added site \(u\), replacing its native factor by a blank point mass gives the ratio as the old capped expectation of \(\mathbf{1}_{\{\sigma_u=o\}}/P_u\). Condition out its bounded number of register factors in reverse chronological order. Each uncapped conditional gives one, and each capped error is exponentially small by the preceding cap estimate and the positive lower bound on \(P_u\). This is (W4) at large clearance. Every intermediate erasure is of a whole site. Telescoping gives
+\[
+\left|\log\frac{H_{\mathcal D}(\mathcal A\cup\{C\})}
+{H_{\mathcal D}(\mathcal A)}\right|
+\le C_1 V_C e^{-cD}.
+\]
+Since \(V_C\) here is polynomial in \(D\), the direct error in (W3) is at most \(C_2 e^{-aS_C}V_C e^{-cD}\). Stop the iteration at every other placement using the two exponential marginal bounds. Starting from a box through a point in \(B(x,s/4)\), a chain leaving the middle half or encountering a large box, including a large first box, spends total wall size at least a fixed multiple of \(D\). Reserve half the exponential cost for that distance. The remaining neighbour series and the initial sum with \(V_j\) choices converge by \S D.4. Thus the probability of any disagreement among enclosing placements at the point is exponentially small in \(D\). A polynomial union bound gives agreement throughout a smaller ball with the same type of error.
+
+Sample agreeing maximal clean boxes with identical prescriptions and tested interiors. Outside those boxes the blank sets agree locally except on the errors just bounded. Apply the common-map window comparison preceding (W4) away from \(h_{\mathcal D}\) with that local agreement. In the same coupling use each target's own stopping region and the same native maps for every target. After averaging the conditioning and summing the individual error probabilities, the native window error is at most
+\[
+C |F| e^{-c\,\operatorname{dist}(F,\Lambda^c)} .
+\]
+No count of boundary sites or components enters this estimate. Forget the auxiliary exploration and expansion variables before coupling the actual edge letters conditional on the native spins.
+
+Finally, conditional on native spins, the auxiliary edges themselves have uniform strong spatial mixing. Each edge conditional comes from at most two factors with \(W_x/P_x\in[1-\lambda K,1+\lambda K]\). Each of its boundedly many neighbours changes the conditional by \(O(\lambda K)\). Choose their total below \(1/2\). Coupled heat bath updates and the resulting sum over paths as in (W3) give exponential sensitivity to remote boundaries, including remote native letters. Enlarge the tested native neighbourhoods by a small fraction of their depth, then couple the edges. The polynomial volume factor is absorbed in the exponential. The private energy labels of \S D.2 obey the same conclusion. Compactness of finite-volume laws and the uniform estimate give uniqueness and the claimed arbitrary-boundary mixing.
+
+\subsection{Invariant cold state with trivial tail}
+
+Draw the full ordinary gas, use the finite sampled laws in its maximal boxes, and use the blank history on the exterior. These give the native marginal of a DLR measure. Indeed use growing finite domains with the free-edge convention of \S D.3 and blank parents. A convenient exhaustion uses boxes in tilted coordinates with lower time interface receding, and enough spatial room to contain all the backward cones over the needed time horizon for a fixed central test set. If a register is missing at the lower edge because of its bounded shift, take blank inputs there as well. Equivalently use truncated past cones with a large future part and a fixed lower interface.
+
+The convergence required here is that blank-start histories converge locally uniformly in erasures, also with the fixed finite register staggering, or with all sites below a physical initial date blank as verified for the application. One may take boxes with a flat physical initial date when using that latter version and pass first to infinite spatial width for each finite date interval.
+
+The scalar gas on compact sets converges by \S D.4, and the maximal boxes touching any such set are tight in diameter. Approximate the exterior history by a bounded past calculation uniformly in the erasures, then pass its finite set of inputs to the limit. This gives the stated marginal. Any subsequential limit of the positive spin-edge laws is DLR since a fixed finite resampling and all incident factors eventually lie inside. The conditional edge law given the native spins is unique by \S D.5, hence the resulting law is invariant.
+
+Here are details justifying tail triviality. The gas has a representation by independent randomness indexed by placements with almost surely finite response to resampling any finite list. For each placement take an independent rate-one Poisson clock extending indefinitely into the past, with independent uniforms at rings. At a ring the proposed state is occupied with probability \(z_C/(1+z_C)\), otherwise vacant. An occupied proposal is installed only in the absence of occupied neighbours. To evaluate at time zero go back to the latest ring.
+
+Only a positive proposal calls for inspection of the other placements, at their preceding rings. Inspect just the neighbours with positive proposals at those rings. The expected number of these neighbours weighted by \(S_D\) is at most \(S_C\sum_j S_j^2 e^{-a S_j}\) at a fixed prior time. More rigorously, for any path of inspections first condition on all clock times. Along the path the queried rings are strictly decreasing, so all the specified positive marks are independent, even on a revisit. The summable chain bound of \S D.4 gives almost surely finite positive trees. This also proves agreement in the limit with finite-list stationary sampling by the same clocks. The finite heat bath sampler preserves the ordinary gas and forgets the initial configuration by this inspection argument.
+
+Although a test may query infinitely many \emph{negative} answers, a changed answer can influence a remote placement only through a chain of positive proposals up to the last query in one of the two constructions. For finitely many changed clock processes, sum the probabilities of these paths in reverse spatial order from the changed finite list, omitting its last probability factor. The same symmetric neighbour bound is summable, so only finitely many time-zero decisions can change almost surely.
+
+The corresponding maximal-box union changes only by finitely many finite boxes, since each affected box is enclosed by at most finitely many others, and there are finitely many placements inside a fixed box. Attach independent random seeds per placement for the tested interior samples. Use the same independent field for the exterior native histories. By the blank-history hypothesis a finite resampling changes only finitely many native outputs almost surely. The assertions with deterministic erasure sets apply by conditioning on the gas clocks and the altered clocks before sampling the native seeds.
+
+For the auxiliary edges an identical graphical construction uses a common uniform part of mass \(1-O(\lambda K)\) in each edge conditional. A noncommon choice queries all neighbouring edges using a fresh uniform for the residual distribution. The backward inspection and forward finite-change arguments apply with bounded degree and small noncommon mass. A finite change of the native spins affects a finite set of conditional tables. In the comparison, stop the query paths on first reaching this set. The same summable path bound gives finite response. Independent finite-range private-label sampling preserves the property.
+
+Consequently every exterior-tail event is invariant almost surely under resampling any finite collection of the independent inputs. The conditional variance given the complementary inputs is zero, so the independent tail law gives probability zero or one. A DLR law with trivial exterior tail is extremal among all DLR laws. Indeed in a convex decomposition each component's bounded density is measurable outside each finite set, by equality of the finite conditional laws, hence constant by reverse martingale convergence.
+
+This also proves purity of products on disjoint registers and of independent translated copies on parallel affine sublattices when the factors have this independent-input property. More generally for countably many independent pure DLR factors, triviality follows by conditioning on all but one factor in turn, using the tail law in that factor and then the independent tail law.
+

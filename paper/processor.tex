@@ -1,0 +1,216 @@
+\section{Long measurements inside a wall}\label{processor}
+
+\subsection{A timer with a fixed location}
+
+The ordinary schedule of \S C.1--C.5 provides the packets, binary gates and transfer through a single cluster. Here we need the same schedule under blank erasures. The second kind of session now implements repeated sampling, with no order register.
+
+For the pressure factor use the wall versions of \texttt{rule.py}, \texttt{compiler\_vm.py} and the template and row functions of \texttt{printer.py}. These finite generators use mathematical integers of unbounded size. Generate the instruction string from this source. Its ordinary session uses the two input checks of \S C.1.2 with the local payload width \(P=\operatorname{plen}(z)=1024z^2\). Use their design constants and the configuration of \app{machine} with \(I=[a,b]\), the same approximation tape for \(T\) as in \S C.6.1, and initial plateau of length 1. Fix rational \(0<\ell<\min_I (1-2p)^2/2\) and \(d_c\) an integer greater than \(64/\ell^2\). Take the rank shift \(n_0\) sufficiently large as below. For each native public or binary gate update use the independent uniform replacement probability
+\[
+u_0=\delta+(1-\delta)[4p(1-p)]^{b_u},\quad
+\delta=2^{-n_0^{11}},
+\]
+choosing integer \(b_u\) to bound the second term by \(\delta\) on \(I\). The seven emitter pairs at each site are independent with probabilities
+\[
+\Pr(S=s,M=m)=(1+sm\lambda_0(2x-1))/4,\qquad
+\lambda_0=(1-2p)^2/2,
+\]
+in treatments \(p,0,1,1,0,0,0\). All native factors are strictly positive polynomial tables uniform at \(p=1/2\). At an erased site the public letter is zero and all private components are set to common constants across panels. One may choose the plus sign for every emitter and bit zero for every gate. The DAG uses public updates from the previous native date, then emitters, then private gates with strictly increasing oriented coordinate in each of the two planes. Use the primitive height \(C_t t+C_s(s_1+s_2)\) with phase shifts as in \S C.7.2, choosing \(C_s\) bigger than the phase span and \(C_t\) coprime to it and bigger than \(2RC_s\) plus the span. There are 24 spatial directions and one native date.
+
+The ordinary word width at rank \(i\), \(n=n_0+i,\ z=n^4\log_2 U\), is now
+\[
+P=1024 z^2,\qquad w_i=P+124z+16 .
+\]
+A zero word is absent and word 1 cannot start anything. Replace the entire second kind of session by a bounded timer at a \emph{single} rank site. The four logical fields in the payload are role, time, threshold numerator, and sum. With \(a=z^2,\ Q=2^a\) use
+\[
+d=u+2^{10}(t+Qq+Q^2 s),\quad 0\le u\le576,\quad t,q<Q,\quad s<Q^2 .
+\]
+Here \(q/Q\) denotes the dyadic called \(q\) in \app{geometry}. Choose that approximation by padding its fractional part to \(a\) bits. The time horizon at rank \(i\) is \(M_i=L_i^{100000}\). It is calculated by the finite formula in horizon. Its bit length is \(O(n^5)\) with fixed constants, so it and \(2M_i\) fit below \(Q\) for sufficiently large \(n_0\). At rank zero \(M_0=1\).
+
+A word must re-encode exactly, with second-kind header \(k=2\), header age 1, position zero, and the prescribed action. The action is zero except at times divisible by 32. At such a time it is 195 for role zero, 1 for roles 1 through 288 and 64 for the remaining roles. These are both promotions with readback, first-arm guard, and second-arm guard respectively. The former special program is unreachable. A corrupted arbitrary letter may of course project an action, as in \app{machine}.
+
+A meter transition requires its own complete old word on port zero with time less than \(M_i\). It increments time and keeps role and threshold. At times \(0\bmod 32\) require a paired reply. Each guard requires receipt 1, and the centre adds \(Q(1+Z(q/Q))\) to the sum using the first five returned sign products in order in the expression below.
+\[
+Z(v)=-[A-(1-v)L'-vH]\,(H'-L'')/4.                         \tag{F1}
+\]
+Here the five products are \(A,L',H,H',L''\). The cleared increment is an integer in \([0,2Q]\) as given by mscore with the equality bits in place of the products. No overflow is allowed. Honest counters fit since there are \(M_i/32\) trials at the large ranks used.
+
+The 576 guards are the \(17\times17\) arrays minus their centres on axes 4--5 and 6--7 around the central rank site. In each plane enumerate by increasing second coordinate then first, omitting \((0,0)\), with first plane first. A noncentral site has parent one step toward zero along the first coordinate if nonzero, otherwise along the second. Its depth is the sum of absolute coordinates. At time residue \(17-d'\), the parent of every site of depth \(d'\) requires its old child's matching meter word, with that role, the same time and threshold and zero sum.
+
+These nearest-neighbour requirements aggregate all receipts at the centre by time 17. At other steps no neighbour for that edge is required. A missing word cannot supply such a receipt. After \(M_r\) updates, the test succeeds precisely when the central rank-\(r\) ballot decodes the canonical central word with the given threshold, time \(M_r\) and sum strictly greater than \((1+L_r^{-30001})Q M_r/32\). At time zero initialize all roles at their prescribed positions with that threshold, time zero and sum zero. No other top words are initialized.
+
+The update is a rule on selected sublists of old operands in exactly the sense of \app{machine}. The first actual input of kind 2 can act only at the central port by the meter branch. A first input of kind 1 invokes the ordinary algorithm, which accepts no kind-2 operand at an ordinary site. A raw 1 is silent. No other output of kind 2 exists. In particular an ordinary start from an age-\(H_i\) terminal cannot use a meter as that terminal.
+
+The only transition \emph{into} a meter outside a fault is from the same site's older meter, not merely from a neighbouring one. The finite physical choice among proposals is the same increasing mask order. Each simulated step may be suppressed as in \app{machine}. When a required set of actual operands is available and definite and every enabled answer agrees, the definite answer is required in the strong comparison.
+
+\subsection{Transfer facts for the changed rule}
+
+Use \(K_i\) for the vector of pitches in \app{geometry}, including \(T_i\). Names and all congruences are as in \S C.1. A child registration is its space-time grid, internal addresses and ages inferred from the actual tags. Use every offset in the analysis. The read \(X_i\) of an upper word is by the ballot of 6,000 of 10,000 equal complete packets, with all chunks present in their exact terminal positions with the correct tags. The paired read also requires the return of that same sender. Definite words need 9,872 definite equal packets and definite pairs 9,744, as in \app{machine}. At the bottom read the actual physical words and actual private replies. Let \(D_0\) indicate a grouped native replacement among public or gate slots and put
+\[
+D_{i+1}(v)=\{\text{two }D_i\text{ in }v+C_d K_{i+1}
+\text{ at separation at least }A_0\text{ in }i\text{-units}\}.
+\]
+Here box notation is centred with coordinate radii as displayed. Use the constants of \app{machine} \(C_b=1000(R+10), C_d=1000 C_b, A_0=2000 C_d\). A blank erasure is always allowed as suppression in the upper comparison. It is not a replacement flag.
+
+\begin{itemize}
+\item Away from \(D_i\), every nonblank \(X_i\) is an enabled local proposal on actual old operands, allowing suppressions. For \(i>0\) it also needs the mathematical continuation in some designated ordinary room of rank \(i-1\). A claimed response is sound for its actual private data in a good transfer. The two guard rectangles permit clipping outside their band.
+
+\item A working position at rank \(i\), including a proposal, traces within \(C_bK_{i+1}\) either to a \(D_i\) or to a strictly earlier nonblank \(X_{i+1}\) of its registration. This assertion concerns ordinary work. For a meter one follows its same-site predecessor instead for at most \(M_i+1\) steps, reaching \(D_i\) or an initialization.
+
+\item For an aligned ordinary transfer, assume all child strong assertions and installation guarantees except for a cluster of diameter at most \(A_0\) in child units. Require freedom from incompatible proposals elsewhere in the work, and success of the favorable continuations of uncharged activated rooms. A proposal on definite operands with no different enabled result gives definite output. The old side operation is installed up to its child fault allowance. Valid private words and intended resets give definite returns, including valid final COPY words even if their raw prefixes were damaged.
+
+\end{itemize}
+
+Here and below a raw arbitrary nonworking bit string off the designated word formats can only be generated by a fault or supplied at an entrance. For traces involving the full causal region of an old response use that response's outgoing period. In an update it ends by the new date. Only terminal letters use the incoming period.
+
+We verify the applicability of the proof in \app{machine}. The new packet still has 64 base digits and \(63\cdot4^F+1\) evaluation entries, all doubled. \(F=50+2S\) with \(S=10000\). For large \(n_0\), \(w_{i+1}<3P\), so even the largest evaluation with its fixed additive bit cost fits. At most \(3^F\) sublists give distinct answers on the actual old words and pairs.
+
+A valid mixed packet must be one of the answers, since two degree-63 digit polynomials agree on at most 63 evaluation points unless equal. No change of geometry, port set, threshold, or branch type is used. All occurrences of width in the indexed arithmetic use plen and size. The complete program for this factor has 14,023 instructions, 2,022 registers, call depth 10 and 1,794,820 significant program bits. Its printer, initialization and interpreter use this same integer.
+
+For ordinary opcode 6 require \(1\le x\le8192\) and \(\operatorname{cmd}(2+((x-1)\ll P),z)=x-1\) before drawing. This puts every gate index in \(1,\ldots,10\) whenever a lookup is made. The artificial word uses at most \(P+13\) bits. For ordinary opcode 14 require \(x,r>0\) and \(2\le y\le16385\), so both halves of \(y-2\) are seven-bit words. The unsigned subtraction and shifted score bounds in \S C.2.3 apply unchanged. The separate meter path already requires a raw reply in \([1,16384]\) before \texttt{mscore} and requires reply 1 for a guard. Its \(q<Q\) is checked by exact re-encoding. Keep this path and the timer dispatch unchanged.
+
+All these operations fit the same polynomial estimates. The sublist check in \texttt{meter} has a fixed loop of 576 iterations, \texttt{child\_port} uses only small integers, and \texttt{horizon} loops at most \(n\) times. Every new shift count is polynomial in \(n\) and independent of an untrusted payload except for bounded bit selections. The three subtractions in the port direction calculations are on nonnegative ordered values, and the cleared score is a nonnegative increment even after its final subtraction. Oversized fields are suppressed.
+
+The word arithmetic and the branch initialization are polynomial in \(n\) at fixed design constants. The scan width \(2^n\) and \(2^{n^2}\) scans therefore suffice. The extra factor \(O(z)\) per stored word or append chain leaves the bounds \(B_i^5\) jobs per stage, \(B_i^6\) array positions per group and \(B_i^{100}\) dates per period unchanged for large \(n_0\). The threshold \(q\) is supplied at the wall, not evaluated by the processor. No alphabet-dependent estimate on a planted germ is used in this factor.
+
+More explicitly, at a chosen registration every uncharged elementary gate uses actual earlier operands with matching addresses. Losing to a different registration deletes that output. Input columns require complete packets. Any selected missing chunk loses an initialization column. A scan then loses its last control, and the next scan cannot start. An accepted append thus comes from a full calculation. Uncharged branches demand 8,000 equal complete originals per retained input, enough for 6,000 true packets even with 128 affected indices, and are supplied by definite inputs under the same losses.
+
+In each period a cluster hits at most one separated parking neighbourhood per plane and one traveling job, charged to both ends, or the synchronous ray region. A corrupted hold remains charged to its sender through all subsequent uses. The job starts, bench deliveries, terminal overwrites and ray contacts follow \S C.4.3. Failure of either input check is a serviced silence, so the old hold cannot supply a result. Projected distributor commands and genuine paired trial replies always pass. This preserves the upper implication under deletion and every definite witness needed for strong transfer, including a meter command carried by the ordinary machine.
+
+In particular different ray numbers \(a',b'\) at strides \(j,k\) in the cluster imply \(j|a'-b'|\le(S+1)A_0\), so the common inner part affects only a bounded number of receiver addresses. Those are charged as arbitrary children before reporting, exactly as in \S C.5.2. Any other such effect costs a sender. The ordinary count of at most 20 affected numbers is below 128. The only new physical case, a meter, is a single local sublist assertion, with no ordinary wires in that word.
+
+A meter claiming an ordinary position in a corrupted field is treated by the very same first-divergence accounting. Honest final chunks require both a branch and a continuation regardless of payload. Following any ordinary wire to its initial terminal gives the trace, since in a defect-free preceding period even one ending chunk needed an accepted branch with an older parent ballot. A partial start at an anomalous terminal is covered by the exceptional alternative. This uses the two-period neighbourhood in the trace. The strong induction on definite data and the grouped reporting proof are unchanged because the transfer program executes just one local step on the original sublist, and the side-action projections for the meter are exactly those already implemented.
+
+At a prescribed bottom there is one additional stopping convention. Treat earlier space-time as blank. On the aligned interfaces the initial packets are inputs, not a required result of a previous calculation. At all finer levels every prescribed nonblank is an exact ordinary terminal, so on an incompatible period crossing time zero it is unusable at any interior age. On a period ending at zero its own tag determines the next registration. A nonempty read of an initial packet uses its prescribed seats and congruences, with no other starts from those seats.
+
+This follows down to rank zero from the checked addresses in each packet. A proposal tracing to a mere initial chunk has those same congruences. These observations also prove the upper projection inductively on partial periods crossing the initial face, with earlier inputs blank and incompatible tags deleted. A calculation using an initial terminal on the correct grid uses the initial data as given. All simultaneous experiments have the same finer congruences since their spacing is divisible by both pitches.
+
+\subsection{Probability bookkeeping and erasures}
+
+The following bounds use only finite lists of witnesses. They apply in a forward simulation with fixed entrance and arbitrary fixed blank erasures. A clipped test is evaluated on its actual public instructions, with the same input-independent boundary for every panel of an arm outside the prescribed guard. Expose public controls first in native-date order.
+
+At a fixed date a trial uses only its two perpendicular planes, with just one possible common emitter. Single-arm marginals are fair at native sites. At erased sites use the same fixed constants in all treatments. All accessible emitter laws except possibly the common pair are independent of treatment. Hence the expected sign product at treatment \(x\) is \(f(0)+xg\). At an erased corner it is constant. Distinct panels have independent private draws, including deterministic constants, so
+\[
+\mathbb EZ(v)=(v-p)g^2/4,\qquad |Z(v)|\le1 .                  \tag{F2}
+\]
+This is an unconditional-on-receipt calculation given the public field. Successful certificates identify these clipped values with the returned ones. A missing guard or necessary component cannot be treated as an accepted test. Use independent ghost native draws at erased locations when comparing with the raw corner values. Define \(Y\) to indicate that at least one of the five clipped products differs from its raw product. If its conditional probability \(b'\) is at most \(\ell/8\), the endpoint product means differ from the raw ones by at most \(2b'\) each, hence \(g\ge2\lambda_0-4b'>\ell\).
+
+In ordinary rooms the same rank-\(i\) continuation as \app{machine} uses \(n^{12}\) simultaneous trials at separated coordinates 8 and the score \(Z(q_i+3/n)\), with threshold \(1/(nd_c)\). Here \(q_i\ge p_*+1/n,\ q_i\to p_*=(1+e^T)^{-1}\), using the last committed upper dyadic of \app{machine} rounded with its positive offset. If \(p\ge q_i+4/n\), a mathematical success has conditional probability at most \(\exp(-c_1 n^{10})\). If \(p\le q_i+2/n\), use the following \emph{statistical alarm}. When at least half the \(b'\)'s are at most \(\ell/8\), alarm on mathematical failure.
+
+The mean is at least \(\ell^2/(8n)\) by (F2). Otherwise alarm on fewer than \(\ell n^{12}/32\) actual mismatches. Their expected number is at least \(\ell n^{12}/16\). Each alarm costs at most \(2\exp(-c_1 n^{10})\), decreasing the fixed positive \(c_1\) if necessary. These bounds follow from the moment bound \( \mathbb Ee^{t(X-\mathbb EX)}\le e^{t^2/2}\) for \(X\in[-1,1]\), obtained by bounding the second derivative of its log moment generating function by 1 under exponential tilts, and optimizing the product bound. The same proof applies to successive conditional means. No assertion about the law after conditioning on a successful program is needed.
+
+A raw witness is a set of grouped replacement flags. A statistical witness requires clipped tests on specified private supports, disjoint within each date. Their probability bounds multiply, conditioning at the latest date on all its public controls and the past, then iterating backwards. This also holds for finite tilted starts by enlarging the finite ancestor calculation to include the test boxes and using native chronological order.
+
+Conditional on erasures, the raw probabilities multiply separately. Give each primitive requirement the square root of its probability bound. The conjunction of raw and statistical requirements has probability at most the product of these weights by Cauchy--Schwarz. No independence between the two lists is presumed. Formal supports include the specified raw points and the private test regions, not the histories determining the controls. All unions below mean sums of witness weights.
+
+Take \(n_0\) sufficiently large at fixed template constants. The weight sums \(d_i\) for \(D_i\) obey
+\[
+d_0\le(30\delta)^{1/2},\qquad d_{i+1}\le C T_{i+1}^{50}d_i^2,
+\qquad d_i\le \exp(-(n_0+i)^9).                                \tag{F3}
+\]
+Indeed their formal radii are at most \(2C_d K_i\) so the separated pair has disjoint supports, and \(\log T_{i+1}=O((n_0+i)^5)\). This proves the last estimate by induction. All big-O constants in these comparisons are independent of \(i,n_0\) once the templates are fixed.
+
+\subsubsection{Warm and blank histories}
+
+For a warm parameter take a fixed \(j_*\) with \(p\ge q_{j_*}+4/(j_*+n_0)\). Follow the ordinary activity trace to a \(D_i\), a meter, or rank \(j_*+1\). A meter at any strictly lower stop has a chain of at most \(M_i+1\) same-site steps back to a \(D_i\) or the entrance. At rank \(j_*+1\), any issued word already needs a \(D_{j_*+1}\) or an adverse rank-\(j_*\) mathematical success. This includes meters. Keep a fixed height buffer exceeding all these finite expansions. Thus every nonblank sufficiently far above the entrance is within \(C (M_i+2)T_{i+1}\) of a \(D_i\) or within \(CT_{j_*+1}\) of an adverse test, allowing \(D_{j_*+1}\) to expand once to \(D_{j_*}\).
+
+In a blank-start history at \emph{any} temperature continue to arbitrary ranks instead. Strict decrease in date at each upward passage terminates in a finite history. A meter must terminate at a fault and no adverse-test stop is needed. Earlier blank sites can be treated as erasures, including at a truncated within-date lower boundary. A formation trace uses public predecessors, so a cut private computation cannot by itself seed a word. For blank starts the activity conclusion uses only the raw labels. It holds even with spatial truncations having blank input outside. In particular setting the available public update at a site to blank does not create a competing clock.
+
+Assign each stop event to the first scale \(\rho_m=\rho_0^{(7/4)^m}\), \(\rho_0=T_1^{1/2}\), larger than a sufficiently large constant times its radius, with its formal support inside \(\rho_m/10\). The log of this scale is \(O((n_0+i)^5)\) since \(\log M_i=O((n_0+i)^5)\). There are fixed numbers of owner choices. Even a union over all physical sites of the enlarged region costs only \(\exp(O((n_0+i)^5))\). Equations (F2)--(F3) give the primary bound \(\frac12\rho_m^{-10^4}\) at any centre, summing over ranks assigned that scale. Conjoin disjoint formal supports as above. In the warm case use only tests far enough from the entrance for their full supports and set the others absent.
+
+Here is the path estimate in this case. At scale \(m+1\) add pairs of preceding events with centres at distance between \(\rho_m\) and \(\rho_m^{1.5}\), retaining the first centre. The disjoint-support bound gives cost at most \((3\rho_m^{1.5})^{25}\rho_m^{-20000}\), fitting the remaining half-budget. Formal radii remain within \(\rho_{m+1}/10\). A centre that stops being promoted is in a cluster of diameter below \(\rho_m\), separated from the other stopped clusters of that scale by more than \(\rho_m^{1.5}\). Follow a chain to its first exit to see the diameter bound. Infinite promotion has probability zero.
+
+On a bounded-step path strictly monotone in integral height, segments of length \(\lceil \rho_m^{1.33}\rceil\) visit at most one fixed enlargement of such a cluster, for \(O(\rho_m)\) visits. On a path of length \(s\) from a specified point discard scales \(\rho_m\ge s^{1/3}\) meeting its ball, at probability at most \(\sum C(s+\rho_m+1)^{25}\rho_m^{-10^4}=O(s^{-100})\). Smaller scales cost at most \(\sum C(\rho_m+s\rho_m^{-0.33})<s/8\) for large \(\rho_0,s\). This simultaneous path estimate uses no union over paths.
+
+Two simulations from fixed entrances on common maps can differ near the test point only along a backward path of differences. Each differing public value has a nonblank on one side, and differing private gates require a nonblank control on one side. Emitters cannot differ. A fixed positive fraction of the path is above the entrance buffer, and the two visit estimates rule it out up to \(O(s^{-100})\). This is sufficient in the comparison argument of \S D.5 since the spatial dimension there is 24. Its first slab argument gives exponential forgetting, verifying the warm hypothesis even for the prescribed arbitrary blank sets.
+
+For cold blank starts, the same two-cover comparison applies to any two finite calculations that agree on the maps locally and have blank inputs beyond receding boundaries. For any site with distance \(s\) from both boundaries they agree there up to \(O(s^{-100})\), uniformly over the deterministic erasures. Truncating by native dates and spatial boxes with blank exterior gives Cauchy convergence in probability on the common independent seed space. The equations, blank history, and equivariance follow by finite limits.
+
+Each cover estimate persists, by first bounding the tail of all high-rank raw stops at a site and then passing finite tests to the limit. A finite alteration of the erasure set or finite resampling still permits the two separate covers. Every disagreement away from this finite set has an earlier one. No infinite backward or forward disagreement path from any point is possible almost surely by the summable bounds. Finite branching thus gives only finitely many changed outputs. These are the uniform blank-history properties in \S D.6, without the need for any spatially invariant clock in that history.
+
+\subsection{Delivery on the prescribed cold computation}
+
+Fix a selected box of rank \(r\) and use the \emph{untested} interior measure of (W1). Thus first choose the scalar gas of smaller walls and simulate outside their maximal boxes with those boxes blank. The initial data are as in \app{geometry}. The geometric spacing of the rank sequence ensures every smaller wall has every side \(o(L)\) for large selected \(r\). In calculating this section all spins in their interiors can be replaced by blanks.
+
+The meter reads only the adjacent terminal row, never a hidden word behind a smaller wall. The scalar gas is drawn before the native exterior seeds. For any list of distinct required placements the probability of their occupation is at most the product of the activities, by successive conditioning. We may include \emph{all} occupied smaller boxes in the estimates regardless of containment.
+
+Define extra centres \(B_k\) of two sorts, in addition to the ordinary \(D_k\).
+
+\begin{itemize}
+\item For each \(D_i\) also put a centre at the same point at rank \(k\), the least \(k\ge i\) with \(T_{k+1}\ge (M_i+2)T_{i+1}\). This extra charge covers the entire possible life of an unplanned meter, including any trace back to its creation. One has \(k+1\le 100010(i+1)\) since each new summand in the fourth-power sum is no smaller than earlier ones. No such charge is needed for a meter from the prescribed inputs.
+
+\item Put the low corner of every occupied smaller box at the least rank \(k\) with \(L_k\) at least its maximum outside side. Count its whole volume as lost. Its support is the placement, contained within \(K_k\) of that corner.
+
+\end{itemize}
+
+Let \(B_k\) include \(D_k\) itself. The weight sum at any fixed centre for \(B_k\) is at most \(\exp[-10(n_0+k)^8]\), enlarging \(n_0\) and the first shape if needed. For the promoted flags this follows from (F3) with \(n_0+i\ge(n_0+k)/100011\) and at most \(k+1\) choices. For boxes of rank \(r'\) the required promotion rank is at most \(10^6(r'+1)+1\) by the fourth-power sum, whereas the weight is at most \(e^{-a S_{r'}}\). Sum this rapidly decreasing bound over the eligible ranks, with arbitrarily large slack.
+
+For example factor off \(e^{-10(n_0+k)^8}\) and sum the remaining half of the wall exponents. Here the \(a\) in the exponential is the gas constant. These extra witnesses multiply with the preceding weights on disjoint supports. To see this, condition first on the entire scalar gas when estimating native labels and then apply the joint occupation bound. A hole charged at its promoted rank is excluded in a clear calculation below that rank, even if its centre is far from the actual crossing.
+
+Define \(E_0=D_0\) and for \(E_{i+1}(v)\) take the following union in the box \(C_d K_{i+1}\) about \(v\).
+
+\begin{enumerate}
+\item A separated pair of \(E_i\)'s at distance at least \(A_0\) in \(i\)-units.
+
+\item Any \(B_i\) centre.
+
+\item Any of the ordinary rank-\(i\) continuation statistical alarms of \S F.3, or the following geometric alarm, for lists with registered corner there.
+
+\end{enumerate}
+
+A rank-\(i\) trial is marked if some \(E_l\), \(l<i\), occurs within \(10C_b K_{l+1}\) of the physical raw corner at its draw date. The geometric alarm requires at least \(\lceil\ell n^{12}/32\rceil\) marked trials in the list. All lists in this definition can be evaluated with clipped data even in the absence of an actual requesting program. For lists that are not used only their conditional cost matters. Work at cold \(\beta\ge T\), so every ordinary continuation is favorable.
+
+For these definitions the sums of witness weights satisfy
+\[
+e_i\le \exp[-(n_0+i)^8].                         \tag{F4}
+\]
+The initial bound follows from the raw choice. The formal support remains within \(2 C_d K_i\) by the geometric scale gaps. In particular the time-extended trail charge is a witness for its \emph{origin}, with the original raw support, used at the promoted rank. For a geometric alarm a marked trial has lower witness support within \(3C_d K_i\), disjoint for distinct trial indices by the spacing in coordinate 8. For a pair the supports are disjoint by \(A_0\). Thus a single mark costs at most
+\[
+\epsilon=\sum_{l\ge0} C T_{l+1}^{25}
+e^{-(n_0+l)^8}=o_{n_0}(1)
+\]
+using only preceding estimates. The alarm costs at most \(2^{n^{12}}\epsilon^{\lceil\ell n^{12}/32\rceil}\). The pair term is bounded by \(C T_{i+1}^{50}e_i^2\). The single-centre and test terms have multiplicity at most \(C T_{i+1}^{25}\) with fixed template constants. The square roots of the conditional alarm costs in \S F.3 suffice. Since \(\log T_{i+1}=O(n^5)\), the sum fits (F4) at \(i+1\) for large \(n_0\). This proves the induction, including its joint use at disjoint formal boxes. In particular it never squares the probability of the same long defect.
+
+\subsubsection{Correctness on clear sites}
+
+Call an \(i\)-site clear if it has no \(E_i\) and no \(B_k\), \(k\ge i\), within \((10+4\cdot 2^{i-k}) C_b K_{k+1}\). For a clear parent the exclusions with \(k\ge i+1\) are inherited throughout its required child work box of radius \(C_b K_{i+1}\), by the triangle inequality and \(K_{i+1}/K_{k+1}\le2^{i-k}\) coordinatewise. The rank \(i\) exclusion follows there from the single-centre clause.
+
+The remaining uncleared children are in one cluster of diameter less than \(A_0\) in child units. Actual whole-site erasures in smaller boxes are included by the second kind of extra centre. Near a metering site take only the ordinary transfers at levels strictly below \(r\), stopping on rank-\(r\) input and update words. Their spatial footprints are within a fixed multiple of \(J_r\) of that site's bounded neighbourhood, summing the decreasing pitches. No work used here touches the outer side. When checking absence of competitors by tracing, a side blank supplies no initiative. The outer initial plane supplies just the prescribed packets.
+
+To justify the no-competition premise, exclude all \(D_r\) in the finite experiment domain and its fixed transfer margins. At the aligned top grid an induction on top dates then leaves only meters descended from the specified roles, or absence. In particular no ordinary proposal can get an ordinary operand at this top grid. On any other top registration follow ordinary activity one additional step \emph{up} if needed, or follow rank-\(r\) proposals to older rank-\(r\) words until a \(D_r\) or the initial boundary. For the latter argument one can extend to the whole lattice with blank boundaries, taking no raw faults outside the finite domain.
+
+The upper implications continue to hold there, since no exterior blank can issue a nonblank and a blank guard fails. A nonblank on another top registration cannot originate from the initial data by \S F.2. From a lower incompatible ordinary tag or even a losing proposal trace upward within twice the indicated ordinary margins, until a defect, a meter or the top grid. A defect at level \(l\) encountered this way lies within \(2C_b K_{l+1}\). An unplanned meter at level \(l\) must trace to a \(D_l\) at most \(M_l+1\) rank steps earlier, with the same spatial coordinate.
+
+By promotion its centre is within \(4C_b K_{k+1}\) at a \(k\ge l\). Both are excluded on the clear region. A planned stop, including a partial initial packet, has exactly the required finer residues and ordinary session type, so cannot explain an incompatibility. This argument is made at the first differing registration. At rank \(i\) compare tags on the same underlying \(i\)-grid. Interference from a different finer grid is treated at the finer step. No growing union over entrances is used. A corrupted ordinary candidate datum of the right registration is handled by the packet transfer, not counted as a new clock.
+
+At any clear physical step the deterministic rule supplies the strong implication. Induct on rank using \S F.2 for the ordinary transfer. A definite old request is installed with the stated tolerance. The private final COPY is valid even with bad input prefix in an uncharged, correctly activated trial. All guard and readback components are therefore available. An unmarked trial there actually captures the raw signs. To check this last assertion descend the special first subrectangle of each promotion, on the common raw corner and physical draw date. The first whole group of work including delivery is within \(10C_b K_i\) of that corner.
+
+The absence of \(E_{i-1}\)'s there and inherited higher exclusions make all needed children clear, rather than just all but one cluster. Ordinary duplication and COPY operations handle their own lower faults. What remains is precisely the first promotion child. Repeat down to the physical emitter. A physical error in a rank-zero testing room itself charges that room. Backtracking through the valid report tree and reset guard proves identification with the clipped values. This is the raw-capture argument of \S C.6.3 with promoted loss centres added. A smaller-box erasure at a raw corner cannot escape the exclusions in this descent. If such an erasure is charged at a lower rank, that rank enters a mark through the single-centre clause, or is excluded directly by the inherited clear-site condition.
+
+Consequently in the absence of the two alarms a required ordinary list in an uncharged room succeeds. Indeed, either the statistical comparison is favorable with the tested gain, or failure of the low-mismatch alarm would require at least the geometric alarm count of actual mismatches. Now apply the definite transfer. This is a simultaneous induction on old side actions and the new word, since the current side data use the old requests. In an ordinary simulation a definite branch is used only when no distinct answer is possible.
+
+At the top each prescribed meter has exactly one possible response update if its required receipts are definite. For activation with missing unrelated inputs, the sublist witnessing that result still exists. Missing controls cannot yield an alternative bit. In a clear top group these assertions and induction on the 32 steps give all required definite meter words, provided the side inputs are valid. The needed top calls are just ordinary promotion, guard and valid readback, with the transfer at rank \(r\) implemented by ranks \(<r\). Unrelated cells can only have the prescribed meter or be silent at the top, as already proved.
+
+For this last assertion use the following sufficient event. Exclude all \(E_r\)'s and \(B_k\) for \(k\ge r\) meeting the work and its listed clearance margins, and all \(D_r\) as above. No conflicts remain. Its failure probability tends to zero even when imposed simultaneously on the finite box. Indeed its volume and all fixed rank-\(r\) margins are \(\exp(O((n_0+r)^5))\), and for \(k\ge r\) the extra box volume for any tested point is \(\exp(O((n_0+k)^5))\). Equations (F3)--(F4) and the bounds on \(B_k\) give a summable tail tending to zero.
+
+In bounding a given experiment one may impose these margins on the entire domain. This is used only for the lower estimate. For the repeated central measurements define a mark as above with \(i=r\). Each has unconditional mark probability at most \(\epsilon\). No independence between these marks over the successive draw dates is assumed.
+
+\subsection{Bounds for the wall test}
+
+Use the definitions \(M,D,\theta_j,d_j,n_j,L\) of \app{geometry}, and write \(v=q/Q\) for the supplied dyadic. Put \(m=M/32\), \(\tau=L^{-30001}\). At the \(m\) specified native draw dates evaluate the clipped centred trial for each experiment, \textbf{whether running or not}. The arrows defining the common subdate and the guards are fixed by the rank and the geometric name. Given the gas and the previous dates and current public word, each trial has the law in (F2). At a single date the different experiments use disjoint private supports. All such claims are before conditioning on any of the readings or good events. The function \(-p'(\beta)=p(1-p)\) has a positive minimum on \(I\), so for a constant \(c_3>0\) and large \(j\),
+\[
+v-p\le-c_3d_j\quad(\theta_j-2d_j\le\beta\le\theta_j-d_j),
+\qquad v-p\ge c_3d_j\quad(\beta=\theta_j+d_j),
+\]
+when the points are in the window.
+
+\textbf{Upper estimate.} For each experiment charge as a fault any \(D_r\) at the prescribed meter or guard sites during any of the \(M\) transfers and replies, including their interface checks. The necessary finite list can be enlarged by fixed multiples of \(K_r\) per step. By (F3) the probability bound per experiment tends to zero and the same bounds multiply for any set of different experiments by the disjoint spatial footprints of the \emph{raw} witnesses. No whole time-length buffer in space is used. Each individual upper transfer has spatial radius bounded by a constant times \(J_r\). The needed role positions remain fixed through all the steps.
+
+Absent such a fault, any accepted central word must have used its own earlier word back to the initialization, with the same role and threshold. The depth-ordered receipt tests require each guard back to its actual requested reply, since a guard cannot be created from an ordinary word. Thus every credited central product is its clipped one by the reset guard. Losing a clock can cause failure, but cannot repair a missing prerequisite. These statements only concern the particular sublists needed to certify success. An active ordinary computation elsewhere, even one provided by a defective neighbour, cannot enter the register in place of its own previous meter. No upper estimate on the frequency of arbitrary competing clocks is needed.
+
+Hence in the left interval an accepted experiment implies a charged fault or a clipped mean greater than \(\tau\). For any specified \(h\) experiments the probability all their clipped means exceed this threshold is bounded by \(\exp(-h m\tau^2/2)\), using (F2), the nonpositive conditional drifts, and successive exponential moments for their sum. This holds for each gas configuration. For any requested subset of successes, sum over the choices of which alternative witnesses each, using the geometric mean of the raw and clipped bounds. The probability all succeed is at most \(\xi_r^{\,h}\), with \(\xi_r\to0\) since \(m\tau^2=L^{39998}/32\). This is the reason for a \textbf{positive} threshold even when a damaged test could have zero gain.
+
+\textbf{Lower estimate.} Work at the specified right point when \(\beta\ge T\). For one fixed experiment, the probability that \(\ell m/32\) or more readings are marked is at most \(32\epsilon/\ell\) by expectation. Take \(n_0\) so large this is below \(1/100\). On the sufficient delivery event of \S F.4 every unmarked reading equals its raw product vector. Write \(b'_h\) for the predictable mismatch probabilities and \(Y_h\) for the actual mismatches. If more than half the \(b'_h\)'s exceed \(\ell/8\), then \(\sum b'_h>\ell m/16\).
+
+The probability of this and fewer than \(\ell m/32\) actual mismatches is exponentially small in \(m\), by applying the conditional moment bound to \(\sum (b'_h-Y_h)\). Otherwise at least half the trials have gain above \(\ell\) and all conditional means of (F1) are nonnegative. Their summed conditional mean is at least \(m c_3 d_j\ell^2/8\). The event of this and a clipped mean at most \(\tau\) costs \(\exp(-c_4 m d_j^2)\) for fixed \(c_4>0\), by the same centred moment bound. These are joint-event estimates, not conditional concentration given the later list of gains. The strong delivery supplies the actual count and its canonical ballot. Including the \(o(1)\) loss of \S F.4, the failure probability per experiment is below \(1/20\) for large selected ranks.
+
+Finally \(R_j=\mathbb E\prod_{i=1}^{n_j}\frac{1+I_i}{2}\), where \(I_i\) is the indicator of success and the division by 2 is inside each factor. On the left expand the product, giving \(R_j\le ((1+\xi_r)/2)^{n_j}\le e^{-n_j/2}\) eventually. On the right Jensen gives \(R_j\ge \exp(-(\log 2)n_j/20)\ge e^{-n_j/10}\). Equation (M1) holds with \(A=1/2,\ B=1/10\) for every fixed dyadic \(\theta\) strictly between \(T\) and \(b\) on its infinite subsequence. In fact both estimates are then used only in the cold interval. This proves nonanalyticity at all those dyadics and hence at \(T\).

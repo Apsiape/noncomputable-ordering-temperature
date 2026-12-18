@@ -1,0 +1,49 @@
+\section{Isolated errors, paths and voting}\label{sparse}
+
+Work in fixed finite dimension \(d'\), with a native date \(t\), four spatial coordinates \(P\), and any other coordinates. Use maximum distance.
+
+\subsection{Scales and isolation}
+
+For \(r_0\) large take \(r_m=r_0^{(7/4)^m}\), \(g_m=r_m^{1.50}\). At level zero take the specified primary events as potentials \(B_0(x)\). For \(m\ge1\), let \(B_m(x)\) consist of the primary events assigned that level at \(x\) and the event that \(B_{m-1}(x)\) and \(B_{m-1}(y)\) hold for some \(y\) with
+\[
+r_{m-1}\le |x-y|\le g_{m-1}.
+\]
+Call \(x\in B_m\) isolated at that level if no other point of \(B_m\) is at distance in \([r_m,g_m]\) from it. If a primary centre is not promoted forever it is isolated at some level at least its own. The isolated centres of a given class split into clusters of diameter \(<r_m\) separated by \(>g_m\). Indeed in a chain of distances \(<r_m\), the first exit from the \(r_m\)-ball of its start would be at distance at most \(2r_m<g_m\), which is excluded.
+
+Use \(\lambda=1.9\) or \(7/4\). Let \(A_s\) be sufficiently large, with \(A_s(2-\lambda)>1.50d'+2\). Suppose the primary events at a prescribed centre of each level have total probability bound at most \(\tfrac12 r_0^{-A_s\lambda^m}\), and have determining radii at most \(r_m/10\) in independent inputs. Then
+\[
+\Pr(B_m(x))\le r_0^{-A_s\lambda^m}.       \tag{S1}
+\]
+In fact the radius bound persists, since \(g_{m-1}+r_{m-1}/10<r_m/10\), and the pair term costs at most \((3g_{m-1})^{d'} r_0^{-2A_s\lambda^{m-1}}\). This fits the other half of the budget. The same induction works with \textbf{formal witnesses}. Suppose each primary occurrence is included in a union of finite lists of labels whose conjunctions have probability at most the product of their respective weights. Use the sum of products in place of the single-event bound. Require that these product bounds still hold on any joint list from disjoint formal boxes. Pairs concatenate witnesses on disjoint boxes, and their sums therefore obey the same estimates. The argument in \S C.7.1 proves precisely the needed joint estimates without requiring the public history fields determining different events to be independent.
+
+Consequently almost surely every primary centre is assigned to an isolated class, using countability. The chance a fixed site lies within \(C r_m\) of some class-\(m\) centre is bounded by \((3Cr_m+3)^{d'}r_0^{-A_s\lambda^m}\), summably small by enlargement of \(r_0\) and the exponent. For \(\lambda>7/4\) the sum over \(r_m\ge X\) is smaller than every inverse power of \(X\) asymptotically. Polynomially many starting sites and polynomially enlarged windows can be included here.
+
+\subsection{Path estimate}
+
+For every bounded-step path of length \(n\), strictly monotone by at least one per step in a fixed integer linear height with bounded register phases, count visits to the \(C r_l\) enlargements of clusters of all levels \(l<i\). In any segment of \(h_l=\lceil r_l^{1.33}\rceil\) steps there can be visits to at most one cluster of that class, since the resulting diameter including both neighbourhoods is less than \(g_l\). The height range through that cluster's enlargement is \(O(r_l)\). Thus the number of visits is at most
+\[
+C'\sum_{l<i}(n/h_l+1)r_l
+\le \delta n+C'' r_{i-1}.                 \tag{S2}
+\]
+Use zero on the left for \(i=0\). The coefficient \(\delta\) is arbitrarily small for large \(r_0\) with other geometry fixed. The additive term is \(o(r_i)\). Native time works as the height for paths moving one date per step. This estimate is deterministic and simultaneous over paths, so selecting paths using the errors themselves incurs no independence assumption.
+
+\subsection{Erosion in the four voting directions}
+
+Use the five offset groups
+\[
+\mathcal S_c=C_c+\{0,\ldots,15\}^4,\qquad
+C_0=0,\qquad C_c=160e_c\quad(1\le c\le4),
+\]
+following the voting construction in \cite{forget}. Put \(K=16^4\). A provider at offset \(a\) is at \(P+a\) one native date earlier, with any permitted bounded displacement in the other spatial coordinates.
+
+Suppose an error is either primary or requires errors or primary failures at two providers from different groups. Primary failures may be in regions of radius \(C r_i\) about assigned isolated centres of class \(i\), with fixed \(C\). Start at a finite date with only primary errors possible. We prove every resulting error remains within \(K_1 r_i\) of some centre of its assigned class, with \(K_1\) fixed. This includes the version where the two-provider condition defines all subsequent errors by forward closure.
+
+Assign each primary its class. In increasing date at a nonprimary error take the maximum class of its two cited witnesses. If both have maximum class, their centres belong to the same cluster by the earlier distance estimates and \(g_i\gg K_1 r_i\). Thus any path following maximum-class witnesses stays assigned to this same cluster until reaching a primary. To bound those paths define
+\[
+\phi_c=-5P_c-160t\ (1\le c\le4),\qquad
+\phi_0=5\sum_{c=1}^4P_c+640t .
+\]
+Their sum is zero. On a backward step outside group \(c\), \(\phi_c\) gains at least 80 since the bounds are \(160-5\cdot15\) and \(5\cdot160-640\) respectively. All increments are bounded by a constant \(B'\). For each \(c\), follow a maximum-class witness outside group \(c\) whenever possible. If one cannot, a different provider is cited with a lower class \(l\). The current step is then within \(O((K_1+C+1)r_l)\) of that lower centre, by the induction hypothesis on the earlier date. For a path of \(n_c\) steps these exceptional choices count at most \(\delta n_c+C''r_{i-1}\) by (S2). Allow also a bounded endpoint adjustment for a final primary citation. Taking \(r_0\) large gives a gain at least \(40 n_c-r_i\) up to this endpoint adjustment.
+
+All five endpoints are within \((C+1)r_i\) of one chosen representative of the cluster, up to fixed offsets. Thus their five potential values sum to at most \(C_6 r_i\), where \(C_6\) is independent of \(K_1\), by comparison with that representative. Summing the gains bounds \(\sum n_c\) by a fixed multiple of \(r_i\). Bounded speed now gives the required \(K_1 r_i\) distance in \textbf{all} coordinates along any one of these paths. Choose \(K_1\) large for this conclusion first and then \(r_0\) large for the exceptional steps and the common-cluster test. This closes the date induction. In a bounded truncation one may treat initial sites as unmarked if forming the least closure of primary marks. The cover of the closure can use all primary labels in the untruncated space-time.
+

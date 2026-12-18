@@ -1,0 +1,55 @@
+\section{Recognizing the walls by finite local rules}\label{geometry}
+
+Use the 24 spatial axes and the physical date of the machine. The pitches at rank \(r\) are \(L_r=W^{h_r}, J_r=U^{h_r}\), where \(h_r=\sum_{i<r}(n_0+i)^4\), \(W,U\) are the fixed powers of two of the private templates, \(W\le U\le W^{1.01}\), and the time pitch is \(T_r=J_r^{100}\). Only axes 5 and 7 have long pitch. Write \(L=L_r\). All constants in this section can be fixed before taking the first selected rank large.
+
+\subsection{Dimensions and test points}
+
+Select \(r=r_j=2^{j^2}\), starting at a sufficiently large fixed \(j\). Put
+\[
+b=L^{1000},\qquad M=L^{100000},\qquad D=MT_r,\qquad N=L^{1000000}.
+\]
+In these size formulas \(b\) denotes a spatial spacing. Use spatial outside side \(N\) on all axes and date length \(D+2w\) with wall thickness \(w\) as in \app{gas}. There are \(D\) free interior dates, 1 through \(D\), following date 0 on the inner bottom layer. Read the public outputs on date \(D\) from the adjacent inner top layer. All sites on the wall except prescribed bottom positions are blanked in all registers. On the initial layer put only the specified public words with fixed unused private components. They are terminal storage with no outstanding physical private operation.
+
+Partition each full spatial side into intervals of \(b\) sites, starting at the lower corner. Use one rank-\(r\) experiment centred in each spatial \(b\)-cube. Its bounded collection of rank-\(r\) inputs and its one terminal read are centred at the integer midpoint, with the first name at that position, other names shifted by their prescribed integral offsets times the pitches. All used inputs and readout positions lie within \(L^3\) of this centre for large \(j\). Use the entirety of the wide faces for computing tracks, the side overlap included, with prescriptions only in the inner portion. Thus
+\[
+n_j=(N/b)^{24},\quad S_j=N^{24}(D+2w)-(N-2w)^{24}D
+=(2w+o(1))N^{24}.
+\]
+We have \(V_j\le S_j^2\) and \(\log V_{j-1}=o(\log L_{r_j})\). Take \(d_j=L^{-30000}\) in \sect{companion}. Then \(d_j S_j V_{j-1}^2/n_j\to0\) and \(M d_j^2=L^{40000}\).
+
+Return to the temperature interval \(I\) of \sect{companion}. Take \(m=1+v_2(j)\), and let \(\theta_j\) be the \(m\)-th interior dyadic rational enumerated by reduced denominator and then increasing numerator. Every such \(\theta\) is used infinitely often. Choose a dyadic \(q\) approximating \(p(\theta_j)\) with error at most \(L^{-30001}\), by a fixed deterministic algorithm. Use rational partial sums for the exponential with twice the first omitted term as error once the successive ratio is at most \(1/2\), invert with interval bounds and round with guard bits. This takes polynomial time in \(\log L\). No comparison with the cut selects a shape.
+
+\subsection{Recognition of hollow boxes}
+
+In each axis a site has one of the position classes
+\[
+-1,-2,\ldots,-w,\ \text{middle},\ +w,\ldots,+2,+1
+\]
+in the indicated order, allowing repetition only of middle and requiring at least one middle. Retain only vectors with at least one nonmiddle class. For a move in a given axis keep all other classes fixed. Require an edge to the successor or predecessor unless at the corresponding outer end or stepping into the all-middle vector. In the latter case the only deciding class is the inner wall layer and the omitted next site would be middle on every axis. Record choices of successor and predecessor at the ports. Adjacent parallel rows of a face start and finish together in every tangent direction by copying the other classes on each edge and requiring both tangent edges until the terminal class.
+
+Indeed start with one nonmiddle coordinate. Extend along each tangent axis with all other coordinates fixed through the endpoint classes. Finiteness forces endpoints, and copying these classes along the other tangent edges gives a full rectangular face, extending one axis at a time. Extend from its edges in the missing direction on the adjoining faces. These lengths agree at their common corners since the tangent boundary of a rectangle with at least two axes is connected. This fixes both ends of the missing axis. The forced extensions close the opposite face on those same edges.
+
+The \(w\) parallel copies of each face are forced by their successors and coincide at the common edges. Every required neighbour has now been specified and no port leads to a further site. This gives a unique axis marking. Nonzero ports can carry the ordered pair of adjacent tile data, including all auxiliary face tracks, with order fixed by the axis. The two sites guess each other's data and check the local predicates. Use common site data without the guesses for these pairs, so the guesses on a matched component have multiplicity one. Unused ports have color zero. Finite overlapping data and extra tracks implement the bounded steps below entirely on the indicated faces with explicitly marked edges. No test of the absence of a different component on an unused port is needed.
+
+Require equal spatial widths by a diagonal on each spatial pair of axes of the bottom, from low-low to high-high corners. The height is read as a unary mark at the bottom, by a diagonal on a side starting at the top and moving down and across by one each step. Require it to end on the bottom, rejecting height greater than spatial width. Do likewise at the top. A displacement of \(h-1\) denotes length \(h\). Mark the interval beginnings for the spatial subdivision on both wide faces, copied on each hyperplane perpendicular to their axis. Verify on each axis the prescribed pattern and \(N,D,r\).
+
+On a face, a line of \(N\) symbols can be read by a deterministic one-tape machine with \(N\) cells and \(N^2-1\) steps. Two other axes index consecutive rows by a serpentine scan of their square. Start at low-low, advance the first index to its end, step in the second, traverse back, and repeat. The direction bit is copied along each row, flipped in the second index and initialized at the lower edge. Predecessors in this order are nearest neighbours.
+
+A row of tape letters with head and state is determined from triples of the preceding row by the finite transition, with missing neighbours at the ends fixed. Copy the preceding row onto an extra track and check its horizontal neighbours. Initialize with the specified marks, pad by a fixed absorbing state upon acceptance, reject overflow and require acceptance at the last row. These conventions give exactly one computation including all auxiliary tracks.
+
+A fixed number of extra tape tracks is allowed. Count \(N\) in binary by maintaining the counter next to a moving head in \(O(N\log^2 N)\) steps, retaining the input track. Compute candidate \(h_r\)'s and required powers capped above the tested size, using their exponents and binary arithmetic, stopping on exceeding the required value. This is polynomial in \(\log N\) after counting the width. Verify all subdivision marks by a moving counter in \(O(N\,\mathrm{polylog}\,N)\) more steps. Reject short widths by a fixed finite counter. Take unused axes at low endpoints or repeat the board with identical data, using disjoint tracks for intersecting computations.
+
+\subsection{Boundary words and terminal tests}
+
+The terminal positions in a child block are the group-5 seats \(\operatorname{mem}(a,5,k)\) of the machine in \app{machine}. They vary in just two coordinates, 11 for the owner and 0 for the chunk. The chunk index is less than \(2^{\lfloor l/2\rfloor}\), where \(l=(n_0+i)^4\log_2 W\), and the group part has \(6z\) low zeros with \(z=(n_0+i)^4\log_2 U\). Hence there is no carry beyond the low field. The other digits depend only on rank. The change of word width below leaves the chunk count constant. Iterating, all physical terminal positions for one upper word lie in a single plane of axes 0 and 11.
+
+There are a fixed number of upper words on the bottom (the central request and guards) and one on the top. A complete prescribed encoding means recursive encoding in all seats and blank in unused positions. A terminal verdict uses the recursive ballot on the actually observed seat words, with a failed or missing ballot counting as failure. The number of physical words inspected for one rank-\(r\) ballot is at most \(C^r\) for fixed \(C\), hence \(L^{o(1)}\). The location and logical unrolling have bit complexity \(L^{o(1)}\), since the packet operations at a given rank are polynomial in \(n_0+r\) with fixed constants. Only packet encoding or decoding is needed.
+
+Work independently within each \(b\)-cube. Copy its axis boundaries from the subdivision tracks. By the same one-dimensional counters on each axis, mark the middle interval of \(4L^3\) sites and the required plane offsets in axes other than 0 and 11, copying along complementary axes. Marks are checked from the computed \(b\), which determines \(r,j\). This takes \(O(b\,\mathrm{polylog}\,b)\) time with linear tape. For each plane use separate tracks. Read or prescribe a square of side \(4L^3\) in it. Make a deterministic array computation on that square in the two plane coordinates with an additional time axis of length \(b\).
+
+To start at its low slice copy the target plane along that time axis to the low slice at the specified complementary coordinates by equality wires, even when the actual plane has an interior time-axis coordinate. For bottom words write the unique predicted array in reverse by the same equality constraint. A single head on that square can visit its sites in serpentine order with scratch on additional tracks, enumerate all addresses from the packet description and check or write the array.
+
+For example for each site use a full return traversal to the workspace, list the prescribed addresses and match the current counters, then return to the marked site. Fewer than \(L^{30}\) steps suffice for large \(j\) allowing full-square scans per site, bit operations and a fixed power of the \(L^{o(1)}\) packet complexity. The top calculation can gather just the required public values and evaluate the packet recursion. Enforce blank bottom values outside the specified seats, resolving any overlapping squares by the union of their writes, which occur at disjoint seats.
+
+The active factor on the top inner layer reads the adjacent public letter at each required input and gives zero weight to a wrong guess. There is one output position per cube where the gate pays 1 or \(1/2\). All other tracks off their specified boards are zero. Copy the inner and outer layers' needed tracks across the fixed thickness. The algorithms are finite, deterministic and uniform in \(j\), with accepting completions unique on every actual native input. This proves the wall hypotheses of Sections D.1--D.2.
+

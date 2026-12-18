@@ -1,0 +1,477 @@
+\section{The program for independent copies and its estimates}\label{machine}
+
+Only the bottom rank has physical registers. Higher ranks are statements about patterns of those same registers. There is no choice of a global origin. A \emph{name} will specify a possible origin in space and time and a rank. The proof tests all names, including overlapping ones.
+
+Here is a guide to the operations. A \emph{room} is the part of a block allocated to one calculation. Its \emph{owner} is an index assigned by the geometry, used to count how many calculations one fault can spoil. A \emph{packet} encodes one word in several parts. Votes on equal complete packets allow us to read one simulated word. A \emph{registration} fixes the block positions and the times at which these parts are read. The two schedules are ordinary work, which simulates one step of the next rank, and a special period, which begins at a germ. A blank suppresses work. A proposal is an output available from some permitted subset of the inputs. The actual output uses a fixed priority among proposals.
+
+Sections C.1--C.3 specify the operations of the generator and their cost. Sections C.4--C.5 prove the implications for arbitrary inputs. Section C.6 proves the converse needed for a successful experiment. Section C.7 bounds its probability and the effects of faults. The symbols \(P_i\) for a promotion event and \(P\) for the four voting coordinates below are local to the construction.
+
+\subsection{Coordinates, clocks and permitted operations}
+
+\subsubsection{Indexing}
+
+There are 24 space coordinates numbered from zero and a date. Axes 0--3 are \(P\), 4--5 and 6--7 are the two oriented private planes, 8 is the trial coordinate, 9--10 the ray coordinates, 11 the owner coordinate, 12--13 the routing heights \(d,e'\), and 14 the area selector. Here \(e'\) is spatial. Write \(e\) for the instruction string. No physical axes are indexed by rank.
+
+At rank \(i\), put \(n=n_0+i,\ h=n^4,\ l=h\log_2 W,\ z=h\log_2 U,\ b_i=2^l,\ B_i=2^z,\ H_i=B_i^{100}\). Within one period abbreviate these last three by \(b',B,H\). The pitches are \(B\) on axes 5 and 7 and \(b'\) elsewhere. Write \(L_i=\prod_{r<i} b_r,\ J_i=\prod_{r<i}B_r,\ T_i=\prod_{r<i}H_r,\ K_i=(L_i,\ldots,J_i,\ldots,T_i)\) with the long sides on the two indicated axes. Empty products are one. Also write \(h_i=\sum_{r<i}(n_0+r)^4\), so \((L_i,J_i)=(W^{h_i},U^{h_i})\).
+
+A name is the physical lower corner and interface date. Test every offset, so there is one name of each rank per physical point. A name fixes its entire grid by congruence and all finer congruences. Distances at rank \(i\) use the maximum norm after division by \(K_i\) coordinatewise. A parent date \(t\) has an incoming period ending at \(t\) and an outgoing period beginning there. An old word's side action takes place in the outgoing period, in time for the next update. A parent letter itself uses only the incoming terminals. This distinction also applies to every inner call.
+
+Use the constants of \texttt{design} in the printer. They include
+\[
+\begin{gathered}
+ S=10000,\qquad h_0=6000,\qquad h_1=8000,\qquad R=100S,\\
+ C_b=1000(R+10),\qquad C_d=1000 C_b,\qquad A=2000 C_d .
+\end{gathered}
+\]
+Here \(h_0,h_1\) when used as ballot thresholds are unrelated to binary depths. The ray length is \(D_r=2000(S+1)^2 A\). Put
+\[
+J'=(1000(S+1)^2(A+1))^{26},\qquad J=1000J',\quad f=2J,\quad
+m=12f+1,\quad s_b=7f+1 .
+\]
+\(J'\) is both the allowed exceptional receiver count and the reset loss allowance. The configuration fields in order are \(S,h_1,\log_2 W,\log_2 U,D_r,J',m,s_b,2000 C_d,a_1,n_0,j_{\min},d_c\), transition string of the approximation machine, binary template table and width of a machine instruction. Each field has width the maximum of their bit lengths and 1. A low string of that many zeros and a one precedes the fields. The statistical threshold uses \(c=1/d_c\).
+
+\subsubsection{Local table}\label{local}
+
+Let \(p_i=1024z\) be a register width (distinct from thermal \(p\)), \(w_i=1148z+16\). The physical public alphabet is all \(w_0\)-bit numbers. At every rank the number zero denotes absence and one denotes a bare germ. Work has encoding
+\[
+2+d+2^{p_i}a'+2^{p_i+13}\big(k'-1+2(t-1+Hy)\big),
+\]
+with \(d<2^{p_i}\), action \(a'<8192\), session \(k'=1,2\) for ordinary and special, \(1\le t\le H\), and local address \(y\) in 24 little-endian fields of \(z\) bits within their pitches. Some arbitrary alphabet values have no usable clock. They cannot serve on an edge without the exact equality test. Every external word has a total action projection \texttt{cmd}, including after corruption. Blank and bare germ have action zero. Action 4096 is veto. Other actions have two six-bit arm fields, zero inactive, one reset with receipt, and \(2g+\rho\) for gate \(g=1,\ldots,10\) and last-row request bit \(\rho\). Illegal combinations map to zero.
+
+Only a single arm can be in guard mode. In each of seven independent panels each arm has a binary register and its own half of a fresh emitter pair. The physical register uses \texttt{arm} of the current projected gate, its three old slots at the preceding private row in that arm (displacements \(-1,0,1\) in the line coordinate), and its emitter half. Inactive and guard modes reset to zero. All panels use the identical projection. A requested return is one plus the requested seven-bit vectors in their two fields, zeroing unrequested fields. A guard returns one. Zero means no return. Veto and return are projections, with no added noisy register.
+
+At rank zero use the deterministic proposal chosen by \texttt{select}, followed by independent uniform replacement. The table has \(F=50+2S\) old public ports with the seven-bit vectors locally readable at each port. These are self, both unit offsets in 24 directions, \(+2\) on axis zero, then both signs of \((1,a)\) on axes 9--10 for \(1\le a\le S\). The control part has \(2^{(w_0+14)F}\) rows. The remaining projection and binary rows number \((1+32+2^{14})2^{w_0}\). Emitter and replacement kernels are given in \S C.7. No global coordinate is an input.
+
+For the proof expose \textbf{all} proposals of that table. At each port choose omission, actual word, or actual word paired with its actual reply. Omit blank and reduce an unavailable pair to an unpaired use in the physical enumeration. Use only nonempty resulting masks. The first retained port determines the proposed clock. Invert its displacement modulo the pitches, including the separate two-step inverse for port 49. Translate time by one. Check the old address on translating back. Every actually used old operand must pass \texttt{old} at its own displacement, age and kind.
+
+In particular the same local coordinate in a different block is never an additional port. Nonselected data cannot enter. The only changes of session are the centre-port starts at age one described below. Choosing a smaller list is always possible. The physical priority is increasing ternary mask number. An apparent dependency on absence inside one mask is harmless because alternatives are the union over all sublists. A fixed sublist giving a value continues to give it when unused data are added.
+
+A matching tag identifies the session, age and address. The bench payload can still be any \(p_i\)-bit word. Write \(x,y,r\) for the three arguments of \texttt{calculate}, each zero for absence and otherwise one plus its datum. A drawing job (opcode 6) requires \(1\le x\le8192\) and
+\[
+\operatorname{cmd}\big(2+((x-1)\ll p_i),z\big)=x-1.
+\]
+A scoring job (opcode 14) requires \(x>0,\ r>0,\ 2\le y\le16385\). In particular the score receives \(y-1\), the reply with its own unit bias. These checks apply even to a legal clock presented by a single retained port. They are local to the selected sublist.
+
+The zero internal result in \texttt{calculate} denotes silence. Other results are one plus payload, including when the payload is zero. A scheduled write has priority even when silent. In \texttt{serial} an additional bias distinguishes no service from a serviced silence. \texttt{wire} checks payload fit and writes action zero. \texttt{fire} is confined to the synchronous gates and copies only a bounded command into the action. A transported command has no side action. Failure of either input check gives \texttt{calculate} value 0, hence \texttt{serial} value 1 at the computation seat. The service branch immediately returns \texttt{wire} on zero, so the old hold is unavailable. This sublist proposes silence. The printer can still use another sublist, and returns zero if none succeeds.
+
+\subsection{Finite self-simulation and cost}
+
+\subsubsection{Complete inputs and packets}\label{packets}
+
+Let \(K=4^F,\ N=65+63K\). A work packet has 64 low-to-high digits of width \(d=\lceil w_{i+1}/64\rceil\), followed by the integer evaluations at \(1,\ldots,63K+1\) of the polynomial with those digits as coefficients. Double every entry. The germ packet consists entirely of ones, requiring the special terminal type in every slot. Exact re-encoding, positive decoded letter and the width bound are mandatory. As \(z(n+1)/z(n)\le16\), \(d\le 288z+1\). The extra bits for evaluations and doubling are at most \(8+63\lceil\log_2(63K+2)\rceil\). This fits \(p_i\) for sufficiently large \(n_0\). No interpolation ambiguity occurs, since the first 64 digits are systematic.
+
+For fixed actual neighbours, the number of ordinary answers is at most \(3^F\), even if many different sender choices establish each input. A valid mixed packet drawn positionwise from at most \(K\) such answers must be one of them. Otherwise each of their different polynomials matches at most 63 of the evaluation coordinates. There are more than \(63K\). Even entries cannot form a germ. This proof uses equality of the \textbf{whole} received packet, not equality of its command projection.
+
+A distributor branch chooses exactly \(h_1\) of the \(S\) senders of its cell. A transfer branch chooses for each port omission or a mask of exactly \(h_1\) senders with a common paired/unpaired flag. At least one port is used. \texttt{validmask} enforces these conditions before allocating the job. Each input occupies \(S(N+1)\) register positions including the reply slot per sender. \texttt{loadwords} requires equality of all selected complete strings on each port, validates codes and nonzero in-range requested replies, and forms the precise sublist for \texttt{step}. A distributor returns the full word's projected action. A transfer returns a code of the resulting work letter. A low acceptance bit precedes either result. There is no acceptance of a computed zero result for a failed branch.
+
+\subsubsection{Compiler and execution}
+
+Here are operational details allowing verification of the self-reference. Native evaluation uses task zero. A room executes the same \texttt{entry(e,c,n,task,x)} on positive tasks, even for distribution, odd for transfer. Its only invocation of a simulated local update is \texttt{step(e,c,n+1,a)} on a transfer. That function can compute one column of an interpreter. It does not invoke another entry. The call graph is acyclic.
+
+The compiler reserves distinct registers for each function's locals, return and scratch. Its first five registers are the five entry inputs and register 5 is the result. Calls evaluate arguments into caller storage before copying formals. Return values are copied back to caller scratch. There is no reentrancy. Scratch reuse occurs only across statements, after consumption of the expression, including consumption of the loop test before a body. A tuple assignment saves all right sides. A condition branches on zero, a loop jumps to its re-evaluated condition. A return jumps to the caller or halts at entry. Every local read in the source is preceded on that branch by its assignment or argument binding.
+
+An instruction consists of four 32-bit fields opcode, destination, first and second argument. Opcodes 0 through 13 in order are halt, copy, literal, sum, difference, bitwise AND, OR, XOR, right shift one, jump on zero, call, return, jump on unsigned less, unconditional jump. The zero test folds OR of the bits. Unsigned less uses the final borrow. In the arithmetic expansion, multiply adds successive doublings on the set bits of a right-shifted multiplier. Division doubles divisor and a unit weight until exceeding the dividend, then subtracts eligible successive halves and adds the respective weights down to one.
+
+These maintain dividend equal to remainder plus accumulated quotient times original divisor. Shifts iterate doubling or halving by a decreasing count. Equality uses zero of XOR, and the order comparisons exchange operands or complement the branch. These facts and statement induction prove the translation on nonnegative, fitting values. Only the column subtract test uses a modular difference when the borrow itself is wanted.
+
+Specifically \texttt{cycle} acts on bit columns from least to most significant. At column \(j\) the low half-register is the vector of \textbf{all} register bits at \(j\). The high half carries a one-bit carry and a stack of 32-bit addresses, current address low. Read the preceding column's new control and this and the next column's old vectors, using zero lookahead at the top. For sum use parity and quotient of \(x+y+c'\) by two. For difference use parity of \(2+x-y-c'\) and borrow \(1_{x<y+c'}\). These and the pointwise instructions update only the addressed bit.
+
+A shift uses old lookahead. Change program counter only after the last column, resetting carry, pushing the incremented address for a call and popping on return. Halt preserves the vector and counter. Thus a complete scan implements exactly one instruction. At the beginning the control is zero. The listing has 12,527 instructions, 1,792 registers and maximum call depth 10. The resulting integer \(e\) has 1,603,332 significant bits. Use this same \(e\) in the printer, in every initialization and in \texttt{cycle}. Both register bitmap and control fit their half registers. These counts follow also by walking the compiler's code, variable and call lists.
+
+Use \(T'=2^n\) columns per scan and \(2^{n^2}\) scans. In the initial row write the bits of the actual compiled string \(e\), configuration, rank parameter and branch number, then the input bits in their own register in parallel. In column \(j\) the source is the particular required chunk containing bit \(j\) of the input, or the first selected chunk for unused bits. Constants only need columns \(j<p_i\). The whole input fits \(T'\). It is essential that initialization of the simulated program uses the same integer \(e\) passed to \texttt{cycle}. The compiler itself is external. No parameter of the instruction text depends on a future expansion of that text.
+
+All columns are stored separately. The first column of a scan requires the preceding row's last control, and subsequent columns require their own immediate predecessor. Every column also needs the indicated old vectors. Hence any missing selected input destroys at least one initial column, then the last column of the first scan, then column zero of every scan from the second on. Arbitrary further erasures can only remove more specified columns.
+
+With all inputs present any column that survives is the deterministic one by induction. The final low acceptance bit is required before each high-to-low append chain forming an output chunk. A merge is a positive choice between prior and new offers for that chunk. This proves both complete-input gating and absence of invented results under partial erasure. With definite input and no competing different value the same induction gives definite delivery.
+
+\subsubsection{Bounds in the presence of arbitrary operands}
+
+All bounds below have fixed constants that may be very large. The input lengths used in a branch are at most \(F S(N+1)p_i\) plus the fixed strings, rank and mask. Constants depending on the eventual \(n_0\) have only \(O(1+\log n_0)\) variable bits. The approximation machine, plateau and templates are fixed before \(n_0\). A one-step call has polynomial bit work in \(n\). To see this, strip pitches by shifts and quotient on the \(O(z)\)-bit addresses. Job selection is by division, not traversal of jobs. The only digit runs growing with rank in the face calculation have \(n^4\) digits.
+
+In particular a tree address is made by repeated base conversion, and the table index at a digit is bounded by a fixed constant. There are \(n\) approximation instructions. Counts over ports, owners, packet pieces, program and table fields are constant or polynomial in \(n\). All loop divisors are positive, including the guarded ray quotient. A decoded arbitrary clock is reduced and checked before use. A corrupted interpreter control can index only a 32-bit address in the fixed instruction string, returning zero beyond it.
+
+A literal shift by the column index is guarded by \(j<32\). In initialization only \(j<p_i\) indexes the constants, and the input bit index is reduced modulo \(p_i\). No integer operation shifts by an uncontrolled data word, a full job index, \(2^n\), or the number of scans. The very large shifts by fixed template indices cost fixed time in this estimate. The source uses ordered or biased differences. The two cases involving an untrusted bench operand require the following checks.
+
+\textbf{Drawing.} The prior absence test makes \(a=x-1\) a natural number. Reject \(x>8192\) before shifting. For \(a<8192\) subtracting two from the artificial word and shifting right by \(p_i=\operatorname{plen}(z)\) recovers \(a\) exactly. The fixed points of the projection are veto 4096, the isolated guards 1 and 64, and pairs of arm fields in \(\{0,2,\ldots,21\}\), including the zero pair. Zero is silent. Veto, reset and inactive arms require no tile lookup.
+
+Every active gate starts with \(u=\lfloor g/2\rfloor\in[1,10]\) for arm field \(g\ge2\). Each index has the form \((u-1)UW+t'W+x'\) with \(0\le t'<U,\ 0\le x'<W\), hence lies in \([0,10UW-1]\). The templates in \S C.3 fill every such digit with a gate in \([1,10]\), including both halves of the paired gates and COPY padding. Induction covers all \(n^4\) digits. The extra shifts have count \(p_i\) and the artificial word uses at most \(p_i+13\) bits.
+
+\textbf{Scoring.} The check in \texttt{loadwords} governs a different input. At this bench \(0\le y-2<2^{14}\) whenever \texttt{score} is called. Both the remainder and the quotient upon division by 128 are seven-bit words, so their XOR is at most 127. The subtraction from 127 is safe, including for selector 3, which returns a bit test.
+
+For the other selectors let \(w=n2^n\), let \(Q\) denote the integer \texttt{q} of \texttt{score}, and use \(a,b,d,f,h\) for its bits after the possible interchange. By \S C.6.1, \(0\le Q\le w\) for the chosen rank shift. Thus \(M=(w-Q)b+Qd\in[0,w]\). The final expression is \(4[w+(M-wa)(f-h)]\ge0\). The code adds all positive terms before subtracting the two nonnegative terms, so every intermediate difference is nonnegative too. The accumulated result still passes through the wire width check.
+
+The call from \texttt{calculate} to \texttt{cmd} uses only \texttt{plen} below it. It preserves acyclicity and costs polynomial work. The instruction string and all additional constants are fixed before choosing \(n_0\). The compiled loops therefore take polynomially many instructions and polynomial bit space in \(n\), also when considering all admitted old input packets. Choosing \(n_0\) large makes these bounds strictly smaller than the scan and width budgets simultaneously for all \(n\ge n_0\).
+
+Each mask for the virtual machine reserves
+\[
+(2^{n^2}+1)2^n+1+Q(p_i+1)
+\]
+serial jobs, \(Q=1\) or \(N\). There are at most \(S 2^{(S+1)F}\) instances per simulation stage. The largest face list per owner has \(b'^4+2(b' B-1)\) entries. Reporting has \(28b'+28b'hms_b+2b'B(J'+1)+15\) jobs per owner including padding. There are \(577\) spatial calls per trial. Each list has length \(n^{12}\) or \(a_1 z\). The germ report has \((b'/4)^4\) positions. The two transmission stages have \(NS^2\) and \(S^2F(N+1)\) jobs. Thus even the largest stage has fewer than \(B^5\) jobs and each numbered memory group uses indices below \(B^6\), for all sufficiently large \(n_0\). Group numbers are at most 90. The 20 digits of \(\lfloor l/2\rfloor\) bits in \texttt{mem} exceed \(6z+7\) bits in total. The physical public alphabet has cardinality \(2^{1148\log_2 B_0+16}\le B_0^{1164}\).
+
+One stage has \(B^{10}\) dates, divided into slots of \(5B^2\) dates. Each job has three successive input trips of budget \(B^2\) each, one computation and an outward trip within the remaining time. A trip uses at most 29 legs of length at most \((S+4)B\) each. Jobs finish with more than \(10A\) dates to spare. There is ample time between nonserial events, including the two half-rays of length \(D_r\) at date \(4B^{10}\) and the final interface at \(B^{100}\). These are upper bounds on the \textbf{written} program, including redundant trips for unary gates.
+
+\subsection{The private templates}
+
+This section supplies the binary gate sublemma used in the transfer proof. Decode a binary row at depth \(r\) by majority on the first \(m\) child words recursively, denoted \(D^{\rm bit}_r\). At zero take the actual bit. For a vector call the encoding valid for its vector if at least \(m-f\) children are recursively valid for it, with the same children for every panel. This implies the componentwise majority reading. No validity assumption is imposed on a binary input to an ordinary gate.
+
+Gate 1 promotes, 2 and 10 copy, 3 and 4 are constants, 5 complements, 6 and 7 are swap halves, 8 and 9 are the halves of
+\[
+(x,y)\longmapsto (\neg(x\land y),x).
+\]
+At depth zero promotion gets the raw emitter. A binary gate is jointly specified at both positions. In particular the second half uses the old left input. A failed half can cost the whole gate. There is no message path from one private plane to the other.
+
+\subsubsection{Explicit network}
+
+For each operand a parent gate has \(m\) designated slots. In \texttt{Network} the right operand begins at virtual index \(m\), physically \(W\). Scratch begins at virtual \(2m\), physically \(m\). Each input is copied before use. To clone \(x\) into fresh \(y\), set \(y=1\), apply gate 8 with its other half, complement the left output, then copy the receipt on the right. This leaves two copies. For a sort of two private values clone both, compute AND via 8 and complement on the originals, and OR via 8 on the two complemented clones. Keep the OR first and AND second. Adjacent insertion sorting and entry \(\lfloor r/2\rfloor\) from zero on \(r\) entries give strict majority, tie zero. All inputs to the last sorts are cloned, keeping subsequent writes to the designated outputs disjoint from all pending sources.
+
+For each participant and operand run \texttt{om} at depth \(f\). The commander sends a clone to each other participant. At depth zero take this value. Otherwise each recipient is subcommander on the remaining group with its receipt. At each participant take the majority of that vector of reports, including its own receipt on its own subcommand. The commander itself keeps its input. Call this for all commanders.
+
+Each participant then takes the majority for each operand and computes the gate on its results. This is a predetermined circuit. The only special prefix, for gate 1, puts a child 1 at position zero on the first row, clones into positions \(1,\ldots,m-1\) and proceeds with the full ordinary COPY network. All spare ticks are child COPY. In particular the last operation on arbitrary prefix results includes the entire ordinary broadcast protocol.
+
+A binary operation on \(x,y\) brings \(y\) to \(x+1\), performs the two-output operation there, then reverses the swaps. If \(y>x\), shift left down to \(x+1\). If \(y<x\), swap along \(y,\ldots,x\), then \(x-1,\ldots,y\) in descending order. The latter transposes \(y,x+1\), restoring \(x\) before the gate. Every unspecified slot is COPY. Unary networks stay within a single tile and paired networks within two tiles. There is no use of an undeclared initial scratch value.
+
+A recursive depth-\(d\) broadcast has at most \(1+m+\cdots+m^d\) calls and each uses at most \(100(m+1)^3\) virtual operations including private sorts and clones. Including both operands, promotion and outputs, \(2^{h_*}\), \(h_*=100(f+10)\operatorname{bitlength}(m+1)\), bounds both total operations and one plus last slot. The printer takes \(\log_2 W=1000(h_*+100)\), \(\log_2 U=\log_2 W+h_*+10\). The largest slot plus two fits, and at most \(8W+1\) rows per operation suffice. Thus \(U\) fits the templates and \(\log_W U<1.005\). There are \(10 W U\) four-bit entries. Substituting the digit pair from most significant to least gives exactly the indicated elementary tile at any depth by induction. The two halves of a paired substitution are cut out of \textbf{one} such circuit.
+
+\subsubsection{Binary fault proof}\label{binary}
+
+A good ordinary gate with at most \(J\) bad immediate child gates in its entire one- or two-tile body produces valid vectors on every output, choosing some input vectors consistently and respecting every already valid input. A good physical operation is exact. Induct on depth. Attach owners to intended live wires. A unary error can cost its participant. A swap error costs both live owners, a send error its sender and receiver, an arithmetic error its private owner. Charge a faulty first COPY or output to its index. An in-flight clone belongs to its sender up to receipt. Movements through foreign scratch are permutations on live coordinates.
+
+A good child swap respects a valid coordinate independently of the other coordinate by the inductive assertion. A child's first good COPY on any incoming word gives some valid vector. Hence, after removing at most \(2J=f\) indices, messages between surviving participants are exact and even a message from a removed participant is a bit vector on acceptance by a survivor. Repeated sends of bad data charge the same sender. A bad scratch value that has never been assigned has no use before overwrite. These statements hold for the common removal set across panels.
+
+The oral-message recursion of \cite[Algorithm OM]{lamport} has the following two inductions. Among \(r\) parties an honest commander succeeds with \(t\) faulty others at depth \(d>0\) if \(r>2t+d\). Honest subcommanders deliver the same value by the preceding depth, and form a strict majority of the \(r-1\) reports. At depth zero honest delivery is immediate. Agreement with any commander follows for at most \(d\) faulty parties and \(r>3d\). For an honest commander use the first induction.
+
+For a faulty one the other \(r-1\) parties have at most \(d-1\) faults, so each subcommand gives a common report to the survivors, including an honest subcommander's own receipt. At depth zero agreement under this hypothesis is immediate. Thus at \(m,f\) honest participants use a common list for each operand. With valid input at least \(m-2f>m/2\) reports give its prescribed value. On an arbitrary input they still agree on some value. Final operations give the claimed valid output even including padding and possible losses at delivery. This proves the assertion.
+
+For a grouped substitution of \(h\) digits, a bound of \(J\) on failed bottom operations in the relevant body suffices at every immediate ordinary template containing any of them. Each higher ordinary template then has working operations. In following a paired operation through grouping, count any failed half in the two-tile union. A nested promotion is treated separately. Its prefix need not transmit a correct bit through an exceptional site. Its final ordinary COPY still supplies a valid vector, since the entire preceding row can be arbitrary. With all bottom positions delivered, a correct nested first promotion and the ordinary duplication and copy properties transmit the raw bit. This separates validity from capture. Only the latter requires a condition down the chain of first corners.
+
+\subsection{Control of a cluster of errors and its descendants}
+
+A block spends one period simulating one local update. The input is distributed before the old word acts on its private bits, so the simulated step can read the result of that action. The next word waits for a fresh continuation test. The following schedule locates these operations in the integer program.
+
+\begin{center}\small
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{.59\linewidth}@{}}
+\toprule
+Period & Stage & Required operation\\
+\midrule
+Ordinary & 1--3 & Distribute original packets, select commands and prepare the faces.\\
+ & 4--5 & Transmit commands along rays and collect the requested bits or reset receipts.\\
+ & 6--7 & Send original packets with their replies to each destination and calculate the next word.\\
+ & 8--10 & Measure continuation and count the replies.\\
+ & 24 & Write a terminal only with both its data and permission to continue.\\[2pt]
+Special & 12--14 & Test continuation.\\
+ & 16--18 & Test a report.\\
+ & 20--22 & Test promotion.\\
+ & 23 & Prepare a veto sheet if the report passed.\\
+ & 24 & Write a new germ if continuation and promotion passed.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The stage indices refer to \texttt{indexed} and the synchronous operations of \texttt{step}. The stage-4 reception takes place at the boundary of its time slot. Stages 23 and 24 have separate conditions, so a report can succeed even if no larger calculation starts.
+
+\subsubsection{Observations and exceptions}
+
+At rank zero take the actual public letter, actual projected reply and physical private slots. All present values are definite. At a higher name take the \(h_0\)-ballot of the \textbf{original} terminal packets at its interface. Each contributing slot must have the exact age, address, session and parity of the terminal read in \texttt{step}. Require a complete valid code under \S C.2. A missing ballot is blank. A pair uses the same original packets, each with the return at group 3 of its own distributor at the end of stage 5 of the following period, before stage 6.
+
+Use the exact ordinary receipt site and tag at that cut. A ballot on full equal pairs gives a response only to the corresponding decoded word. Two such readings agree by strict majority. The return is a positive assertion only for a requested action. Definite means \(S-128\) identical definite complete original packets, and for a pair also \(S-256\) definite equal originals with definite returns. All others that decode are optional. These are tests of finite observations. A packet of ordinary terminals may encode a work letter of either schedule of the simulated level.
+
+Let \(D_0\) be a public or private replacement flag, excluding just the explicitly planted public germ when conditioning. Emitters are not faults. Define \(D_{i+1}(v)\) by two \(D_i\)'s in \(C_d K_{i+1}\) about \(v\) separated by at least \(A\) in \(i\)-units. Here and below a vector times a constant specifies all box radii. Off this event \textbf{only the actual exceptions to child implications} are localized. No assumption localizes all later effects.
+
+At a name only use the lemma when the full comparison lies above any imposed entrance. Local child labor for one step, including incoming transmissions, old return calculations, and one previous period to analyze a restart, fits in \(C_b K_{i+1}\). Indeed every path segment of a serial job is inside the coordinatewise hull of its endpoint blocks up to one further block. The only inter-block stage is 6, with displacement at most \(S\).
+
+A guard, trials and storage are interior, and the adjacent private half costs one further block. One more period and checking a neighbouring proposal cost only a fixed number of these extents. The sum of lower expansions fits in \(2 C_d K_{i+1}\) by the pitch ratios. At an empty native start take all prehistory silent with no flags and idle resets. The upper implications on actual work then apply from the start.
+
+\subsubsection{Four implications and a delivery guarantee}
+
+\begin{lemma}[Transfer and origins]\label{transfer}
+The following are simultaneous assertions at all names of this system, under arbitrary choices of competing registrations. An enabled proposal includes losing choices from all positive sublists. A request at the issuing work letter is used as the issuer.
+
+\begin{enumerate}
+\item Off \(D_i\) each present work letter \(X_i\) is an enabled proposal on actual decoded operands, with possible suppressions. Every asserted return to a request there is sound as in \S C.5 below, even on arbitrary actual private data. For \(i>0\), a work letter requires a successful mathematical continuation in at least one named rank-\((i-1)\) room. The mathematical comparison uses the actual public modes with private computation clipped beyond its prescribed guard.
+
+\item A rank-\((i+1)\) germ at \(v\) requires either a \(D_i\) within \(C_b K_{i+1}\), or the germ at \(v^-=(v_{\rm space},v_t-T_{i+1})\) with successful mathematical continuation and promotion in its unique lists. A physical germ is a replacement or the planted seed.
+
+\item Every active ordinary rank-\(i\) working position \textbf{or enabled work proposal} traces within \(C_b K_{i+1}\) to a \(D_i\), a rank-\(i\) germ or a strictly older nonblank \(X_{i+1}\) of its registration. When directly traced via a special terminal, the outgoing corner belongs to that registration. Special work or a special proposal traces to a \(D_i\) or its own strictly earlier germ. A bare germ is a stopping origin.
+
+\item A rank-\(i\) veto requires a \(D_i\) in this region, a successful mathematical report at that rank, or a strictly earlier requesting \(X_{i+1}\) of its registration. This last conclusion is itself an issued veto, so the implication iterates.
+
+\end{enumerate}
+
+\textbf{Strong transfer.} Assume at child positions the local strong property, correct installation of definite private commands with their stated gate budgets, and definite certified returns on valid requested vectors and intended guards. Allow exceptions, including failures of soundness, in one cluster of diameter at most \(A\). Require no incompatible competing proposals elsewhere in the work and no additional germ insertions. Use actual old packets at the left interface. Assume the continuation tests of activated uncharged definite rooms succeed on the specified data.
+
+If a parent proposal has definite operands and no distinct enabled result, it is issued definitely. A definite old command gets strong installation under the stated tolerance, and a definite reply for valid requested vectors or guards. An installed two-cell operation requires both indicated halves. A veto command without exceptions reaches every child. A desired special session requires no child exceptions or competitors, and a definite germ. Its report is issued definitely on its successful test alone. Both continuation and promotion suffice for definite special handoff. In the planted comparison these strong hypotheses hold on the clear domains of \S C.6, with the stated test conditions.
+
+\end{lemma}
+The proof of Lemma~\ref{transfer} occupies the rest of this section and \S C.5. Only the sites at which an implication fails must lie in a small cluster. A value written there can travel arbitrarily far. Each use of it is charged to a geometrically specified index.
+\subsubsection{Proof by phases}
+
+Project onto one fixed registration and schedule. At positions outside the exceptions, a different clock, kind or age cannot contribute an operand to a gate of that registration by the equalities in \S C.1. It can win the physical position or suppress a possible result at an inner level. Delete that position in this projection. A positive operand that remains is the actual one. Every write including an unsuccessful one blocks fallback to the previous hold at that write. The rules for a forced silence, a wire of data zero, and no service are distinct. In particular all three input ports are overwritten before every serial computation. Padded unused jobs supply no computation. The following argument establishes the fault accounting and propagation rules for the projection.
+
+\textbf{Parking, startup and holds.} Ordinary age one is self only, at a legal group-5 terminal from the preceding age \(H\). It requires ordinary even data or special datum one. Every other ordinary position starts empty. The special age-one wire is at the bare germ itself with local coordinate zero. Neither start can reuse a freely chosen tag. At times between writes only the planes \(d=e'=0\) and \(d=e'=b'/2\) can hold. A hold copies the centre payload with the new address and no action. This deliberately allows some redundant holds. The following list accounts for all of them.
+
+In the middle plane \texttt{owned} separates the \(S\) boxes along 11 with spacing \(\lfloor b'/(4S+10)\rfloor\). Group storage is at selector \(b'/2\), bench at \(3b'/4\), trials and report at \(b'/4+g\), \(0\le g\le4\). These sites are disjoint. Group digits do not change the owner, heights or selector. A bench reads only the fresh three deliveries. Trial sites switch synchronously and overwrite on the next step. At height zero the only real deposits are the special seed and, on the other schedule, translated arrays, rays and receivers.
+
+A ray or receiver is read on its assigned next step, with every visit a forced write. Reversing a ray overwrites its old position including when silent. Only the final translated positions feed reporting. Redundant holds elsewhere in either plane are never read in place of a required write. They still have a predecessor. The serial leg check just below shows that no other deposit from an honest path reaches a usable holding seat. In particular group 90 is a permanently unused null operand in an undamaged room.
+
+A direct exception in these boxes costs the parked number. Charge \textbf{all} later uses of that owner's held data to this number. A changed original can be sent many times, including maliciously different transmissions under this index in upper accounting. The index used by another room is the prescribed port in its own memory. It is never a name asserted by the damaged sender. The same is true of a changed individual return. A damaged local accumulator or merge can corrupt its room but has no output channel except that room's specified sends, rays and terminals.
+
+\textbf{In flight and at the bench.} \texttt{indexed} fixes the same job simultaneously in every translate of a block. \texttt{route} rises or descends first to \(g'=b'/8\) in \(d\) of the source block. It moves in coordinate order excluding the two heights to the target projection, moves \(e'\) to target \(g'\), changes \(d\) to target \(g'\), finishes \(e'\), then \(d\). This uses the true block displacement, including the sign at every crossing. The route function returns the old unit port on the unique leg with remaining time in \(1,\ldots,\text{length}\). Zero-length legs vanish.
+
+The launch and terminal vertical pieces meet their own holding planes only at the endpoints. In the interior of either long cross-block motion one height is at a safe residue \(g'\). This proves the deposit claim, including when a leg changes the block of a height coordinate. The three ports are the bench, bench plus 1 and bench plus 2 along axis zero. Each is held separately. The output overwrite at the bench precedes its fourth trip. The staging time gaps exceed the time extent of a cluster. A bad bench port cannot serve again in the next job without an independent specified write.
+
+At a single flight time all simultaneous copies are translates by whole pitches. Within \(A\) dates a route moves by at most \(A\) unit strides, and the pitch is much larger. A cluster can touch at most one such moving translate within one trip. Mark the source and destination numbers of an affected transfer, or the private owner of a local job. An exception in a distributor's receiving memory likewise costs that distributor. This is intentionally generous.
+
+A corruption forwarded from one charged distributor into other rooms remains one sender index in each ballot. There is no unverified distributor-to-distributor aggregation. Stages 1 and 6 are the only distribution of originals, the former to the same cell, the latter to destination rooms. Stage 6 always uses the original from group 5 and, when needed, the sender's own group-3 claim. It never forwards a packet inferred by another distributor.
+
+\textbf{Shared face.} Stage 2 accepts a command projection only after \S C.2 has checked complete equal originals. Stage 3 serially prepares the union of the \(P\) face and the two private faces through their common zero. \texttt{face} indexes the \(b'^4\) points and the other two sets of \(b'B-1\) points, once each. \texttt{draw} suppresses irrelevant positions, combines the two arm commands at a coincident point, and chooses the proper digit gate and request bit. A distributor with no personal packet can qualify using the other senders. Each distributor parks on the copy translated by \((D_r,aD_r)\), \(1\le a\le S\). These are mutually separated by more than \(100A\). The face coordinates may touch a neighbour across a block boundary. Only the same participant number can be nearby on those copies.
+
+Every successful distributor outputs \texttt{cmd} of a complete word. This projection is idempotent, so the stage-3 check preserves that command, including guard, zero and veto. A malformed payload delivered to a drawing bench gives only the forced silence of \S C.1.2. A corruption that supplies a different legal value is still charged to its sender or the affected room by the preceding argument. The check creates no new vote, route or receiver.
+
+At \(\tau=4B^{10}\) the receiver tests \(h_1\) identical nonzero commands at distinct ports. At \(\tau-r,\tau+r\) the only respective ray jobs are at \((r,ar)\), with face coordinates unchanged. The outward return at stride one uses the actual command and its paired response. Its later positions simply copy the payload. No aggregation takes place on the plane or along another receiver's line. Translating by the two stride coordinates is injective at positive stride. The active rays are confined to one pair of spectator block residues even across face boundaries because \(SD_r\ll b'\).
+
+If an exception box touches different numbers at strides \(r,t'\), then \(|r-t'|\le A,\ |ar-b''t'|\le A\), hence \(r|a-b''|\le(S+1)A\). Include the receiver itself as stride zero. Thus either only one number is touched far out, or all relevant contacts are with individual receivers or their inner rays, far from translated preparation and collection. In the former case charge that number. In the latter case allow \textbf{every} number to lie at the affected receiver addresses. A direct exception on the incoming or outgoing ray projects to just its receiver address.
+
+A damaged receiver can affect every returning ray there. Reception or delivery failures from a missing required child side action at the receiver have the same projection. The number of projected addresses is bounded by the number of child space-time points in the cluster enlarged by a stride and fixed port offsets, including both directions and the coincident arms, less than \(J'\). Nothing carries a false return at one address into the input position of another. A group's internal reporting arithmetic is back in the corresponding private room. Its direct corruption removes that room, never just one leaf of a tree shared by other rooms.
+
+\textbf{Private tests and issue.} Stage 7 evaluates the transfer masks. A successfully assembled chunk zero in group 15 gives an activation even when its payload is zero. Stages 8--10 of each ordinary room prepare, synchronously request and count the continuation list. For each trial the central action 195 asks for both promotions with readback. The other 576 sites are the two \(17\)-by-\(17\) guards minus their centres. There is no common guard site across arms. Different trials have different coordinate 8. The indexed fold needs every guard receipt, the central tuple and the preceding sum.
+
+It starts with a zero on a live trigger. Any missing component prevents the final positive answer. Arbitrary corruption in this area costs its owner, including corruption of the stimulus. All trial locations are well inside their block and retain the owner coordinate. Every transfer of the area goes to the same bench. In each uncharged room the score used is therefore the actual certified score (\S C.5). Stage 24 writes \textbf{each} terminal location afresh using both the continuation answer and that chunk. No old group-5 hold survives a missing result. A working terminal even at just one position thus needs an accepted branch and a continuation in an uncharged room.
+
+Each genuine trial reply consists of one plus a 14-bit string. Delivery adds a further unit of presence bias. All replies used for strong delivery therefore pass the score check. A missing or out-of-range reply deletes that update, so an uncharged successful fold still needs the whole certified list. The same reasoning applies at the three special folds. Neither check changes the owner and leaf allowances or the mask counts used in \S C.5.
+
+\textbf{Handoff.} From stage 24 until age \(H\) there are no ordinary deliveries except holds and the final parity filter at the exact group-5 positions. The terminal inverse subtracts the origin's digits modulo their widths. The group starts at a multiple of \(2^{6z}\) and the packet index uses fewer low bits, so the incoming index is recovered without carry into the group. At the next age only those same positions restart on the same grid. A cluster crossing this interface can hit only one parking number in each role. A single bad partial start from a correct old tag has its own sender index, even if held throughout the next period. It has no authority as a whole vote.
+
+\textbf{Special period.} The sole undamaged source is the bare germ at its lower corner. It is held until used by owner zero in the program's numbering. There are no ordinary input ports in this program. Stages 12--14, 16--18 and 20--22 give respectively continuation, report and rare promotion, at distinct dates. Direct trigger, guard, acquisition and count operations are as above. Stage 23 uses just the report to prepare the interior \(P\) subcube of side \(b'/4\). Its issue date is \(25B^{10}\). Stage 24 uses just continuation and promotion to deposit zero payloads for the special output in all the parking boxes.
+
+At age \(H\) only an exact zero there becomes the special terminal one. These two outputs have independent requirements. The stronger special conclusion will be used only in an exception-free session. In the upper comparison an anomalous special program is allowed to fill \textbf{all} its special terminals. It cannot produce any ordinary terminal by a normal rule step. If the anomalous vertex itself claims an ordinary tag, apply the ordinary analysis at that address. An old special terminal can legitimately furnish a germ input to a later ordinary computation. Any mixed ordinary/special packet fails parity or exact re-encoding.
+
+\textbf{Total owner count.} The allocation can be made per fixed child registration and parent period, simultaneously for all source and recipient lists used by a transfer. In a box of diameter \(A\) the parked, bench and trial neighbourhoods have at most one owner number away from translated copies, and those copies have at most one number, in a different height plane. Holds count throughout, even on inactive dates. A moving job costs at most its two endpoint numbers. At most one job can have moving or bench service inside the time interval of the box, by the padded gaps.
+
+The synchronous stages and rays are separated from moving jobs. Add one far-ray number or use the \(J'\) receiver allowance. Even counting the two plane allowances, both job numbers and a ray number simultaneously, duplicating this list for adjacent periods and again for sending and receiving gives at most \(4(1+1+2+1)=20<128\) numbers per list. A single exception with arbitrary data may be at an unused location. Trace any subsequent use to its next scheduled service.
+
+A moving position must have been written on the immediately preceding edge, a bench input at its fresh delivery, and a persistent input in one of the holding sets just checked. A forged hold cannot enter an unrelated named port earlier than its scheduled read. If the exception itself replaces the scheduled vertex, charge that role. This argument is about the first divergence on each prescribed edge, not the diameter of the future set of bad data.
+
+For another offset the very same exception may launch a long trail. At a later vertex on the selected projection it either removes the projected output, or the outputs have the same checked tag, in which case all inputs actually used pass that projection's edge tests. The only unsolicited admission to a new session is the exact terminal handoff just analyzed. Thus that trail does not spend a new participant on every collision. In a lower comparison competing proposals themselves must be excluded. We prove exactly that in \S C.6.
+
+\subsection{Closing the induction, including grouped reporting}
+
+\subsubsection{Ballots}
+
+Assume the upper assertions at rank \(i\). At an ordinary parent off \(D_{i+1}\), all child exceptions needed for one transfer, including the old command and response work, are in the one box of \S C.4. For an uncharged distributor or destination, any accepted list of \(h_1\) equal inputs has at least \(h_1-128\ge h_0\) authentic whole packets. This is also true on paired lists. Away from the removed indices actual delivery can lose chunks but cannot supply a missing one, change a slot, or pair it with an invented claim.
+
+This follows from the forced write and copy checks, before evaluating the mask. Thus the old word or pair used by an acceptance really decoded. Different successful distributor branches in the same block can only give the same old command. At a nonexceptional receiver an accepted command has an uncharged distributor behind it. The only possible command there is the specified expansion of that word.
+
+In the strong direction \(S-128\) definite originals or \(S-256\) definite pairs still contain at least \(S-384\ge h_1\) reliable members after transit losses. Select the corresponding mask on every needed port. Definite wires in a deterministic calculation force that branch. Every positive alternative offered under the other masks is backed by actual operands. A different branch cannot defeat an intended unique value. In particular a merge with a definite value and optional equal values has a definite result, since the mask retaining just the definite value is available. This reasoning applies also to a definite distributor command and then to its last ray ballot.
+
+\subsubsection{Reading a tree with missing branches}
+
+Consider one uncharged distributor, at its own bench, with an accepted acquisition request. The actual target is the componentwise \(D^{\rm bit}_{h_{i+1}}\) of the physical last row of the named rectangle at its fixed nested date. That row exists for every public history regardless of which instructions were successfully installed. A healthy child reply is the corresponding \(D^{\rm bit}_{h_i}\) of its own bottom row by induction. The bottom time digit at every substitution is the last digit for readback, so these rows are exactly the contiguous constituent rows. The two requested terminal rows from a common promotion are separate for positive depth. At zero the physical return reads the actual slots.
+
+Here is the exact tree implemented by \texttt{readjob}. Put \(L=28b'\), \(Q=J'+1\). Leaf \(v=(2j+\sigma)b'+r\), \(0\le j<14,\ \sigma=0,1,\ 0\le r<m^h\), tests the bit \(j\) for \(\sigma\) in a positive response at the last child time coordinate \(B-1\), arm \(\lfloor j/7\rfloor\). Convert the \(h\) base-\(m\) digits of \(r\) to the same digits in base \(W\) for the line coordinate. This is group 20, with blank padding to length \(L\). These are precisely the positions requested by the digit test in \texttt{draw}. At depth \(k=0,\ldots,h-1\), retain \(r<m^{h-1-k}\) and use children \(mr+t,\ 0\le t<m\), same component and sign. For each node store in group 21 at
+\[
+((kL+v)m+t)s_b+u,\qquad 0\le u<s_b,
+\]
+the positive assertion of at least \(u+1\) among the first \(t+1\) children. The update is
+\[
+F(t+1,u+1)= F(t,u+1)\ \lor\ [F(t,u)\land E_t].
+\]
+The true count-zero input is the live authorization. Impossible entries come from group 90. \(E_t\) is the actual evidence leaf or the preceding depth's last count entry. This is opcode 4, so an erased operand does not turn into an affirmative fact. Group 23 folds the two root assertions into the requested tuple by opcode 12, requiring a bit only on requested arms. Opcode 13 seals the tuple or checks the applicable guard root. If an irrelevant tree also has data, the original accepted command controls whether its answer is used. There is no joint internal tree wire shared among the uncharged distributors.
+
+For soundness allow both signs at up to \(J'\) exceptional leaf positions across the \textbf{whole} calculation, and arbitrary omissions elsewhere. At a bottom majority the contrary sign can have at most \((m-1)/2+J'<s_b\) potential votes. At the next layer every positive child is already correct. Iteration proves the root claim and rules out simultaneous contrary assertions. The count recurrence under erasure is one-sided by induction on \(t\). All jobs of a compromised reporting bench are instead excluded as an owner, before this leaf calculation. This is why an error in the last internal gate has not been budgeted as a leaf.
+
+If the actual encoded vector is valid recursively, at least \(m-f\) designated children at each required node are valid for it. At the bottom at most an additional \(J'\le f\) such calls can fail, leaving \(m-2f\ge s_b\) definite assertions. At a higher node apply the same argument to its valid children. The count recurrence has a definite proof of each attained threshold, using either input mask for the OR. All requested components are therefore definitely returned.
+
+For a reset rectangle group 22 visits the \(b'B\) positions of that arm in row order. Its entry after \(t\) positions and budget \(u=0,\ldots,J'\) asserts at most \(u\) missing. It is the OR of the preceding \(u-1\) entry (unavailable at zero budget) and the preceding \(u\) entry AND the next receipt. Initially all nonnegative budgets have the live authorization. This is again opcode 4. The final \(J'\) entry means at least \(b'B-J'\) positive receipts. With at most \(J'\) fraudulent sites, at most \(2J'\) subrectangles can fail to be geometrically clean. At zero a genuine guard is an unconditional reset even if the resulting bit was itself replaced. For strong delivery, at most \(J'\) exceptional children suffice for every actual required guard count.
+
+A clean guard therefore cuts all private paths. In detail, take a crossing of the eight-layer guard and start near its middle. Stop at the first unit displacement in maximum norm measured in current rectangle units. The subpath and a neighbourhood meet at most \(9^2\) clean boxes. At most \(2\cdot9^2J'\) arbitrary children have to be avoided. Along the coordinate realizing the displacement there are at least \(W\) child units of travel. Discard 20 at either end and the projections of these arbitrary children with ten units of margin each way.
+
+The chosen \(W\) leaves a crossing with clearance at least six even with the one-step overshoot. Start there and stop at the first unit displacement in child units, wholly among clean boxes with the same neighbourhood margin. Iterate with the two separate scale factors. At physical scale a private path would contain a reset with no predecessor. At depth zero this follows directly from the guard width and step one. Thus every guarded actual reading agrees with clipping all outer private inputs to a common fixed value. An emitter dependency also stops at its emitting site. No assumption about a successful acquisition program was used for this assertion.
+
+\subsubsection{Joint upper and lower step}
+
+At zero, post-replacement control outside \(D_0\) follows the table, selected inputs are actual, requested returns are actual and the private rule works. A forced germ replaces an ordinary action by an allowed erasure for upper purposes, and the plant uses only later steps. For the induction use \S C.4.3 and \S C.5.1. A parent response ballot contains at least one uncharged distributor. Its claim must have the authorization of the decoded word, so \S C.5.2 proves soundness even when the input word's own origin is unreliable.
+
+For installation under the strong hypotheses, a definite command produces definite positions apart from the \(J'\) allowance including any exceptional child transfers. For a two-cell gate take the union over both halves and count a failed half against the operation. This is below \(J\). Apply \S C.3 inductively to the working child operations, and to the digit levels within this group. This argument uses old actual words and their requested actions.
+
+It does not assume that the new word of this transfer has been generated. It yields valid last-row vectors for the required central promotions, and strong reporting then follows from \S C.5.2. At least \(S-128\) uncharged distributors can claim a required return. Intersecting with the \(S-128\) definite originals gives \(S-256\) definite pairs. A veto instruction has all required child commands definite apart from the receiver allowance, with no loss at all when the child region has no exceptions.
+
+A successful ordinary parent work ballot contains an uncharged destination. Each chunk in it came from some complete accepting branch in that room, with the continuation confirmed. The mathematical test really passed by the guard and reporting proof, since loss of any trial prevents the final sum. Each branch uses actual neighbour operands by \S C.5.1. The mixed code argument of \S C.2 therefore makes the decoded word an enabled parent proposal, including its particular tag.
+
+This proves item 1. For strong transfer choose the definite branches in \S C.5.1. Since all possible parent answers agree, all their accepted offers give the same chunks. The activation, successful test and per-chunk output are definite in each uncharged room. At least \(S-128\) of them remain. This proves the ordinary strong claim, subject to establishing the successful tests in \S C.6.
+
+For item 2, if no \(D_i\) is present, every special terminal in a germ ballot requires the sole corner start by the positive paths in the special period. Its issuing predicate requires both calibrated comparisons. No ordinary terminal passes the special read. All lists and their dates follow from the corner alone. In the absence of competitors and child exceptions the same gate induction gives all required outputs of the special schedule on definite stimuli, using the report separately. This proves item 2 and the special strong assertion. A faulty session covered by the first alternative of item 2 has no restriction on its own special packet population.
+
+For item 3 trace a position, including an unfinished scratch gate or a losing proposal, through any actual required positive stimulus. A silent branch is never a source, including at a zero, a base case or a padded job. The predecessor has the preceding age on that registration until age one. The bounded extent follows from \S C.4.1. A \(D_i\) anywhere in the relevant region suffices as a stop. Otherwise a special wire reaches its own earlier germ. An ordinary age-one wire may have just \textbf{one} old terminal chunk. Go through the preceding calculation as well.
+
+A special chunk needs the preceding special germ and the current ordinary registration passes through that germ's outgoing corner. An ordinary chunk had to pass stage 24 and an actual merge from a nonempty accepted input branch. That branch used at least one old \(h_1\) list and hence a nonblank parent ballot. This parent is strictly earlier, even when the position under examination was the first wire or only a proposal. No decoding of the intermediate partial packet is needed. In particular a legitimate stray trail can restart once on a fragment, but another terminal needs a whole authenticated input unless the trace stops on an exception. This proves the asserted trace, including a restart following corruption of a long hold.
+
+For item 4 in a \(D_i\)-free region an actual issuing action 4096 can be produced only on the shared ordinary face or the special report plane. The projection of a hold, movement, arithmetic output or terminal has action zero. The other synchronous selectors can receive only the scheduled acquisition and guard data by the deposit check. The ordinary face requires a distributor vote backed by a complete old ballot requesting this veto. The special plane requires the report test, with its full sound evidence. The old ballot is strictly earlier and is itself a request of the same kind. This proves item 4. Together these arguments close the upper induction without assuming that the projected history could be extended as a noiseless execution.
+
+\subsection{Availability on the intended history}
+
+\subsubsection{Exactly which tests the program uses}\label{ordtests}
+
+Write \(p=(1+e^\beta)^{-1}\), \(p_*=(1+e^T)^{-1}\), \(\lambda_0=(1-2p)^2/2\). Choose a positive rational \(\ell<\min_{[a,b]}\lambda_0\) and integer \(d_c>64/\ell^2\). The approximation argument to the printer is a deterministic binary tape machine writing successive binary fractional words for upper dyadics of \(p_*\) converging to it, in \([p_*,1/2]\).
+
+This is obtained from the given increasing approximants to \(T\) by taking outward upper approximations to the decreasing continuous map, minima with \(1/2\) and all earlier outputs. For instance use the factorial series for the exponential with a geometric remainder after index \(2\lceil b\rceil+2\), and round the reciprocal up. This is done by the enumerator at its own pace. The program takes only \(n\) of its steps. No time bound on producing the next approximation is necessary.
+
+\texttt{quant} represents the two sides of the initially blank tape as two integers with nearest digits low, the right stack including the head. The transition at twice the state plus the read bit contains the next state, write bit, move direction and a two-bit emission (none, append zero, append one, commit). On the initial plateau of \(j_{\min}\) ranks set \(q_i=3/4\). Let \(u_i\) be the last committed upper value, or \(1/2\) if there is none. After the plateau put \(q_i=u_i+2^{-n}\lceil 2^n/n\rceil\). Thus \(q_i\ge p_*+1/n,\ q_i\to p_*\). The score parameters stay in \([0,1]\) for large \(n_0\). Using \(n\) fractional bits instead of a logarithmic mesh is harmless because we sum only complete scores in binary.
+
+At selector 0 or 1 test continuation with \(N_i=n^{12}\) trials and \(Z(q_i+3/n)\). At selector 2 test report with the same count and \(-Z(q_i+1/n)\). Require mean at least \(1/(nd_c)\). The five emitter treatments are \(p,0,1,1,0\), and the last two are \(0,0\). A pair of signs at treatment \(x\) has probabilities \((1+sm'\lambda_0(2x-1))/4\) for values \(s,m'=\pm1\). In each trial write \(A',L,H',H'',L'\) for the first five products in order. The score of \sect{factors} is
+\[
+Z(q)=-[A'-(1-q)L-qH'](H''-L')/4 .
+\]
+In the program the complemented XOR of the vectors gives bits \(1_{\text{product}=+1}\). Substituting \(2b-1\) gives exactly the integer in \texttt{score} equal to \(4n2^n(1+\text{signed score})\). The report interchanges the last two bits of the five. \texttt{enough} compares the cleared sum, maximum \(8n2^nN_i\). Selector 3 counts ordered products \(+1,-1\) on panels six and seven, requiring \(4\cdot\text{count}\ge3M_i,\ M_i=a_1z\). All lists need every receipt. The indices \(r=1,\ldots,N\) have offsets \(2000C_d((4N^2+1)r+r^2)\) in coordinate 8. They are interior and spaced, and their positive differences determine the two indices by quotient and remainder followed by the difference of squares. Different ranks' promotion difference ranges are disjoint in physical units for large \(n_0\).
+
+At rank \(i\) a fixed test is favorable for continuation if \(p\le q_i+2/n\), adverse if \(p\ge q_i+4/n\). For report these conditions are \(p\ge q_i+2/n\) and \(p\le q_i\), respectively. Under \(p>p_*\) take the first \(j\) with \(p\ge q_j+2/(j+n_0)\). Call the following prescribed event the \emph{plant}. Start it at \((x,t_0)\) by a uniform replacement to the germ. Put \(t_{h+1}=t_h+T_{h+1}\).
+
+At the prescribed promotion corners at levels \(h<j\) require the two ordered raw products. There are no forced controls other than the starting germ. Conditional on this event the individual arms at each planted pair are still fair. All other randomizers retain their independent laws. The prescribed promotion trials are on distinct dates at distinct levels. The spacing gives the single shared trial bound proved in \S C.7.1.
+
+\subsubsection{Defects and competitors}
+
+We assign a potential event to each physical name. A statistical alarm and a mark are specified quantitatively in \S C.7. Define \(G_0=D_0\) and
+\[
+G_{i+1}(v)=[\exists D_i\text{ in } C_b K_{i+1}\text{ about }v]\ \lor\
+[G_i(v^-)\land P_i(v^-)] ,
+\]
+where \(P_i\) is the mathematical promotion success without continuation. Item 2 covers every unplanted germ. In the planted calculation remove the forced public replacement from \(D_0\), retaining the private flags there. Use \(G^o\) with the planned \(i\)-origins, \(0\le i\le j\), omitted at their own recursion step. Only one successor can be created from a planned origin without an exception. This is the next planned origin, or at the very end the rank \(j+1\) successor at \(t_{j+1}\). For strictly earlier origins omit that last successor. At the endpoint a competing bare germ of rank at most \(j\) is still covered by the recursion (its predecessor is strictly earlier). No genuine promotion from the last planned origin is charged as a foreign statistical test.
+
+Write \(E_0=D_0\). For \(E_{i+1}(v)\) take the union in the box \(C_d K_{i+1}\) of a pair of \(E_i\)'s at separation at least \(A\) in child units, any \(D_i\) or \(G_i^o\), and any ordinary favorable rank-\(i\) continuation statistical or geometric alarm with registered corner there. Special-list alarms are handled separately. An \(i\)-site is clear if it has no \(E_i\) and has no foreign centre \(D_l,G_l^o\), \(l\ge i\), within
+\[
+(10+4\,2^{i-l}) C_b K_{l+1}.
+\]
+In a blank-start history consider the desired interval \(I_h=(t_h,t_{h+1}]\). At rank \(h\) use its special session, and at \(i<h\) the ordinary periods with congruences determined by \(x,t_h\). A conflicting tag or even a losing proposal at a required rank-\(i\) work position forces a foreign centre at some \(l\ge i\) within \(4C_b K_{l+1}\). For this test compare tags with the same underlying rank-\(i\) grid. Different underlying grids compete at their first differing finer level. By item 3 follow strictly earlier words to a germ or exception. The dates decrease by positive integers, ending in finite time at a blank start. Radii sum to at most \(2C_b K_{l+1}\), allowing the stated extra room for the proposal. A directly present unplanned germ is covered too. The following exhausts planned stops.
+
+\begin{itemize}
+\item For \(l>h\), \(t_l\ge t_{h+1}\), too late as a strictly earlier origin.
+
+\item For \(i<l\le h\), the planned corner and date have exactly the intended residues modulo \(K_{i+1}\). Every upward passage fixes these residues. The direct trace through a special terminal fixes its outgoing corner even when its other chunks vanished.
+
+\item For \(l=i<h\), the special work ended by \(t_h\). An ordinary restart from its terminal has precisely the intended registration.
+
+\item For \(l=i=h\), only its special session can be active through \(t_{h+1}\). An ordinary start from its terminal is strictly later.
+
+\end{itemize}
+
+A planned bare germ at the operating rank is at the excluded left endpoint or earlier. These possibilities do not explain a conflict. The argument does not presume that the hoped-for plant actually succeeded. Arbitrary old packets at the left endpoint are used as they stand.
+
+\subsubsection{Strong induction on clear sites}
+
+For a clear parent and its child work box of radii \(C_b K_{i+1}\), the exclusions of ranks \(l\ge i+1\) are inherited by the triangle inequality, since \(K_{i+1}/K_{l+1}\le2^{i-l}\). Rank \(i\) foreign centres are excluded throughout the needed margin by the single-centre clause of \(E_{i+1}\). Thus even an exceptional child cannot introduce an incompatible proposal there by \S C.6.2. The only uncleared children are \(E_i\)'s in a box of diameter less than \(A\). Here the exclusion of \textbf{single} \(D_i\)'s matters. Localizing only pairs would not eliminate trails at other offsets.
+
+Induct from clear physical sites where the deterministic rule and actual readings give the strong claim. At a clear parent, apply the child assertion on the needed ordinary periods inside \(I_h\) and on side periods contained in its closure. A definite old word gets the installation just proved in \S C.5 before the new transfer. Valid readbacks and guards therefore give definite replies. At an uncharged test location with definite activation the preparations are definite by the child property and exclusion of competitors. The central promotion has a valid final vector on each arm even with a bad prefix by \S C.3, so \textbf{all} its returns are available. A direct defect at the rank of the testing room has already removed its owner. In a desired special test the operating region will have no such defect at all.
+
+For a rank-\(i\) list mark a trial when there is an \(E_l\), \(l<i\), within \(10 C_b K_{l+1}\) of the physical raw corner including its true draw date. An unmarked trial in the preceding situation captures the raw signs. Indeed the entire first group of the central promotion at rank \(r=i>0\), including transmission work, lies within \(10 C_b K_r\) of its draw. Absence of every \(E_{r-1}\) there plus inherited exclusions makes every required child clear. There is hence no lost child position of this group. Ordinary operations work on their indicated valid data, tolerating their own smaller-scale losses.
+
+The only special child whose raw capture remains to be proved is at the first corner. Repeat the argument there at rank \(r-1\), with the same physical corner and nested date. At rank zero the required good physical gate reads the actual emitter. Reading back through the required ordinary duplications, final copies and valid trees proves the claim. Guard coverage identifies the actual readings with the clipped ones. This argument does not require the entire physical rectangle to be pristine.
+
+At the ordinary lists in this induction \(i<h\le j\), hence continuation is favorable. The absence of the two corresponding alarms ensures mathematical success by \S C.7.1. With complete definite inputs it is issued by the actual circuit. The \S C.5.3 strong transfer now gives the definite new word whenever its branch condition holds. This is a joint induction on delivery and on old side actions. It never needs a response of a new word to validate its own birth. A partially available unrelated branch cannot suppress a definite common result.
+
+For a desired germ period require no \(E_h\) within \(C_b K_{h+1}\) about its origin, no rank \(l\ge h\) foreign centres within \(20 C_b K_{l+1}\) about it, and no relevant special alarms. This gives the no-exception case for all its required rank-\(h\) roles. Below \(j\) at most \(M_h/4\) marked trials leave enough of the planted signs. Favorable continuation succeeds, giving the definite germ at the next interface.
+
+At \(j\) the favorable report by itself gives the definite initial \(P\) drawing. Its physical side is \((b_j/4)L_j\). Follow the designated subcell of any point downward. Unless some \(E_l,\ l<j\), is within \(10C_b K_{l+1}\) about the point, every position needed in the next group is clear with no direct losses. Strong veto propagation then gives the next child and ultimately a physical veto. This proves the promised strong property, including the hole cover, for the actual program.
+
+\subsection{Probability estimates for the source}
+
+The four implications in \S C.4.2 control arbitrary histories. The delivery guarantee also needs the clear regions of \S C.6.3. All costs below are bounds for events in the forward histories.
+
+\subsubsection{Statistical and geometric costs}
+
+Fix the public modes and past on the physical date of a candidate list. Iterating the common shared subdate gives exactly one such date. Old actions determine this drawing before the private seeds of that date. The two perpendicular planes intersect only at the raw corner, and even arbitrary actions cannot change the allowed parent sets, or use another panel's data. Clip beyond each guard with common fixed boundary bits. Thus \sect{factors} applies even to a damaged experiment. Each product expectation is affine in the treatment, say \(f(x)=f(0)+xg\), and independence of the primed panels gives
+\[
+\mathbb EZ(q)=(q-p)g^2/4,\qquad |Z(q)|\le1.
+\]
+Item 1 and \S C.5 convert an actual ordinary acceptance in a healthy room to exactly this mathematical event. Items 2 and 4 do so for the special computations when no relevant child exception occurs. We never condition on guard success or on selection of a report.
+
+Trials at distinct coordinate 8 are independent given the public field and past. An adverse thermal success costs at most \(\exp(-c_2 n^{10})\) by the bounded independent sum inequality for the \(n^{12}\) scores. For a favorable comparison let \(Y_r\) indicate a difference of any of the five clipped products from the raw ones and \(b_r\) be its conditional probability. If at least half have \(b_r\le\ell/8\), their gains exceed \(\ell\) by comparing each endpoint mean to its raw mean with error at most \(2b_r\).
+
+The favorable mean is at least \(\ell^2/(8n)\). In that case alarm on mathematical failure. Otherwise the expected mismatch count exceeds \(\ell N_i/16\), and alarm on fewer than \(\ell N_i/32\) actual mismatches. These alternatives have total probability at most \(2\exp(-c_2 n^{10})\) with a fixed smaller \(c_2>0\). The geometric alarm is at least \(\lceil\ell N_i/32\rceil\) marked trials. By \S C.6.3 outside these alarms a favorable list in a required healthy area succeeds. The promotion geometric alarm is more than \(M_i/4\) marks.
+
+For promotion, the two equally treated panels give the ordered signs with conditional probability at most \(r(1-r)\le1/4\) at each trial. The upper threshold costs at most \(\exp(-M_i/2)\). Given the plant, a proposed other list can share both arms of a planted pair only at its own corner. Two such coincidences determine the rank, both indices, translation and date by the difference property in \S C.6.1. Single-arm intersections leave the unconditioned marginal and cannot link distinct trials because of coordinate 8. Grant one trial for free. In the remaining \(M_i-1\) trials the required excess over the mean is at least \(M_i/2-1\), giving the bound \(\exp(-M_i/4)\) for other candidates at sufficiently large \(n_0\). The temperature panels are separate. The plant itself costs at least
+\[
+\frac{u_0(p)}{2^{w_0}}\ 16^{-\sum_{i<j}M_i}.
+\]
+Each required sign has probability at least \(1/4\), and the starting replacement is independent. No absence of noise in a growing box is being purchased.
+
+We bound the cost of the lists and defects of \S C.6. For specificity put \(s=10^6,\ a_1=10^{13}+1,\ F_i=\log T_{i+1}+100\log T_1\). Take a rational public and private replacement floor \(\delta=T_1^{-A_0}\) with large fixed integer \(A_0\) chosen below, and an integer exponent \(b_u\) making \((1-\delta)[4p(1-p)]^{b_u}\le\delta\) throughout the window. Put \(u_0=\delta+(1-\delta)[4p(1-p)]^{b_u}\). The group of 15 replacement flags per site is included in \(D_0\). The probability of a replacement still counts if its output is unchanged.
+
+\paragraph{What counts as a witness.}
+Expand an occurrence of \(D_i,G_i,G_i^o\) or \(E_i\) at a given name using its defining alternatives. Record one choice whenever a union is used. A pair records both centres, and a geometric alarm records a threshold-size subset of marked trials together with one cause for each mark. At the leaves we have either grouped replacement flags or statistical tests at specified names, with the private inputs clipped as above. The latter tests refer to actual public modes, whether or not the program finished. The formal support is the box of underlying flags or private draws, with the public modes treated as given when bounding each test. It is not a claim that the modes are locally determined.
+
+Give a primitive leaf the square root of its probability bound. In particular a grouped flag costs at most \(\sqrt{30\delta}\) by a union bound. Multiply along each witness and sum over the choices. Let \(d_i,g_i,e_i\) bound these sums for defects, germs and losses of delivery, respectively, uniformly over names. For \(g_i\) take the larger of the two germ bounds. At fixed dates the statistical estimates multiply on disjoint formal private supports by conditioning on that date's public field, then iterating from latest to earliest.
+
+The raw estimates multiply separately. Intersect by the geometric mean of these two bounds. This avoids assuming the realized fault flags independent of the measured data. Formal supports of \(D_i,G_i,G_i^o,E_i\) fit in \(2C_d K_i\) by induction. Pair supports are disjoint by \(A>1000C_d\), genuine promotions have different dates along a chain, and separate marked trials have disjoint lower supports by the coordinate-8 spacing. This verifies the witness products also under planting. Only the registered expression for \(P_i\) enters the genuine-promotion term. Item 2 is what permits exactly one predecessor there.
+
+For example the defect and germ recursions give
+\[
+ \begin{aligned}
+ d_{i+1}&\le C T_{i+1}^{50}d_i^2,\\
+ g_{i+1}&\le C T_{i+1}^{25}d_i+g_i e^{-M_i/8}.
+ \end{aligned}
+\]
+The powers 25 and 50 count possible centres and pairs of centres in the indicated box. There is no such factor on the last term. A successful promotion determines the predecessor exactly, and its adverse probability bound contributes a square root.
+
+\paragraph{Bounds uniform in the rank.}
+We can take
+\[
+d_i\le e^{-100s(1.8)^iF_0},\qquad
+g_i\le e^{-10sF_i},\qquad e_i\le e^{-sF_i}.
+\]
+At rank zero all three bounds follow from the grouped flag estimate for large \(A_0\). For the induction, \(F_{i+1}\le1.4F_i\) for large \(n_0\) by summing fourth powers, and a pair costs at most \(C T_{i+1}^{50}\) times the old square. The increment in \(10sF_i\) is at most \(160s\cdot100\log B_i\). The paired term for \(e_{i+1}\) costs \(C T_{i+1}^{50}e_i^2\). An \(E\) single-centre term costs at most \(C T_{i+1}^{25}(g_i+d_i)\).
+
+A mark has weight at most \(\eta=\sum_{l\ge0} C T_{l+1}^{25}e^{-sF_l}\to0\). Geometric costs are at most \(2^{N_i}\eta^{\lceil\ell N_i/32\rceil}\) and \(2^{M_i}\eta^{M_i/4}\) respectively. Together with the square roots of the statistical bounds these fit with summable slack after all fixed room counts and \(C T_{i+1}^{25}\) candidate centres, since \(\log T_{i+1}=O((n+1)^5)\). The strengthened raw estimate \(d_i\le\exp[-(A_0/10)(1.8)^i\log T_1]\) follows by the same square induction for sufficiently large \(A_0\). Complete rather than partial score use does not increase any upper cost, and \S C.6.3 proves the required lower delivery.
+
+\subsubsection{Forgetting and finite resampling}
+
+Apply \app{sparse} with \(r_0=T_1^{1/2}\), \(r_m=r_0^{(7/4)^m}\), isolation distances \(r_m^{1.50}\). Assign an event covering a fixed multiple of \(K_{i+1}\) to the first \(m\) with \(r_m\ge C_*T_{i+1}\), taking \(C_*\) larger than ten times all formal support constants. Then \(\log r_m\le2\log T_{i+1}\) for sufficiently large \(n_0\). For source dimension 25, or projection on the sheet's five coordinates, the primary bound at a fixed name is below \(\frac12 r_m^{-10^4}\) by \S C.7.1, including unions over \(O(T_{i+1}^{25})\) nearby centres. Disjoint projected boxes imply disjoint original formal supports.
+
+The pair induction of \app{sparse} thus gives the power cover, with visits to constant enlargements occupying less than \(1/8\) of every sufficiently long bounded-step strictly height-monotone path from a fixed point except with probability \(O(n^{-100})\) for length \(n\). Specifically discard scales \(r_m\ge n^{1/3}\) meeting the path ball, and sum \(O(r_m)(1+n/r_m^{1.33})\) visits per smaller scale. Two histories use the sum of their visit bounds under any coupling.
+
+Use directed height \(C_t t+C_s(s_1+s_2)\) plus register phases. The phases put controls first, emitters before private gates, and order after public control. Take \(C_s\) larger than the phase span and \(C_t\) coprime to it and larger than that span plus \(2RC_s\). The program's only within-date private edges are from smaller row or emitter phase. All steps have bounded size and strictly ordered height. A primitive coordinate change and bounded phase shifts put this in \app{boundary}.
+
+\textbf{Warm source.} For \(p>p_*\) fix \(i_*\) with \(p\ge q_{i_*}+4/(n_0+i_*)\). By item 3 any nonblank physical letter either stops at a \(D_i\) or germ up to that rank or reaches a nonblank \(X_{i_*+1}\). Use item 2 for the germ stops. By items 1 and 2 the latter word requires a rank-\(i_*\) adverse continuation or a nearby raw defect, expanding \(D_{i_*+1}\) once when necessary. Include the special continuation too.
+
+These are power-cover events by \S C.7.1. For a tilted entrance keep a buffer larger than the entire stopped expansion, including both periods in a partial trace and the germ-majorant chain. For example \(100(1+C_t+2C_s)C_d T_{i_*+1}\) suffices for the geometric sums. In that interior the acyclic ancestors above the entrance can be exposed in native-date order. All probability estimates are for each fixed entrance.
+
+A difference between fixed entrances on common maps needs a path of differences back to them. At public differences one control is active. Private differences require an active control in at least one history since blank resets use identical maps. Emitter seeds agree. A fixed positive fraction of the path from the test point fits above the buffer. The two power covers preclude it except with probability \(O(n^{-100})\). This is the test of Theorem~\ref{pair} with transverse dimension 24. Its fixed-pair amplification gives exponential forgetting and the full Gibbs assertion for the source alone.
+
+\textbf{Reference histories on the whole window.} Start blank at a finite native date. For the infinite within-date order first truncate below in row height and take finite-cylinder subsequential limits by compactness of the joint space of letters and random maps. Local equations and freshness above any tilted interface pass to the limit since each dependency respects that height. At a finite blank start item 3 must terminate on a \(D_i\) or germ, without a warm cutoff. By item 2 and \S C.7.1 this gives the same power cover.
+
+As the starting date recedes, activity uncovered through a finite set of scales has probability bounded by the summable higher-scale tail, uniformly. Finite scale tests are cylinders. The cover therefore holds in any joint limit including translated ones. On identical seeds any two such limits would need infinite paths of differences for any disagreement, excluded by the two path estimates. Conditional independent copies given the seeds hence coincide.
+
+The reference law is invariant and a measurable function of the independent seeds. Resampling finitely many seeds, each difference has a finite ancestry to a changed seed and each such seed can have only bounded-length forward paths of differences almost surely by the same estimates and finite branching. This proves finite-resampling stability. The argument requires the trace for \textbf{all active positions}, not just issuances. It does not claim cold forgetting for arbitrary entrances.
+
+\textbf{Cold vetoes, including equality.} Now \(p\le p_*\le q_i\) for every \(i\). Item 4 iterates from every physical veto until a \(D_i\) or an adverse report in a blank-start history. There is no bare-germ cost in this cover. In dimension \(25+k\) take the superpolynomial estimate of \app{sparse} with \(\lambda=1.9\), exponent \(A_s'\) satisfying \(A_s'(2-1.9)>1.50(25+k)+2\) and enlarged for the required fixed error probabilities. At the assigned index \(m\), with \(\theta=\log_{7/4}(1.9)<3/2\),
+\[
+(\log r_0)1.9^m\le C\log T_1(i+1)^{5\theta},
+\qquad
+(\log r_0)1.9^m\le C' (i+n_0)^{5\theta}.
+\]
+These follow from the assignment and \(\log T_{i+1}/\log T_1\le(i+1)^5\). The first is absorbed uniformly by the strengthened raw bound choosing \(A_0\) after \(A_s'\), since \(1.8^i/(i+1)^{5\theta}\) has a positive infimum. The second is absorbed by the adverse report cost since \(5\theta<10\). Allow all nearby centres and summable slack. Independent planes multiply witnesses. The cover passes to the reference limit by cylinder truncation as above.
+
+\subsubsection{A blocking event at one scale}
+
+Replicate the source independently in \(Q\in\mathbb Z^k\). Take \(k=600000000000000\). This satisfies \(k-1>4(4a_1\log16+2)\) even using \(\log16<3\). Let \(K_v=16^4\). The five voter groups are \(\{0,\ldots,15\}^4\) and its four translates by \(160e_j\). At each such \(P\) offset at the preceding date require no veto at this \(Q\), and order one at this \(Q\) and all \(2k\) nearest \(Q\) neighbours. Propose one on at least \(4K_v\) successes and zero otherwise. Use independent binary uniform replacement with its own sufficiently small positive polynomial rate of the same form as \S C.7.1. Choose it small enough for both class-zero budgets of \app{sparse}. Its maps preserve order in the coupled dynamics.
+
+For the warm \(j\), given the plant, failure of any \S C.6.3 special domain condition or relevant alarm has probability below \(1/10\) uniformly in \(j\) for large \(n_0\). Indeed the single-centre sums are bounded by
+\[
+C\sum_h T_{h+1}^{25}e^{-sF_h}
++C\sum_l(l+1)T_{l+1}^{25}
+(e^{-10sF_l}+e^{-100s(1.8)^l F_0})
+\]
+plus the summable special-list bounds of \S C.7.1. No fresh test is evaluated conditional on these domains being clear. The special strong assertion and \S C.6.3 give the intended sheet with holes covered by nearby \(E_l\)'s. Set \(D=\lfloor L_{j+1}/10^5\rfloor\). Translate the plant so this sheet covers the \(P\) cube of radius \(2000D\) at a prescribed date and spectator location.
+
+Use the following blocking event. Initialize \(Y=1_{\{V=0\}}\) there and propagate for \(D\) dates on the interior shrinking by 175 per date, declaring one on an order replacement or on providers with \(Y=1\) in at least two groups. Blocking means no path through ones with step at most 175 from within \(200D\) of the centre at the top to the initial date.
+
+To see why this blocks the voter, call the initial date \(\tau\). At \(\tau+1\) an order one without replacement needs \(4K_v\) successful votes. They use more than one group, and each required \(V=0\) in the same plane at \(\tau\). Hence \(Y=1\). At later dates the old order in the same plane is also required. Induction gives \(Y=1\) wherever the order is one after \(\tau\) in the shrinking box. An unmarked one at the top would allow \(D\) successive stays in that plane by \S 3.2. The final provider has \(V=0\) at \(\tau\), giving the last required \(Y=1\). All the steps stay in the box. This would contradict blocking.
+
+Conditional only on the plant, project the potential holes from \S C.6.3 and the independent order errors into these five coordinates. By the erosion estimate of \S B.3, the closure stays in constant enlargements of their isolated clusters. On the domain event this majorizes \(Y\). The five-dimensional power path bound summed over \((400D+1)^4\) starts loses less than another \(1/10\). Hence the stationary probability of blocking is at least
+\[
+(4/5)\,u_0(p)\,2^{-w_0}\,16^{-\sum_{i<j}M_i}.
+\]
+The passage from blank starts uses the finite blocking cylinder. The event need not reveal the plant.
+
+Here \(\sum_{i<j}M_i\le4a_1\log L_{j+1}\). Choose \(j_{\min}\) after \(A_0\) so that \((100A_0+1165)\log B_0\le\log L_{j+1}\) for \(j\ge j_{\min}\), possible by \(\log L_{j+1}\ge(j+1)\log b_0\). The plateau ensures \(j\ge j_{\min}\). Choose \(n_0\) last to meet every uniform bound above, \(\log D\ge\tfrac12\log L_{j+1}\) and \(D\ge D_0(k)\) of \sect{order}. The lower bound is then at least \(D^{-(k-1)}\). There is one cost for inserting a physical germ. No growth rate of the approximation machine was used.
+
+The event depends only on a single plane and its own order replacements. This is the required warm estimate.
+
+On the cold side, \S C.7.2 supplies the required source history and veto bound. The proof of \sect{order} now applies also at equality since \(q_i\ge p_*+1/n\) at every rank. This verifies the source hypotheses on the entire interval.

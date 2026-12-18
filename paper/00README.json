@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {
+      "filename": "main.tex",
+      "usage": "toplevel"
+    },
+    {
+      "filename": "anc/describe.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/order/compiler_vm.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/order/printer.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/order/rule.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/walls/compiler_vm.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/walls/printer.py",
+      "usage": "ignore"
+    },
+    {
+      "filename": "anc/walls/rule.py",
+      "usage": "ignore"
+    }
+  ],
+  "process": {
+    "compiler": "pdflatex"
+  },
+  "texlive_version": "2025",
+  "version": 2
+}

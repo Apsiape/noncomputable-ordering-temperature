@@ -1,0 +1,43 @@
+\section{Programs for the higher-dimensional constructions}\label{repro}
+
+The order program implements the control of Proposition~\ref{first}. Its product with the wall system gives Theorem~\ref{B}. Theorem~\ref{A} uses the packet and binary gate arguments of \S\S C.2--C.3 with a different layout, command set and score. Its generator is given in \app{schedule}. Neither instruction string below implements it.
+
+The ancillary programs for order and for walls each consist of \texttt{rule.py}, \texttt{compiler\_vm.py} and \texttt{printer.py}. The first gives an integer program. The second turns it into the instruction string used by its own simulated steps. The third specifies the binary templates and the rows of the physical control. Use the three files of one construction together.
+
+From the paper directory run \texttt{python -I -B anc/describe.py} with Python 3.13. This compiles both integer programs. The first two columns below describe the instruction list and register file. The last column gives the significant bits of the instruction string.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Program & Instructions & Registers & Call depth & Bits\\
+\midrule
+Order & 12\,527 & 1\,792 & 10 & 1\,603\,332\\
+Walls & 14\,023 & 2\,022 & 10 & 1\,794\,820\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are integer calculations. The command prints the two rows and the SHA-256 digests of the padded instruction strings. It does not enumerate the physical table or decide the infinite-rank estimates.
+
+For the mathematical row enumeration, use a fresh interpreter for each construction. Set the working directory to \texttt{anc/order} for the order program or \texttt{anc/walls} for the wall program before importing its printer. The compiler in \texttt{print\_rule} reads \texttt{rule.py} from that directory. In the following call \texttt{write} accepts one row at a time.
+\begin{center}\small
+\texttt{print\_rule(config(n0,plateau,den,enumerator),write)}
+\end{center}
+Here the first arguments are \(n_0,j_{\min},d_c\) (use plateau length one for walls). The last is a binary tape program. At index twice the state plus the read bit, give the next state, written bit, right-move bit and action. Actions \(0,1,2,3\) mean no output, append zero, append one and commit the word. Start in state zero on a blank tape. The algorithm to be encoded is given in \S C.6.1. For the example in \sect{intro}, dovetail the first \(s\) computations for \(s\) steps at stage \(s\) and form the partial weighted sum. Any implementation of this algorithm with the indicated rounding works.
+
+Ranges denote finite loops on mathematical integers. Binary tapes and a counter for each loop suffice regardless of host index limits. Complete the visible rows by the emitter, replacement and voting laws of Sections~\ref{factors}--\ref{order}, and in the second factor by the local weights of \S D.2 and the tiles of \app{geometry}. Use the consecutive label assignment of \sect{factors} to obtain the energy tables. For Theorem~\ref{C} make the substitution in \sect{open} before compiling.
+
+\subsection{Finite choices for the pressure factor}
+
+Here are more details on interpreting ``sufficiently large'' in this specification. It suffices to choose the integers by increasing search with slack in the displayed bounds. In particular one need not recognize mixing, check a pressure inequality at an unknown temperature, enumerate approximations until they are accurate to a specified tolerance, or decide any property of an infinite history. Only eventual bounds used to \emph{place the first reliable rank} and \emph{first possible wall} matter. An asymptotic estimate used only as \(j\to\infty\) in \sect{companion} or \S F.5 need not be made true for every mounted wall.
+
+The following cutoff procedure can be used for the pressure factor.
+
+\begin{itemize}
+\item Fix the finite design of \app{machine}, with the wall program. Use the bounds of \S C.2--C.3 with the new width and the extra elementary operations of \S F.2. For a polynomial size or running-time majorant in \(n\), bound a concatenation by summing the bit lengths and a loop by multiplying the body cost by its iteration bound. For the compiled bit arithmetic use the sum of the input bit lengths for a product, the dividend length for a quotient, the old length plus the shift count for a left shift, and one extra bit for an addition. Multiplication and division in the compiler take at most a fixed multiple of the sum of the operand lengths plus one in whole-register instructions. Shifts take at most a fixed multiple of count plus one. These bounds apply to one \emph{indexed} job, not traversal of the jobs. The fixed program, enumerator, and template lengths count as constants. The binary length of the rank shift is at most \(1+n\). Increase the rank cutoff until these polynomial bounds fit the scan budgets and the size inequalities of \S F.2 and \S C.2.3, including the room separation and initialization bounds, and \(2M_i<2^{z^2}\) even with \(\log_2 M_i\) bounded by \(100000 n^5\log_2 W\). In scalar comparisons a sufficient bound on the number of centres in radius \(cK_i\) is \((2\lceil c\rceil+1)^{25} T_i^{25}\). Use the two-sided count when a pair is requested.
+
+\item For the probability induction use, for example, \(c_1=\ell^4/10^6\) in \S F.3. In (F3) require the pair term to fit half the next bound. In (F4) require each of the pair, single-centre, statistical and geometric terms to fit one eighth of the next bound. Reserve the rest for rounding and for separate labels. For the ordinary lists multiply the centre count by the number of owners. Use \(\epsilon<\ell/3200\) in \S F.5 and \(2\epsilon^{\ell/32}<1/2\) for the geometric term. The elementary sums over rank use \(\log T_{i+1}\le100(\log U)n^5\) and tails of \(\exp(-n^8/2)\) bounded by twice their first term. The rank inflation \(100011\) in \S F.4 is fixed before the cutoff. In the path sum one may use all group flags, all ordinary lists, and the indicated stops enlarged by \(100C_d\) in every direction. All step and height constants there depend on the physical stencil and phases only. The geometric series in \(\rho_m^{-0.33}\) can be bounded by twice its first term for large \(\rho_0\). Require the resulting coefficient of path length below \(1/16\). These tests reduce to polynomial domination or to bounds \(P(n)e^{-c n^\alpha}<c'\) with fixed positive constants and \(\alpha>0\). Use rational upper bounds for the constants and lower bounds for the positive exponents with slack. To certify a tail of such a bound it suffices to dominate lower powers by the leading one beyond the candidate cutoff, or to compare successive terms after that cutoff. This gives terminating tests without an oracle.
+
+\item In the physical stencil use a collar radius greater than ten times the largest incidence distance plus ten, and take \(w\) ten times that radius. For the gas take \(a\ge100\) with \(\sum_{m\ge1}m^6 e^{-a m/4}<10^{-6}\), which also bounds the corresponding sums over the distinct integer wall sizes. Increase the first permitted index until the deterministic unary/tape bounds, wall thickness and placements in \app{geometry}, and the single-centre wall bound in \S F.4 hold. For the latter one may require \(a S_{r'}/2\ge 20(n_0+10^6(r'+1)+1)^8\) for every mounted rank \(r'\), using \(S_{r'}\ge L_{r'}^{24000000}\). Adjacent wide faces have no shared storage variables. The remaining small probabilities may be chosen as inverse powers of two. For example choose \(3\delta_{\rm exploration}\) less than one tenth the reciprocal of the adjacency degree in the collar exploration and then choose \(\lambda K<\delta_{\rm exploration}/4\) and small enough for the edge conditional influence sum below \(1/2\) and the slack of \sect{companion}. The likelihood-ratio bound there follows directly from the two incident factors. Each probability ratio to uniform is between \(((1-h)/(1+h))^2\) and its reciprocal for \(h=\lambda K\). Bernstein coefficients and label counts can be calculated exactly.
+
+\end{itemize}
+
+Apply the choices for the ordered factor in \S C.7 independently. In both factors choices after a fixed cutoff may be made by taking the first integer or first inverse power passing the sufficient bounds. Different slack constants, tape implementations and padding choices describe different examples with the same conclusion.

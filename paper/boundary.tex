@@ -1,0 +1,71 @@
+\section{From two initial conditions to every Gibbs boundary}\label{boundary}
+
+A forward simulation controls the past of a test site. The missing issue is the likelihood of a prescribed future. It can multiply a rare disagreement by a factor exponential in a full cross-section. We pay instead for the number of cells on which the likelihood can still differ.
+
+\begin{theorem}[Comparison for fixed pairs]\label{pair}
+Let the time sections of a lattice carry finitely many finite-valued registers per site of \(\mathbb Z^p\), with the same bounded geometry at all dates. There are independent random maps at each output register, depending on the parent word at spatial distance at most \(r\) and earlier time lags 1 through \(L\). Assume all table entries are bounded below by \(\kappa>0\), all degrees and register counts bounded. Allow periodic types, dummy slots and finitely many tables. Use the usual product of normalized transition factors as a Gibbs specification, including factors for exterior children. The same statement holds under a fixed finite packing and bounded linear coordinate change that makes the orders and distances of this form.
+
+For a fixed choice of basic maps define
+\[
+q(m)=\sup_{v,\eta,\xi}\Pr\{X_v^\eta\ne X_v^\xi\}.
+\]
+Here the two entrance words on the \(L\) preceding time sections are fixed before the random maps, \(v\) is at step \(m\), and the two forward simulations use identical maps. Include all initial dates in the supremum. It suffices to have
+\[
+\liminf_{H\to\infty} H^p\max_{H-L+1\le m\le H} q(m)=0.        \tag{A1}
+\]
+Then there is exactly one DLR measure and for every finite volume with arbitrary exterior the total variation distance of a window \(F\) inside it from its infinite-law marginal is at most \(C|F|\exp(-c\,\mathrm{dist}(F,\Lambda^c))\). All constants can depend on the table and the parameter. This includes fixed-pair exponential convergence in a common basic coupling. The test does not take a probability of a union over entrances. Bare convergence in total variation without a local coupling is a different hypothesis.
+
+\end{theorem}
+The proof uses the prefix comparison of \cite[\S13]{space}. In each slab a third input includes the consequences of all earlier resampling. This permits a test on three fixed words even though the set of possible words grows with the slab.
+
+\begin{proof}
+\textbf{Slabs.} Work for now at one large height \(H>2L\). Divide space into half-open integral cubes of side \(B=\lceil 4(r+1)(H+L)\rceil\). A cell at the end of a slab records the whole last \(L\) rows there. Its deterministic seed cone uses only cells of spatial index at maximum distance at most one, including the entrance. Use the enlarged full set of seeds on those cells in the slab as its resampling set. Disjointness holds between such sets at distances greater than two. For any three \emph{fixed} entrance words, their three terminal words in a cell under the same new seeds fail to be identical with probability at most
+\[
+\epsilon=2 K L B^p \max_{H-L+1\le m\le H}q(m)
+\]
+where \(K\) bounds the registers per site. This just compares two pairs coordinate by coordinate. Conditional independence holds for cells with disjoint sets given the three entrances. Fix \(H\) with \(\epsilon\) small enough for the two counts below. Their degree constants are independent of \(H\).
+
+For later use, two arbitrary fixed starts evolved under the same maps agree exponentially well. For discrepancy at a terminal cell there must be a chain of discrepancies through neighbouring cells in previous slabs (the same cell is allowed). Along each fixed chain the probability is at most \(\epsilon^j\) for \(j\) complete slabs, by conditioning in forward order. There are at most \(3^{pj}\) chains back from a cell. Any partial slab can be placed first. This proves an exponential bound if \(3^p\epsilon<1\), including for random starting pairs independent of subsequent maps.
+
+\textbf{Future boundary.} Center the spatial grid at a root of date 0. Take a test domain consisting only of this one register on date 0 and the slices at heights \(1,\ldots,nH\) of a cone growing in the maximum norm with initial radius \(10B\) and speed \(5B/H+r\). Round radii up. Every child through height \(nH\) of an interior register lies in the domain. The exterior at all earlier, lateral and future locations can be arbitrary. Given root letter \(a\), let \(X^a\) be the chronological process with the prescribed past and side inputs. Write \(h\) for the product of exterior child factors after the last slab, evaluated at the prescribed exterior letters.
+
+It uses just the final interface and fixed exterior. With \(Z_a=\mathbb E h(X^a)\), the conditional law of the root is proportional to its native table times \(Z_a\). For any interface \(j\) the expected future cap \(g_j\), as a function of that word, has ratio bounded by \(e^{b_0 k}\) for two words differing at \(k\) registers. Indeed each change affects a bounded number of factors in each complete future weight, each ratio at most \(1/\kappa\). Sum over exactly the same futures. This includes \(g_n=h\).
+
+Use original independent slab seeds \(U_i\) for the two histories \(X^a,X^b\). Supply independent spare seeds \(V_i\) of the same laws. Start a third history \(Y\) with root \(a\). Set \(S_0\) equal to the root cell. Maintain the property that the three interface words can differ only within spatial index distance two of \(S_{i-1}\). In slab \(i\) first compute the three updates on the three actual entrances with the \textbf{original} \(U_i\), including a tentative update of \(Y\).
+
+Let \(S_i\) consist of cells within distance three of \(S_{i-1}\) at which the three terminal words are not all equal. No other cell can have a disagreement in this tentative comparison. For the actual update of \(Y\) replace \(U_i\) by \(V_i\) on the union of the resampling sets of \(S_i\) and leave the other seeds unchanged. This affects the tentative interface only within distance two of \(S_i\). The maintained property follows. Empty sets remain empty and the original pair must then agree through the top. The comparison of the original pair itself never uses \(V\).
+
+All tested cells lie within \(3i\) indices of the root. Their unrestricted entrance and seed cones fit inside the expanding domain during slab \(i\), since at its bottom the necessary radius is at most \((3i+2)B\) and the available radius is at least \(10B+5(i-1)B\). Initial and side words can be extended arbitrarily by identical values where needed. No uniform pair estimate at a clipped boundary is being assumed.
+
+\textbf{The probability estimate.} Fix a candidate prefix \(S_1,\ldots,S_j\) of mass \(M=\sum_{i=1}^j |S_i|\) and let \(E\) denote its exact occurrence. Reconstruct \(Y\) using the fixed, deterministic replacement sets of this prefix, whether or not it occurs. Call its seeds \(\widetilde U\). Their unconditioned law is the original product law. On \(E\) this reconstruction is the adaptive one. Conditional on the entire \(\widetilde U\) through \(j\), the unused original seeds on the replacement sets are independent with original laws. Reveal them in time order. At each slab all three entering words are already determined.
+
+For each specified cell in that slab, the tentative comparison uses only the unused original seeds there, since its full resampling set was included. A largest residue class modulo three in the \(p\) spatial indices of that slab gives at least \(|S_i|/3^p\) tests on disjoint sets. Demand only their failures. Discard all other constraints, including any demand on cells outside the prefix. Conditional probability of these necessary failures is at most \(\epsilon^{|S_i|/3^p}\). The earlier successes or failures have not exposed the current unused seeds. Multiplication proves
+\[
+\Pr(E\mid\widetilde U)\le \epsilon^{M/3^p}.
+\]
+The adaptively spliced history is never asserted to have product innovations unconditionally.
+
+Integrating the future, using the interface ratio on \(E\), and then applying the last inequality gives
+\[
+\mathbb E[1_E h(X^a)]
+\le e^{b_1 |S_j|}\mathbb E[1_E g_j(Y_j)]
+\le e^{b_1 |S_j|}\epsilon^{M/3^p} Z_a,                       \tag{A2}
+\]
+where \(Y_j\) in the middle expression uses the fixed prefix and \(b_1=b_0 5^p K L B^p\). In particular we need no uniform-in-entrance event that characterizes a bad slab. Testing just the original pair in the tentative comparison would leave the possible propagation of \emph{old} resampling discrepancies out of the count.
+
+\textbf{Summation.} A surviving prefix has a level \(j\in[\lceil n/2\rceil,n]\) with \(M_j\ge(2+b_1)|S_j|\) for all sufficiently large \(n\). Otherwise \(M_{i-1}<(1-1/(2+b_1))M_i\) throughout that interval, impossible since \(M_n=O(n^{p+1})\) and each level is occupied. Here \(M_j\) is the mass through \(j\). In particular \(M_j\ge n/2\). The space-time graph linking successive levels at distance at most three has degree \(\Delta\le 2\cdot 7^p\). A prefix of mass \(m\) together with the fixed root is connected and admits a spanning-tree tour of length \(2m\), so at most \(\Delta^{2m}\) different prefixes are possible.
+
+At the selected level (A2) has exponential cost at most \((e\epsilon^{1/3^p})^m Z_a\). Take \(e\Delta^2\epsilon^{1/3^p}<1\). Summation bounds the survival portion of \(Z_a\) by \(C e^{-cn}Z_a\). Repeating the argument with the third history started at \(b\) gives that bound for \(Z_b\) as well. More explicitly, the event that the two \emph{original} final interfaces differ implies survival in each experiment. Its complement has identical cap value for the two original runs under the same original seeds. Thus the two normalizers have ratio \(1+O(e^{-cn})\), uniformly in exteriors. The root conditional is exponentially close in total variation to its native transition law.
+
+\textbf{From one site to a window.} Chronological sampling of a Gibbs measure in any finite domain, resolving ties by an arbitrary fixed order, has each step within \(C e^{-cn}\) of its native conditional when the above future test domain of height \(nH\) fits. Indeed all earlier revealed letters are exterior to that test domain and the parents are fixed. Average its uniform root estimate over the remaining exterior.
+
+The same argument in any infinite DLR measure, sending \(n\) to infinity, shows exact native conditional probabilities given past and earlier same-date tests, hence the forward product conditionals. Initial words drawn from two DLR laws can now be coupled forward from a receding date by common fresh maps. The pair estimate gives equality of all finite marginals. Existence follows by compactness and the local specification.
+
+In a finite domain, draw at each chronological step a fresh basic map and maximally couple the true Gibbs letter to its evaluation on the actual parents. This can be done by sampling the output of the map first and then the conditional coupling kernel. The full map field retains its independent law. For each target at distance at least \(D\) use a backward cone of depth proportional to \(D\), chosen small enough that each internal vertex admits a future test cone of height also proportional to \(D\). Fill outside the domain with fresh maps where necessary.
+
+The union of one-step coupling errors for that target costs at most a polynomial in \(D\) times \(e^{-c'D}\). Start a reference stationary trajectory before the cone, independently of subsequent seeds, and use the same maps. The actual entrance word is sampled before the maps inside the cone. Extend it arbitrarily to a row. Without conditioning on successful steps, the fixed-pair estimate bounds the chance the two native computations yield different tips.
+
+If neither event occurs, the true tip and stationary tip coincide. For a joint window take a common stationary process started at the earliest needed date and union bound. Bounded \(D\) is absorbed into the prefactor. This gives the asserted estimate. Independent private letters restored by finite-neighbourhood kernels preserve it after a constant enlargement of the tests. 
+
+\end{proof}
+

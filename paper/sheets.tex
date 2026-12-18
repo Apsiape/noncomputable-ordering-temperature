@@ -1,0 +1,183 @@
+\section{Probability estimates for the cubic lattice}\label{sheets}
+
+We prove Lemma~\ref{source3}. A starting germ has a physical address. A pair of separated failures can instead be counted by covering the search region with boxes. This difference in counting is what lets a rare series of promotions both control unwanted activity and occur often enough on a long path.
+
+\subsection{Joint witnesses and comparison errors}\label{witness3}
+
+Use \(D_i\) of \sect{charges3} for failures of soundness. We introduce \(G_i\) to cover possible germs and \(E_i\) to cover possible failures of delivery. All estimates are made before selecting an actual domain of computation.
+
+A formal witness has a set of raw flags and some statistical tests, with specified physical private supports (including the entire clipped draws). To multiply conditional bounds on disjoint test supports, expose dates in native order. Given the past and the public modes of the current date, disjoint clipped tests use independent private randomizers. The bounds are uniform in the modes. Integrate the last date first and repeat. This works at a tilted entrance by considering a finite ancestor cone and treating the fixed boundary as constants. Use tests wholly above it. For blank starts with infinite within-date update one may first cut off at a low \(x\), pass to finite-cylinder subsequences, and apply the inequalities to any finite list of clipped tests. The controls in a test may depend on arbitrary earlier outcomes. In particular we leave all later controls unconditioned.
+
+Raw flags multiply separately on distinct leaves. Use H\"older in the elementary form
+\[
+ \Pr(A\cap B)\le \Pr(A)^{.01}\Pr(B)^{.99}
+\]
+for the raw and statistical requirements of a witness. Thus a sum of witness weights bounds a union, and sums multiply for lists in disjoint formal boxes. Even within a witness it suffices that the raw leaves are distinct and that statistical supports are mutually disjoint. Overlap of raw and statistical requirements is allowed.
+
+\paragraph{Statistical alarms.}
+An adverse acceptance costs at most \(\exp(-c_3 n^{14})\) by \eqref{score3} and the bounded-sum estimate of \sect{pairscore}, since \(Nv^2=n^{14}\). In a favorable list let \(\xi_r\) be the conditional probability that some thermal product in trial \(r\) differs from its raw value. If at least half have \(\xi_r\le\ell/32\), the conditional mean of the signed score is at least \(\ell^2 v/256\), since even the remaining means are nonnegative. Declare an alarm on failure of the clipped comparison. Otherwise the conditional expected count of trial mismatches is at least \(\ell N/64\). Declare an alarm on fewer than \(\ell N/128\) actual mismatches. Either statistical alarm costs at most \(2\exp(-c_3 n^{14})\) for a suitable \(c_3>0\).
+
+Separately declare a geometric alarm on at least \(\ell N/128\) marked thermal trials, or more than \(.001M_i\) marked promotion trials. The definition of a marked trial follows below. Take the union of the two kinds of alarm. For an unforced promotion put \(M=M_i\) locally. Each ordered pair has success probability at most \(1/4\) given the modes. Acceptance costs at most
+\[
+             \sum_{k\le .001 M}\binom{M}{k}4^{-M+k}.
+\]
+Granting one trial for free costs at most a factor four. For \(x=1/1024\) the sum of the binomial coefficients is at most \((1+x)^M x^{-.001M}\le 2^{.012M}\). After the power \(.99\) the bound with one free trial is at most \(b_i^{-2.52}\) for large \(n_0\), since \(.99(1.998-.012)1.30>2.52\).
+
+\paragraph{Recursive events.}
+Define \(G_0=D_0\). By \sect{charges3} a germ at rank \(i+1\) at name \(z\) is covered by
+\[
+ G_{i+1}(z)=
+ \{\text{a }D_i\text{ within } C_bK_{i+1}\text{ of }z\}
+ \ \lor\ [G_i(z^-)\land \mathcal P_i(z^-)] .
+\]
+Here \(z^-\) has the same spatial corner one \(T_{i+1}\) earlier and \(\mathcal P_i\) is the clipped promotion alone. Statistical dates strictly increase along this chain. For a prescribed start use the stopped version \(G_i^o\) in \sect{planting3}. Elsewhere put \(G_i^o=G_i\). Put \(E_0=D_0\). In the \(C_dK_{i+1}\) box about a name the event \(E_{i+1}\) is the union of the following possibilities.
+
+\begin{itemize}
+\item two \(E_i\)'s separated by at least \(A\) child units,
+\item any \(D_i\) or \(G_i^o\),
+\item any ordinary favorable continuation alarm, statistical or geometric, at rank \(i\).
+\end{itemize}
+
+A trial at \(i\) is marked if some \(E_l,\ l<i\), lies within \(10 C_b K_{l+1}\) of its nested raw star at the actual subdate. Thus the definition is well founded. These marks on trials are distinct from marks on order bits. Supports of individual \(D_i,G_i,E_i\) lie inside \(2C_d K_i\) by the scale ratios, and the separated lower boxes have disjoint supports. Marks in different trials of a list use disjoint supports by the long-coordinate spacing. In a favorable estimate use the \emph{union} of the statistical and geometric alarms. There is no requirement that the two use independent randomness.
+
+\subsection{Counting boxes and origins}\label{counts3}
+
+Write \(L_i=\log X_i\), \(F_i=L_i+L_*\log b_0\) with \(L_*\) a sufficiently large fixed constant. For a specified physical name bound the sums of witness weights for \(D_i,G_i\) by \(d_i,g_i\), respectively. Let \(e_i\) bound the weight for \emph{some} \(E_i\) in any one translated box of radii \(K_i\). With replacement floor \(b_0^{-A_0}\) choose the exponent in \sect{energy} to keep the rate below twice this floor. For \(A_0\) sufficiently large after \(L_*\), the following bounds hold.
+\begin{equation}\label{est3}
+ d_i\le \exp[-(A_0/300)\,1.8^i\log b_0],\qquad
+ g_i\le e^{-2.50L_i-100F_0},\qquad
+ e_i\le e^{-.20F_i}.
+\end{equation}
+
+These bounds apply to stopped \(G_i^o\) as described below. At rank zero only a fixed number of flags per point is counted, with the power \(.01\) on their probability. At the next step the raw pair costs at most \(C V_{i+1}^2d_i^2\). Since \(L_{i+1}\le(i+1)^5\log b_0\) this proves the first inequality with room to increase its required prefactors by increasing \(A_0\). The germ terms are \(CV_{i+1}d_i\) and \(g_i b_i^{-2.52}\), proving the second. In the delivery pair cover the search box by \(C b_i^{2.0101}\) boxes of radii \(K_i\), retaining only pairs separated enough for disjoint enlarged supports. Thus
+\[
+ e_{i+1}\le C b_i^{4.0202}e_i^2+
+ C V_{i+1}(d_i+g_i+\text{ordinary alarm weight}).
+\]
+
+For the pair estimate use a mesh of boxes of radii \(K_i/20\) and retain only pairs of boxes admitting the specified separation. Since \(A=10^4 C_d\), rounding costs much less than the gap between enlarged supports. For each small box restrict the witness family to its actual candidate centres at every recursion. This retains the bound for the enclosing \(K_i\)-box and keeps the supports within the stated enlargement. Multiply the two sums of weights for a retained pair. The argument counts a union in each box only once and requires no independence of the two public histories.
+
+Covering \(10C_b K_{l+1}\) with \(K_l\)-boxes bounds the weight of a trial mark by
+\[
+        \eta=\sum_{l\ge0}C b_l^{2.0101}\exp(-.20F_l).
+\]
+For any fixed large \(R\) we can ensure \(R\log b_i\le F_i\) for all \(i\) by choosing \(L_*\) large, since \(L_i/\log b_i\ge c i\) for \(i\ge2\) with an absolute \(c>0\). Use for example \(R=10^5\). Thus \(\eta\) tends to zero with \(n_0\). A thermal geometric alarm costs at most \(2^N\eta^{\lceil\ell N/128\rceil}\), and the promotion geometric alarm at most \(2^{M_i}\eta^{.001 M_i}\).
+
+The thermal estimates absorb \(V_{i+1}\) and \(e^{.20F_{i+1}}\) uniformly since \(L_{i+1}=O(n^5)\). For the pair term, \(F_{i+1}=F_i+\log b_i\), so \(b_i^{4.0202}e^{-.40 F_i}\) is negligible compared with \(e^{-.20 F_{i+1}}\). In the single germ term the residual exponent on \(X_i\) is \(2.50-2.0101>.20\), with \(100F_0\) to spare. This proves \eqref{est3} by induction. The special alarms themselves have summably small total over all ranks, including the promotion geometric alarm. These are witness estimates, so they also apply jointly in any collection of disjoint enlarged search boxes.
+
+\subsection{What a prescribed germ can deliver}\label{planting3}
+
+At the warm parameter use the first favorable \(j\) of \sect{scales3}. Start with a sufficiently early blank history. A physical start \(z\) fixes corners at the same spatial location and dates \(t_0=z_t,\ t_{r+1}=t_r+T_{r+1}\). Condition only on the plant of \eqref{plant3}. Its stars are on distinct sites with fresh panels, and the germ uses an independent track. Each imposed product leaves proper marginals unchanged. Thermal panels are untouched.
+
+For the exclusions omit the forced starting flag from \(D_0\) only on its own track. Stop at planned germs without charging them as foreign. A translated test can see stars fixed by the plant. We stop its trace as follows. For another proposed promotion trial count contamination whenever its clipped support includes a forced star of that date. If two distinct trials are contaminated, the list must have the same rank. Indeed the trial separation at the larger rank exceeds the entire smaller list width including clipping, and the smaller list sees at most one larger star. At the same rank \(r\) the two index differences must be identical by \eqref{spacing3}, since clipping changes separations by much less than \(C_0\) in child units. Hence both indices match, the native origins agree in date, and the competing predecessor is within \(C_b K_r\) of the planned \(r\)-germ (enlarge \(C_b\) before choosing \(C_0\)). In \(G^o\) delete an edge exactly when at least two distinct trials are contaminated. On a retained edge grant the contaminated trial, if any, for free. The remaining trials have unchanged private laws conditional on past and public, as required in \eqref{est3}. This truncation is used only when excluding competitors of the prescribed history, not as an unconditional upper bound on all germs in the conditioned process.
+
+The same argument proves the overlap assertion of Lemma~\ref{source3}(iii) for exact coincidences. At one promotion date the second chain uses at most one list. Two shared stars determine the same rank and pair of indices. Equality of their physical positions and date then forces identical translations.
+
+More explicitly, exclude any stopped foreign \(G_l^o\) or \(D_l\) for \(h\le l\le j+1\) within \(20 C_b K_{l+1}\) of the planned \(h\)-origin, for every \(0\le h\le j\). Omit planned germs at their own ranks. Keep every unforced raw flag.
+
+Trace a possible foreign germ back to the most recent defect or to a planned origin. Read the intervening promotion edges in increasing rank. Keep an edge meeting forced stars in at most one trial, granting that trial for free. At the first edge deleted because two or more distinct trials are affected, its rank-\(r\) predecessor lies within \(C_bK_r\) of the planned \(r\)-origin. If foreign, that predecessor still has a stopped witness, since no earlier edge of this segment was deleted. The exclusion with \(h=r\) pays for it. A planned predecessor has only the next planned successor in the absence of a defect. The successor of the final planned germ is too late to be a strictly earlier origin through \(t_{j+1}\). A step using a raw exception is already in the recursion. The cost of the exclusions is bounded by
+\(\sum_l C(l+1)V_{l+1}(d_l+g_l)\).
+
+For higher activity stop the upward trace at \(j+2\). A work word of either session at rank \(j+2\) requires a nearby \(D_{j+1}\) or a successful ordinary rank-\((j+1)\) continuation. Indeed, expand \(D_{j+2}\) once if it occurs. A bare germ there requires a nearby \(D_{j+1}\) or a successful special continuation at rank \(j+1\), by the germ implication. Both continuations are adverse by \sect{scales3}. The enlarged \(C K_{j+2}\) neighbourhood of the experiment includes the \(C_d K_{j+2}\) search for the defect pair. Exclude these defects and successful continuations there. Their cost is at most
+\(C V_{j+2}(d_{j+1}+\exp[-c_4(n_0+j+1)^{14}])\).
+This uses thermal panels only for the statistical requirement. These conventions also suffice for several plants with disjoint enlarged \(K_{j+2}\) boxes. Where a deleted edge would occur, the earlier exclusion lies within that same plant's box.
+
+\paragraph{Excluding competing proposals.} For the interval \((t_h,t_{h+1}]\) use the prescribed special registration at rank \(h\) and its required ordinary descendant registrations at ranks \(i<h\). At rank \(i\) declare a site clear if it has no \(E_i\) and no foreign \(D_l,G_l^o\), \(l\ge i\) through the cutoff, within \((10+4\cdot2^{i-l})C_b K_{l+1}\), with the preceding high cutoff exclusions understood. A conflict at a required site, even a losing offer, traces by \sect{charges3} to a foreign centre within \(4C_b K_{l+1}\) at some \(l\ge i\), or to a planned origin. Compare on the same underlying child grid, treating different finer grids at their first divergent registration. Every upward passage fixes the residues and the special-to-ordinary handoff fixes the outgoing corner. A planned origin above \(h\) is too late as a strictly earlier stop. At \(i<l\le h\) the planned residues are the prescribed ones. At \(l=i<h\) the planned special period has already ended, and a restart from it has the required registration. At \(l=i=h\) only its special work can occur before the end of the interval. Thus no planned stop explains an incompatible clock. These arguments are for the actual history, without assuming that the desired program has run.
+
+In the child work box of a clear parent the higher exclusions are inherited by the triangle inequality and the factor \(2^{i-l}\). The single-centre clause in \(E_{i+1}\) excludes foreign origins at rank \(i\) throughout the needed margin. A competing higher chain truncated for contamination is already excluded globally. Only child \(E_i\)'s in a cluster of diameter \(A\) remain. Apply the strong part of \sect{charges3} starting at physical sites. For an unmarked trial in a required healthy area the first child group about the star at each successive level is clear throughout, because of the \(10C_b K_{l+1}\) test at the true nested date. Thus the nested star captures the raw triple, including duplication and transmission to the final copies. Even for a marked trial the final copy gives a valid vector for its actual reading under the strong installation hypothesis. The guard and positive reporting then give all receipts. Outside the two favorable alarms the assay consequently succeeds. In the low-gain alternative the actual mismatches would imply the geometric alarm. All required ordinary continuations below \(h\le j\) are favorable. This closes the induction on clear sites, using only old commands for acquisition.
+
+For each special period require no \(E_h\) in its \(C_b K_{h+1}\) box, and no relevant special alarms. This costs at most \(\sum_h C b_h^{2.0101}e_h\) plus the special alarm sums. The rank-\(h\) special work has no direct exceptions. At each \(h<j\) at most \(.001M_h\) trials are marked, so all required promotions pass. At \(j\) report alone authorizes the sheet. The sheet lies at one \(y\) over the middle half of \(X_{j+1}\) and the long period in \(t\). Except for failures of arbitrarily small total witness weight, its only possible holes are
+
+\begin{itemize}
+\item the deterministic prefix and suffix bands of width in total at most \(b_i^{1.004}T_i\) every \(T_{i+1}\), \(0\le i\le j\), and
+\item positions with some \(E_l,\ l<j\), within \(10 C_b K_{l+1}\) of the position.
+\end{itemize}
+
+Follow the designated veto calls down the hierarchy. Without these holes every immediate command needed at each descent has the zero-exception guarantee. All bounds here are local in formal support, within a fixed multiple of \(K_{j+2}\). The mathematical tests can depend on earlier controls outside it. This distinction will be respected when counting simultaneous failures.
+
+\subsection{Separated clusters in rectangular boxes}\label{boxes3}
+
+We adapt \S B.1 to coordinatewise lengths and to weights for existence in a box.
+
+Take increasing triples of radii \(R_i\), larger gaps \(G'_i\) and \(R_{i+1}\) much larger still, coordinatewise. Round as needed. A primary occurrence has a centre and covers a fixed multiple of \(R_i\), with formal support in \(R_i/10\). For potentials at level \(i+1\) take its own primaries and each level-\(i\) potential having a second one outside its \(R_i\) box but inside its \(G'_i\) box, retaining the first centre. Initialize with class zero primaries. Supports stay in \(R_{i+1}/10\). Two separated witnesses multiply, also for centres on a common projected plane when disjoint projected supports imply disjoint original supports. If \(\omega_i\) bounds the sum for any box of radii \(R_i\), the pair cost in a box of radii \(R_{i+1}\) is at most
+\begin{equation}\label{pairs3}
+             C\left(\prod_d R_{i+1,d}/R_{i,d}\right)^2 \omega_i^2.
+\end{equation}
+
+Cover by boxes of radii \(R_i/20\) and retain pairs which can have the required separation. Restrict to the centres in each small box as in \sect{counts3}. Enlarging the two boxes by \(R_i/10\) still gives disjoint supports. The number of ordered pairs times the product of their weight sums gives \eqref{pairs3}.
+
+If the bounds are summable, every primary eventually fails promotion almost surely. At its first such level it belongs to a cluster of diameter at most \(R_i\) separated from other such clusters beyond \(G'_i\). Indeed a chain of close pairs cannot exit a box of those radii without entering the forbidden annulus. One may truncate this procedure by declaring all potentials at a cutoff to be exceptions. For two histories the clusters need only be separated within each history. In the union at one level, merge pairs of enlarged clusters of different histories within, say, \(100 C R_i\) where \(C\) exceeds their enlargement constant. No chain can involve three clusters since this would return to the same history within its gap. The remaining components through that level have diameter at most \(C' R_i\) for a fixed \(C'\). Indeed, by induction the lower components have diameter \(o(R_i)\) and cannot link two different merged groups. This holds also for adjacency by any fixed bounded steps. A component meeting a specified point and using a largest level \(i\) has such a centre within \(C''R_i\). An unbounded component would yield arbitrarily large such levels by considering finite paths. Thus summability of box bounds excludes it. This argument avoids multiplying probabilities from two histories.
+
+\subsection{The reference source and warm forgetting}\label{reference3}
+
+Take \(R_i=b_i^{.00003}K_i,\ G'_i=b_i^{.00006}K_i\). Ratios to the next \(R_{i+1}\) diverge even in \(y\). Put the stops \(D_l,G_l\) and their \(C K_{l+1}\) neighbourhoods at class \(l+2\). In blank histories every nonblank physical letter traces to such a stop by \sect{charges3}, since the interface dates strictly decrease. A private output at a reset is independent of all earlier data, and a possible dependence on a public block choice lies within a constant of activity. Include those margins.
+
+In an arbitrary warm history sufficiently above the entrance, apply item~2 of \sect{charges3} at each lower rank, even to a losing proposal. If the trace reaches rank \(j+2\), it reaches a decoded nonblank word. Apply the cutoff in \sect{planting3} to that word, whether it is a work word of either session or a bare germ. Only stops up to \(j+1\) and the adverse tests at \(j+1\) are then needed. All these tests fit above a fixed buffer depending on the parameter. The clipped computations and lists can be exposed in native order there, as in \sect{witness3}.
+
+The primary weight in an \(R_{l+2}\) box is at most
+\[
+ C b_{l+2}^{.00009} V_{l+2}(d_l+g_l+
+       1_{\{l=j+1\}}\exp[-c_4(n_0+l)^{14}]).
+\]
+Use the last term only for the warm cutoff. The displayed bound is less than \(\tfrac12\exp(-.10 F_{l+2})\) by \eqref{est3}, increasing \(L_*\) if necessary. The same bound without the half for all potentials follows from \eqref{pairs3}, since the log of its prefactor is \(O(1)+O(\log b_i+\log b_{i+1})\) and \(L_*\) can make these last logs arbitrarily small relative to \(F_i\). Beyond the last warm primary the negative log grows at least as \(1.8\) per level by the same recursion, hence faster than every fixed multiple of \(\log T_i\).
+
+For a fixed pair of warm entrances, a disagreement needs a chain of earlier disagreements on the common maps. At each vertex activity occurs in one of the histories within a bounded displacement, or the output would use identical resets. In a small fixed fraction of the path immediately below the test at height \(m\), all entrance buffers fit. Since each step has bounded height change, this part spans a distance of order \(m\). For precision, retain primaries only in the buffered path ball, build the two covers there, and discard any potential with \(\max R_i\ge m^{1/3}\) meeting the \(O(m)\)-ball. The cost is smaller than every inverse power by the warm tail and a polynomial box count. The remaining components have diameter \(O(m^{1/3})\), impossible. This verifies (A1) for the source alone. Theorem~\ref{pair} gives exponential fixed-pair forgetting.
+
+At all parameters start blank on a finite native date with independent seeds. Cut off the within-date computations first at a low \(x\), then take a joint finite-cylinder subsequential limit as this cutoff recedes, including the random maps. Take another such limit as the blank date recedes. Directed local equations and independence of future maps from earlier height pass to the limit since each finite dependence respects height. At a blank start the activity trace terminates. In a limit its finite-level cylinders still cover except for the summable tail of the primary weights. The separation estimates therefore apply to each such law. Couple two limits conditionally on their entire common map field. A difference would need an infinite path in their two activity covers, excluded by \sect{boxes3}. Thus the limit is unique among these constructions, translation invariant and a measurable function of the independent maps (two conditionally independent copies agree). Changing any fixed finite set of maps by fresh ones affects only finitely many outputs almost surely. Every difference traces to such a change and remains in a finite component adjoining that finite set. Countability and finite degree justify the assertion simultaneously at all sites. This proves Lemma~\ref{source3}(i).
+
+\subsection{Erosion of isolated errors and bands}\label{erosion3}
+
+A sheet can miss entire bands of dates during a change of period. Their length in \(x\) is unbounded, so the diameter argument of \S B.3 needs an additional estimate.
+
+In \(x,t,s\) use isotropic radii \(r_i\) with gaps \(g'_i\gg r_i\), \(r_{i+1}\gg g'_i\), such that \(\sum r_i/g'_i\) is sufficiently small. Besides clusters of primary regions of radius \(C r_i\), separated by \(g'_i\) within a class, allow parallel bands at the initial date, each of \(t\)-width \(\le C r_i\), unbounded in \(x\) and spaced by at least \(g'_i\). A band may intersect a cluster. Start from initial ones in the given sets and propagate ones by the 12-vote rule, allowing also any primary replacements as ones. Then every one stays within a fixed enlargement of its assigned cluster or in a band enlarged by \(O(r_i)\) in \emph{both \(t\) and date}. With no bands the same conclusion holds even for the weaker rule just requiring two groups.
+
+Assign each primary to its own level, breaking ties arbitrarily. For a nonprimary one take the largest level of its successful predecessors. For two-group closure use all the indicated providers from at least two groups. Keep separate the estimates for an individual cluster and for a band. For a path of \(n\) backward steps the visits to all smaller level enlargements are bounded by
+\begin{equation}\label{visits3}
+                  \epsilon n+C' r_{i-1},
+\end{equation}
+with zero additive term at the bottom. In segments of length \(\lfloor g'_l/1000\rfloor\) only one cluster of level \(l\) and at most one of its bands can be visited, and their date extents are \(O(r_l)\). Sum over smaller levels. Here \(\epsilon\) can be made arbitrarily small after fixing all enlargement constants.
+
+For ordinary clusters we adapt Toom's potential argument \cite[Theorem~2]{toom80}. Let \(\lambda_c(z)=a_c\cdot z+d_c\) be barycentric coordinates of the three offsets in \eqref{votes3} before the six perturbations. Use potentials with backward increments \(1/3-\lambda_c(z)\), namely \(-a_c\cdot P+(d_c-1/3)s\). They sum to zero. Outside group \(c\) the gain is at least \(1/3-.025=37/120\). All increments are bounded. For each potential follow a predecessor of maximal level outside its group when possible. If impossible a smaller provider exists, so count this step, with a one-step enlargement, by \eqref{visits3}, and take any maximal provider. Each path gains at least a fixed positive multiple of its length minus \(o(r_i)\). To justify confinement in the absence of band ancestry, induct on the date. All maximal predecessors have already been assigned within the proposed ordinary enlargement of a cluster of that level. Distinct clusters cannot both have such an enlargement within one voter step of the same vertex, by the gap. Thus the maximal paths all lead to the same cluster, and their endpoints at primaries are all within \(O(r_i)\) of the representative. Summing the three gains bounds their lengths by \(C_5 r_i\) and hence bounds displacement. The constant \(C_5\) here depends only on primary size and speeds, taking the loss in \eqref{visits3} below a fixed fraction of the gain and the additive loss below \(r_i\).
+
+For a band use the two opposite potentials \(\pm(t+202.5s)\). Only eleven offsets have second coordinate above 200 and only eleven have it below 205. Among any twelve successes at least one has \(t\)-increment at most 200 and one at least 205. Each potential thus has a possible gain of at least \(2.5\). A growing band can meet new clusters as it evolves. Treat a vertex as having band ancestry if a path following providers of its assigned level reaches an initial band. Count encounters with ordinary branches separately.
+
+Specifically, for a vertex having band ancestry at its maximal level, follow only maximal predecessors with band ancestry for each of the two opposite gains. If this sacrifices the desired gain, some gaining predecessor either has lower level, counted by \eqref{visits3}, or has maximal level with no band ancestry, and so is within the \emph{ordinary} \(C_5\)-enlargement of a cluster. On paths of length \(n\) these latter visits cost at most \(C_7 r_i(1+1000n/g'_i)\) by the same segment argument. The earlier no-band induction is unaffected, since all maximal predecessors of a no-band vertex are themselves no-band. The two band paths end at band primaries of the same band, by induction on date and separation of bands, provided the new fixed enlargement is used. The gains along paths of length \(n\) are at least \(n-C_8r_i\) for sufficiently large scale ratios, with \(C_8\) depending on the ordinary bound but independent of the band enlargement. The endpoints are on the same initial date and differ in \(t\) by at most the band width. Adding the opposite gains therefore bounds the elapsed dates by \(O(r_i)\), and bounded speed gives the same bound in \(t\). First choose the ordinary constant, then the band constant, then the scale ratios for \eqref{visits3} and the within-class separations. All arguments work inside a shrinking space--time cone containing all required parents.
+
+\subsection{The cold estimates and raw marks}\label{cold3}
+
+For \(p\le p_*\), in any blank history every actual veto traces to a raw \(D_i\) or an adverse rank-\(i\) report in a \(C K_{i+1}\) neighbourhood. No ordinary germ probability is used here. These bounds have superpolynomial slack, as do raw order errors alone at any parameter. For completeness use the isotropic scales of \S B.1, \(r'_m=r'_0{}^{(7/4)^m}\), gaps \(r'_m{}^{1.5}\) in \(x,t,s\) with \(r'_0=b_0^{1/2}\). Assign a rank \(i\) centre to the first scale exceeding \(C_* T_{i+1}\), with \(C_*\) larger than the support constants. For one order residue the coordinates of a possible source centre can be rounded to the nearest date in it with fixed multiplicity depending on \(B\). The bound per physical centre fits \(\tfrac12(r'_0)^{-A_s 1.9^m}\) even summing over the assigned ranks. In fact \((\log r'_0)1.9^m\le C\log b_0(i+1)^{5\theta}\) and also \(\le C'(n_0+i)^{5\theta}\), where \(\theta=\log_{7/4}1.9<1.5\). Use the first with \(1.8^i\) in \eqref{est3} by increasing \(A_0\), the second with \(n^{14}\) in the adverse cost. Choose \(A_s\) large before \(A_0\). The order replacement rate can be chosen last. At a fixed centre the pair induction with at most \(C(r'_m)^{4.5}\) partner choices preserves the bound without the half, taking \(.1 A_s>10\). Raw order and source requirements are independent. This cover passes to the reference history by the same summable finite-cylinder argument as in \sect{reference3}.
+
+Two-group erosion now gives an arbitrarily small probability of error at a fixed point, say less than \(1/16\), by summing the potential bounds over centres within the specified enlargement. Also except with probability smaller than every inverse power of \(n'\), every directed path of \(n'\) steps from a fixed site spends less than \(1/8\) of its length in these enlargements. Indeed discard levels \(r'_m\ge (n')^{1/3}\) meeting the path ball and use \eqref{visits3} on the rest. This holds in either direction. For a union of two covers add the visit bounds, giving a fraction below \(1/4\). These statements concern the least closure from primary failures, or finite starts without earlier errors. This proves Lemma~\ref{source3}(ii).
+
+\subsection{Testing a sheet with holes}\label{holes3}
+
+Consider the square and the auxiliary field of \sect{block3}. Under a plant replace the initial ones by the possible holes in \sect{planting3} and use the actual order replacement flags. Outside the delivery failures already charged, this dominates the test. In \(x,t,s\) use
+\[
+           r_i=T_i b_i^{1.006},\qquad g'_i=T_i b_i^{1.008}.
+\]
+The deterministic bands are assigned class \(i\), with period \(T_{i+1}\). Merge the suffix and next prefix at a seam. Their widths divided by \(r_i\) and the ratios \(r_i/g'_i,g'_i/r_{i+1}\) are summably small. Before choosing the start restrict its \(t\)-offset so that bands of class \(r_i>\gamma D\) miss the initial square, for a sufficiently small fixed \(\gamma>0\). Take the square within the middle half of the long period. These restrictions leave at least a fixed fraction of offsets. In a full period the loss is bounded by
+\[
+                 \sum_{r_i>\gamma D,\ i\le j}
+                  C(b_i^{1.004}T_i+10000D+1)/T_{i+1}
+         \le C_\gamma \sum_i b_i^{-.004}.
+\]
+The other periods divide the full period. Keep also the printed \(x\)-interval over the square, leaving at least a fixed fraction of its translations.
+
+Project possible \(E_l\) holes onto the initial square at class \(i=l+1\). In a box of radii \(r_i\) the number of \(K_l\)-boxes for their centres is bounded by
+\[
+           C (1+r_i/X_l)(1+r_i/T_l)(1+Y_i/Y_l).
+\]
+Indeed the original \(y\) lies within \(O(Y_i)\) of the fixed sheet, and \(X_i,T_i\le r_i\). Center a box at the projection of the \(E_l\) name with radius \(O(T_i)\) in the sheet. Its projected formal support fits within \(r_i/10\). This counts the cause once for the entire hole. Its \(s\) coordinate is the sheet date. Disjoint projected supports for two such witnesses imply disjoint supports in \(x,t\), since their \(s\) centres agree. Order replacements have independent seeds even where they overlap an \(E\) witness. Assign them class zero and take their rate sufficiently small. The log of the displayed count is at most
+\[
+       .01 L_l + C(\log b_l+\log b_{l+1}+1).
+\]
+
+Consequently \eqref{est3} gives primary weight below \(\tfrac12 e^{-.08 F_i}\), increasing \(L_*\) if necessary. Applying \eqref{pairs3} in three isotropic coordinates gives the potential bound \(e^{-.08F_i}\) since \(\log(r_{i+1}/r_i)=O(\log b_i+\log b_{i+1})\). Keep only primaries meeting the test domain. The chance any potential with \(r_i>\gamma D\) occurs there or within its fixed enlargement is at most \(C_\gamma\sum_i e^{-.08 F_i}\), by covering the domain by boxes at those scales. Truncate at the first such level for promoted potentials. Larger primary holes can simply be charged directly. All source supports fit in the enlargement of \sect{planting3} for the intended sheet. This is a failure estimate by joint witnesses.
+
+On the complement, \sect{erosion3} gives a cover of the ones by the enlarged clusters and bands of levels \(r_i\le\gamma D\). The visit estimate \eqref{visits3} over all those levels gives at most \(\epsilon D+C'\gamma D<D\) on every backward path. Choose \(\gamma\) after the deterministic enlargement constants. This proves blocking except for arbitrarily small failure weight under the plant.
+
+\paragraph{Simultaneous failures.}
+Fix the tolerances of \sect{traverse3}. Conditional only on the stated plants, give each of \(r\) tests an independent copy of the order flags. If all starts are bad, their conditional joint failure probability given the source is at least \(\zeta^r\). On the other hand the failure witnesses just constructed, including failures of delivery, have joint weight at most \((\varepsilon\zeta)^r\) by the disjoint enlarged source boxes and the independent order copies. This is possible since the single-test weight can be made arbitrarily small. Dividing gives \(\varepsilon^r\). Only the support of the source witnesses has to fit in the enlarged boxes. The real order cones can overlap. The estimate passes from finite blank starts to the reference law since the plant flags and the veto patterns determining goodness are finite cylinders. This completes Lemma~\ref{source3}(iii).
+
+\paragraph{Order of choices.}\label{choices3}
+Fix the motions, quorums, cluster margins and gate budgets, then \(W\) and the elementary substitutions. Choose the path tolerances and erosion constants, then \(L_*,A_s\), then \(A_0\) and the plateau length. Increase \(n_0\) for capacity, scale separation and the probability bounds. Choose the order replacement rate small enough for both covers. The enumerator's convergence rate affects the first favorable rank and the mixing constants. None of these finite choices requires a bound on that rate.

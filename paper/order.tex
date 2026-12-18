@@ -1,0 +1,99 @@
+\section{The first construction with independent copies}\label{order}
+
+Extra coordinates let us repeat the same experiment independently in many parallel planes. We will also use this version for both variations in \sect{intro}.
+
+\begin{proposition}[Independent copies]\label{first}
+All the conclusions of Theorem~\ref{A} hold on \(\Z^{d_0}\), where \(d_0=25+k\) and \(k=6\cdot10^{14}\).
+\end{proposition}
+
+The score in \sect{factors} explains why a damaged device can be trusted for one purpose. A gain of zero can destroy evidence, but changing the sign of the gain cannot reverse the sign of the expected score. We now describe the experiment run by the finite rule.
+
+Let \(n=n_0+i\) at rank \(i\). Run a program for \(n\) steps, keep its most recent completed upper dyadic bound on \(p_*=(1+e^T)^{-1}\), and add \(1/n\) rounded up on the \(2^{-n}\) grid. This gives \(q_i\to p_*\) with \(q_i\ge p_*+1/n\). A fixed initial segment uses \(3/4\) instead. Choose \(0<\ell<\min_{[a,b]}\lambda_0\) and an integer \(d_c>64/\ell^2\). The program asks for a mean of at least \(1/(nd_c)\) from \(n^{12}\) trials. It uses different scores for two questions.
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{score}&\text{favorable}&\text{adverse}\\
+\midrule
+\text{Continue to work} & Z(q_i+3/n) &p\le q_i+2/n&p\ge q_i+4/n\\
+\text{Issue a veto} &-Z(q_i+1/n)&p\ge q_i+2/n&p\le q_i\\
+\bottomrule
+\end{array}
+\]
+The claim in the favorable column presupposes reliable transmission. In the adverse column even a calculation with no gain needs a positive fluctuation to pass. The probability bound is \(\exp(-c_2 n^{10})\), since the threshold is of order \(1/n\). For the upper bound we define all the mathematical scores in advance, including the ones a damaged device fails to read.
+
+A random replacement can insert a starting letter, called a germ. At that location it starts a finite calculation. A pass in the second test can draw a four-dimensional sheet of vetoes on one date. To start a larger calculation the germ must pass the first test and a separate rare test on two further panels. Ordinary work needed to implement a larger calculation must itself pass continuation tests. These conditions have three consequences.
+\begin{enumerate}
+\item If \(p>p_*\), some fixed rank makes continuation adverse. Even a machine already running at the boundary has to pass through this rank to remain active. This is what erases a boundary's choice of the computation.
+\item Still with \(p>p_*\), take the \emph{first} rank with \(p\ge q_i+2/n\). All earlier continuations are favorable, and a veto is favorable at this rank. A prescribed chain of rare starts can therefore draw one large sheet with a probability bounded below by an inverse power of its width.
+\item If \(p\le p_*\), every veto test is adverse, including at equality. A sheet can now arise only through a large fluctuation or a sufficiently large fault.
+\end{enumerate}
+
+What prevents an arbitrary initial word from simply asserting that a test succeeded? The rule accepts positive evidence from earlier words with matching addresses and times. At every scale it also checks a return from the physical experiment. A wrong tag can suppress a calculation. A tag alone cannot supply its missing data. Lemma~\ref{transfer} in \app{machine} follows both accepted words and proposals that lost a local competition. This stronger statement is needed to show that a prescribed germ can actually finish.
+
+We first give the probabilistic reduction. Its inputs are proved in \S C.7. For the sparse sets below, \app{sparse} gives the precise estimates. In brief, errors are grouped into widely separated clusters. An isolated cluster of diameter \(r\) can affect a region of diameter \(O(r)\) under the voting rule, and a long directed path spends only a small fraction of its length in these regions.
+\subsection{The voting rule and the source estimates}
+
+Use a finite directed source on \(u\in\mathbb Z^{20}\), \(P\in\mathbb Z^4\), native date \(t\in\mathbb Z\), with a visible flag \(V\) read at each site. Its height coefficients on \(P\) are zero, the coefficient on \(t\) is positive, and the other geometry is as in \sect{factors}. Take a product of these sources indexed by \(Q\in\mathbb Z^k\) with independent maps for different \(Q\). The last \(k\) directions also have height coefficient zero. Add a binary order register \(O\) with the following update at each site.
+
+Write \(K=16^4\). The five voting groups are the cube \(\{0,\ldots,15\}^4\) and its translates by \(160e_i\) for \(1\le i\le4\). At every offset \(a\) in their union the voter tests the \emph{old} registers at \(P+a\), the same \(u\), and the previous date. It requires \(V=0\) at the same \(Q\), and \(O=1\) at this \(Q\) and all its \(2k\) nearest neighbours. Set the proposed value to 1 if at least \(4K\) voters succeed, and to 0 otherwise. Apply independent uniform replacement with a small positive probability of the polynomial form in \sect{factors}.
+
+The order at a fixed source is monotone in the preceding orders, with common replacement outcomes in the coupling. Order registers are later in phase than public source controls. They never affect the forward dynamics of a source. All registers have a common positive bounded-lag height.
+
+We will use the following estimates for this source. The error probabilities can be made small after fixing the dimension.
+
+\begin{itemize}
+\item On the warm side require exponential fixed-pair forward forgetting for one source, with a stationary forward law. At each warm parameter require one length \(D\ge D_0(k)\) at which a specified local \textbf{blocking} event at any fixed location in one stationary plane has probability at least \(D^{-(k-1)}\). This event may use the plane's own order replacement flags. It precludes an unmarked order 1 at the top test date within \(200D\) in \(P\) of the centre, regardless of earlier orders, provided the indicated evolution over the preceding \(D\) dates is used. The precise event is given in \S C.7.3.
+
+\item On the cold side, including equality, require a translation-invariant forward source history, a function of independent randomizers under which finite resampling changes only finitely many outputs almost surely. Require that source vetoes and order replacements in the product admit the superpolynomial cover of \app{sparse} by primary events, including fixed multiples of the indicated class radii. Section C.7.2 proves this in dimension \(25+k\) with \(\lambda=1.9\).
+
+\end{itemize}
+
+These are conditions on the same source. It is important that the warm estimate needs only \textbf{one} finite scale per parameter, with no restriction on the source forgetting time relative to that scale.
+
+\subsection{Why rare vetoes suffice on the warm side}
+
+Mark order registers starting with no marks at an entrance, by the forward closure of order replacement flags alone. Mark an output also if two different offset groups have a marked order input among the required parents. This is the two-group closure of \app{sparse}. At an unmarked 1 the update followed its proposal, with at least \(4K\) successes, and at most one group can have any marked parent. Thus at least \(3K\) successful voters have \textbf{all} their required order parents unmarked. From such a 1 we may follow a backward path of unmarked 1's prescribing \emph{any} sequence of steps among stays and unit moves in \(Q\), with \(P\)-step at most 175. On a stay the old provider itself always has \(V=0\).
+
+First use the stationary product source. At any given order location consider a necessary path of \(n\) steps always moving by \(+e_1\) in \(Q\). Divide it into full intervals of \(5D\) steps. Discretize the starting \(P\) of each interval to a cube of side \(D\). There are at most an absolute constant \(C_0\) choices of next cube by bounded speed. At the start of each full interval the unmarked 1 must also permit the following \emph{separate} tests.
+
+For each \(Q'\) at \(\ell^1\)-distance at most \(D\) from the interval's starting \(Q\), move there in \(D\) steps, padding with stays. It follows that there is an unmarked 1 there at that earlier date within \(176D\) of the chosen cube corner in \(P\), and it admits a further \(D\) stays. In particular the plane's blocking event centred there at the cube corner and this top date must fail.
+
+There are at least \(c_k D^k\) planes in this ball, for example by using a cube of radius \(\lfloor D/k\rfloor\) with \(D\) large enough. The plane sets for different intervals are disjoint by the drift \(5D\). For fixed cubes the tested events are independent because their source and order randomizers belong to distinct planes. The cost of absence at all tested locations is at most
+\[
+\exp(-c_k D\lfloor n/(5D)\rfloor).
+\]
+The deduction was deterministic given the path. The probability calculation is unconditional at deterministic indices and never conditions on a path or its marks. A union bound costs at most \(C_0^{\lfloor n/(5D)\rfloor}\) for fixed initial location. Choose \(D_0(k)\) so large that \(C_0 e^{-c_k D_0}<1/2\). This proves exponential smallness in \(n\) at fixed \(D\).
+
+For two arbitrary fixed entrances on the tilted height sections, run also the stationary sources on the same maps. In the top half of the needed backward cones of a register at height distance \(m\), all three source histories agree outside probability \(O(\mathrm{poly}(m)e^{-c m})\), by exponential fixed-pair source forgetting. The stationary entrance is independent of later maps. Include the test windows in this calculation. Their sizes are fixed at the chosen parameter, and all needed unions have polynomial size in \(m\). Use paths of length \(n\) a sufficiently small positive multiple of \(m\) for the unmarked test, so every test is in that half.
+
+In stationary comparisons keep the same independent order replacement flags. Except with exponentially small probability, all order 1's throughout a smaller final fraction of both cones are marked, by the preceding estimate and another polynomial-size union. If a difference of orders survives there and the source flags agree, it needs a path of earlier order differences through this fraction. Each vertex on that path has a 1 in one of the runs, hence is marked.
+
+The primary set of raw order replacements has the superpolynomial bound of \app{sparse} by taking the rate sufficiently small. Discard centres with \(r_l\ge m^{1/3}\) meeting the enlarged \(O(m)\) ball, at cost smaller than every inverse power of \(m\) by (S1) of \app{sparse}. The remaining assigned marks cannot cover the path by (S2) there and the erosion conclusion. This proves fixed-pair forgetting faster than every inverse power for the combined registers. Apply Theorem~\ref{pair} in the augmented dimension. This step gives Gibbs uniqueness and exponential weak mixing, including all exterior choices.
+
+\subsection{Two pure states at and beyond the cut}\label{purity}
+
+Use the given invariant source and the independent order seeds on all dates. Initialize the orders at date \(-n\) to all 1. At a fixed point the resulting value is decreasing as the start recedes, by monotonicity. The all-0 version increases. Both limits are measurable functions of the independent input fields. They are translation invariant in law since the source law and the independent order seeds are, and a fixed shift of the initial date does not affect either limit. The forward conditionals in directed height still hold. Indeed earlier order values use only earlier source registers and earlier independent order randomizers in that height. Thus these are DLR laws by \sect{factors}.
+
+In the upper comparison, failure to keep 1 requires replacement or strictly more than \(K\) unsuccessful voters. This includes at least two distinct groups. Each failure can cite a source veto there or an earlier error of a required order, with bounded displacements. In the lower comparison it suffices to use just order replacements as possible primary events. A 1 without replacement requires successes from several groups, and therefore earlier errors. \S B.3 confines the errors relative to the chosen constant bit to fixed multiples of the given primary clusters, uniformly in the initial date. By (S1) of \app{sparse} with sufficiently small budgets the probability at a fixed point is less than \(1/16\) in each case, also in the limits.
+
+Replacing finitely many independent inputs by fresh ones changes finitely many source sites almost surely by hypothesis. Except at the finite places immediately affected and at directly resampled order seeds, order differences in a fixed one of the two constructions require a parent difference. Each differing order is covered in one of the two histories by the corresponding error cover, since both are compared to the same constant bit. Almost surely from any fixed point no arbitrarily long path in either direction can lie in that union.
+
+For length \(m\) discard the large classes as above, summably in \(m\), and use (S2) of \app{sparse} separately on each remaining cover, making the sum of visit fractions less than \(1/2\) for large \(m\). Take countably many starting points. Hence every difference has a finite ancestry ending at the exceptional set, and only finitely many differences can propagate forward from it, by finite branching.
+
+For any exterior-tail event of the full history, its indicator agrees almost surely under such resampling of any fixed finite set of input randomizers. Its conditional variance given the complementary inputs is zero. Reverse martingale convergence and the trivial independent-input tail give probability zero or one. This remains true after adding private labels via independent local sampling and after taking independent products of these constructions. Trivial exterior tail implies full DLR extremality.
+
+In fact if \(\mu\) is a nontrivial mixture of two DLR laws for the specification, the density of each component relative to \(\mu\) is equal almost surely to its conditional expectation outside any finite set by the common finite-set conditional laws. By reverse martingale convergence it is tail measurable, impossible unless it is constant. This proves the claimed simultaneous purity and invariance.  There is no blocking or measurement event in the definition of the order register beyond its stated local voter rule.
+
+\subsection{A physical sign and a symmetry}\label{sign}
+\begin{proof}[Completion of the proof of Proposition~\ref{first}]
+The finite program of \app{machine} uses 24 spatial coordinates and a date. Its two private row coordinates are \(s_1,s_2\). A height \(C_t t+C_s(s_1+s_2)\) plus the register phase works for the joint system. Take \(C_s\) larger than the phase span and \(C_t\) coprime to it, larger than the span and all possible losses on a step to the next date combined. On one date the control precedes the emitters and gates, and a private step increases its own row or the phase. The order update follows the control. Thus the reduction and \sect{factors} give a finite integer interaction and two invariant pure laws \(\nu_1,\nu_0\) with \(\nu_1(O=1)\ge15/16\) and \(\nu_0(O=1)\le1/16\) on the cold interval.
+
+Take two independent copies and an independent fair sign \(R\) of zero energy at each site. Exchange the copies, including the private labels, and negate \(R\). Combine matching energy terms into one table on the union of their supports, with value the sum. The involution preserves each table. Set
+\[
+ M=\begin{cases}
+ O^{(1)}-O^{(2)} & O^{(1)}\ne O^{(2)},\\
+ R & O^{(1)}=O^{(2)}.
+ \end{cases}
+\]
+This can be a literal sign coordinate by indexing the two letters in each orbit. In the two opposite products of \(\nu_1,\nu_0\), the tie term has mean zero, so the means are opposite and have magnitude at least \(15/16-1/16=7/8\). The resampling proof applies to the products. On the warm side finite kernels factor, so the total variation errors add. Symmetry then forces mean zero. The pressure is twice the analytic sum in \sect{factors} plus \(\log 2\).
+\end{proof}

@@ -1,0 +1,32 @@
+\section{Prescribing all the warm temperatures}\label{open}
+
+We modify the program of Proposition~\ref{first} in dimension \(d_0\). A single comparison with a limit is useful because it has opposite outcomes on the two sides. To recognize a union, the rule must be able to spend arbitrarily large experiments on each interval, however slowly new intervals are enumerated.
+
+\begin{proof}[Proof of Theorem~\ref{C}]
+Apply the decreasing computable map \(\beta\mapsto p=(1+e^\beta)^{-1}\) to the enumerated open intervals. Enumerate dyadic intervals \((l,r)\) whose closures lie in one image interval and in \((0,1)\), by dovetailing strict tests. Work before intersecting with the closed window, so included endpoints are covered as well.
+
+At rank \(i\) run \(n=n_0+i\) steps of the enumeration and select entry \(1+v_2(n)\), where \(v_2(n)\) is the exponent of two dividing \(n\). Use it if present, if both endpoints have at most \(\lceil\log_2 n\rceil\) fractional bits, if \(r-l>10/n\), and if \(l,1-r>4/n\). Otherwise, and on the initial plateau, use a fixed dyadic interval strictly between zero and the bottom of the closed image window. Increase \(n_0\) so the width and margin tests hold there and the distance from the window exceeds \(4/n\). Every enumerated entry is selected at arbitrarily large ranks.
+
+Use the same list of \(n^{12}\) products for two scores. For continuation ask for at least one of the means
+\[
+ Z(l+3/n),\qquad -Z(r-3/n)
+\]
+to meet the threshold \(1/(nd_c)\). For a report require both means for
+\[
+ -Z(l+1/n),\qquad Z(r-1/n)
+\]
+to meet it. Outside the open set a report has at least one adverse inequality at every rank. Inside, some rank has \(l+4/n\le p\le r-4/n\), so both continuation inequalities are adverse. For the prescribed germ choose the first rank with \(l+2/n\le p\le r-2/n\). Both report tests there are favorable. At every earlier rank one continuation test is favorable.
+
+Here is how to make the substitution in \S C.6.1 within the register bounds. Use consecutive committed words for the two endpoints of an entry and count only complete pairs. Simulate the same tape for \(n\) steps from blank, using the selected pair if eligible. Pad fractions with zeros to denominator \(2^n\). In the scoring instruction compute the two biased nonnegative increments of \S C.2.3. For each negative sign interchange the fourth and fifth product bits \(f,h\). With \(w=n2^n\), \(N=n^{12}\) and \(D=8wN+1\), replace a trial increment by \(u_1+D u_2\). For any complete honest sum both digits are less than \(D\). At the final comparison take remainder and quotient by \(D\) and combine the two threshold bits as above. Even an arbitrary accumulator has nonnegative remainder and quotient. The drawing and reply guards, the wire width test and the promotion branch stay unchanged. No honest accumulation needs more than \(O(n+\log n)\) bits. The additional tape and arithmetic work is polynomial. Recompile the finite program before fixing the rank shift.
+
+For an adverse disjunction or a favorable conjunction use a union bound over two failures. In the other cases use the single specified inequality. The mismatch marks and gain are common to both scores. This costs at most a factor two in the statistical bounds, absorbed by increasing \(n_0\). All geometric estimates of \S C.7 and the proof of \sect{order} apply. The normalized factors give the same analytic form of the pressure.
+\end{proof}
+
+\begin{corollary}[Coexistence without computable points]\label{positive}
+A magnet as in Theorem~\ref{C} can have a coexistence set of length at least \((b-a)/2\) containing no computable inverse temperature.
+\end{corollary}
+\begin{proof}
+For each proposed algorithm \(e\ge0\) for computing a real, choose \(m_e\) with \(4\cdot 2^{-m_e}<(b-a)2^{-e-2}\). Request one rational approximation at precision \(2^{-m_e}\). Dovetail the requests and enumerate the open interval of radius \(2\cdot 2^{-m_e}\) about any rational answer. All computable points are covered even though some algorithms may give meaningless answers. The total length spent is at most \((b-a)/2\). Take the union relative to the window as the warm set. Its complement has the stated properties.
+\end{proof}
+
+The side of this example is forced. Every nonempty relatively open subset of a nondegenerate rational interval contains a rational point.

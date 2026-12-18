@@ -1,0 +1,80 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\setlength{\textfloatsep}{18pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+\newtheorem{headline}{Theorem}
+\renewcommand{\theheadline}{\Alph{headline}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\definecolor{warm}{HTML}{B34D26}
+\definecolor{cold}{HTML}{11566F}
+\setlist{leftmargin=*,itemsep=.24em,topsep=.38em}
+\setlength{\emergencystretch}{1.8em}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\hypersetup{pdftitle={A classical magnet with a noncomputable ordering temperature},pdfsubject={in three dimensions, and what thermodynamics can see of the transition},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\title{A classical magnet with a\\noncomputable ordering temperature\\[.3em]\small in three dimensions, and what thermodynamics can see of the transition}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one classical magnet in three dimensions order at a temperature that no algorithm can compute? We construct such a magnet on the cubic lattice, with translation-invariant finite-range interactions and finite integer energies. Its zero-field pressure is computable and analytic across the transition. Every finite-order thermal measurement derived from that pressure misses the jump in magnetic order. The inverse temperature at onset can be an affine copy of Chaitin's halting probability \(\Omega\). More generally, in any positive window with rational endpoints we realize every interior limit of a computable nondecreasing sequence of rationals. On the warm side the Gibbs state is unique and boundary influence decays exponentially. At the transition itself two pure states already have opposite magnetizations of magnitude at least \(7/8\). They persist throughout the cold side. A higher-dimensional construction gives the same onset with pressure nowhere analytic on the cold interval. For a finite-range magnet with rational energies, the transition point must be a computable real if there is latent heat, a jump between finite one-sided specific heats, or a leading pressure cusp of the power or logarithmic forms specified below.
+\end{abstract}
+\newcommand{\archiveline}{Archive and programs: \href{https://doi.org/10.5281/zenodo.25118683}{doi:10.5281/zenodo.25118683}.\\
+Theorems~A--C were first deposited there on 12~December~2026.}
+\begin{center}\small
+The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 Astra assisted with this work. The authors take responsibility for every claim (see How this work was done).\\[2pt]
+\archiveline
+\end{center}
+\noindent{\small\textit{Keywords}\quad Gibbs states, ordering temperature, computability, weak mixing, pressure\par
+\noindent\textit{2020 MSC}\quad 82B26, 82B20, 03D80, 60K35\par}
+
+\medskip
+\noindent\textbf{Where the number enters.}
+The local rule contains a program that lists better and better bounds. It never needs to know when a bound is accurate. At each warm inverse temperature in the window, there is a finite cube in which the largest and smallest boundary-induced means of the sign at the centre differ by less than \(3/4\). Throughout the cold part of the window, including the onset, the spread is at least \(7/4\) in every cube. The missing information is how large a cube to try. Within \(2^{-j}\) of \(\Omega\) on the normalized warm side, the radius needed to screen the worst boundary eventually exceeds every computable function of \(j\).
+
+\smallskip
+\noindent\textbf{Physical scope.}
+The three-dimensional material is a space--time lift of a random computation. One lattice direction records successive updates. In equilibrium the whole history is a static spin configuration, and a boundary can fix future as well as past spins. The directions are strongly anisotropic. A mathematical generator specifies the enormous finite table for all sufficiently large choices of its size constants. We do not print the table. For the cubic lattice the generator is the schedule of \app{schedule}; the compiled ancillary programs implement the higher-dimensional constructions. Whether the plane suffices remains open.
+\clearpage
+{\small\tableofcontents}
+\input{intro}
+\input{factors}
+\input{order}
+\input{cubic}
+\input{thermal}
+\input{opensets}
+\input{companion}
+\input{discussion}
+\appendix
+\input{boundary}
+\input{sparsity}
+\input{machine}
+\input{gas}
+\input{geometry}
+\input{processor}
+\input{reproduce}
+\input{schedule}
+\input{sheets}
+\input{references}
+\end{document}

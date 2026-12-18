@@ -1,0 +1,61 @@
+\section{Why the pressure can stay analytic}\label{factors}
+
+A normalized transition has two uses here. It gives a local conditional distribution in a forward calculation. It also gives a positive weight to a piece of a static history. When one sums an entire box in reverse order, the last transition sums to one, then the preceding one does, and so on. This explains how a unique pressure formula can coexist with several possible histories. There are two points to justify. Every weight must come from a fixed integer energy, and conditioning the far future must be harmless in the warm regime.
+
+\subsection{From histories to Gibbs states}\label{directed}
+
+We build normalized factors on visible registers. Each output has an independent randomizer and its own probability table given a bounded list of earlier registers. Equivalently the randomizer chooses one of finitely many deterministic maps. Every factor is strictly positive at the parameter in use. Earlier means smaller integer height, a primitive integer linear form in physical coordinates plus a bounded register phase. The physical date is one of the coordinates. Within the computation, edges also respect native date, with dependencies on a single date acyclic in a spatial coordinate and phase. The order register in \sect{cubic} advances in a different direction. The common height orders every edge.
+
+A unimodular integer change of basis puts the primitive form in the last coordinate. Translate each register type by its phase in this coordinate. This is the bounded-lag, bounded-step setting of \app{boundary}, with copies of registers at finitely many offsets. All distances change by at most fixed multiplicative and additive constants. Conditioning on a subset of the registers of a site is allowed by the positive conditional probabilities.
+
+A forward history obeying these maps with fresh randomizers independent of the past in this height is Gibbs for the product of the normalized factors. For any finite resampling set and any exterior cylinder test choose an earlier interface below all required sites. Include the children of the resampled sites. The finite ancestor set above the interface of these and the test sites has the joint density given by the product of the appropriate forward kernels with the interface fixed.
+
+All incident factors are present. Conditioning on the other sites in that set gives the claimed local odds, and integrating gives the exterior test identity. Cylinder tests determine the conditional identities. The argument also works for several independent systems, or a second system driven downstream by the first when future randomizers of the joint process are independent of the joint past.
+
+\subsection{A finite alphabet of energy labels}\label{energy}
+
+Use \(p=(1+e^\beta)^{-1}\), \(p_*=(1+e^T)^{-1}\). A deterministic finite output rule is followed, with probability
+\[
+u_0(p)=\delta+(1-\delta)[4p(1-p)]^{b_u} ,
+\]
+by independent replacement by a uniform letter. The exponent \(b_u\) is a large positive integer. The floor \(\delta>0\) is rational. One can make the probability arbitrarily small on the whole window since the warm endpoint \(a\) is positive. Different registers can use different floors and exponents. A replacement is counted even if the letter stays the same. The public control, private gates, and order register are separate updates. In particular uniform public replacement does not change either the hardwired constraints on private access or the law of private seeds.
+
+In the first construction the remaining output type is a pair of signs \((S,M)\), with probability
+\[
+\Pr(S=s,M=m)=\big(1+sm\lambda_0(2x-1)\big)/4,\qquad
+\lambda_0=(1-2p)^2/2,
+\]
+in treatment \(x\in\{0,1,p\}\). Use separate pairs for separate panels, independently at every site. Both marginals are fair. These outputs need no additional replacement. Section~\ref{sensor3} uses triples with the same polynomial and positivity properties. All the stated kernels are rational polynomials in \(p\), strictly positive for \(0\le p\le1\), and uniform at \(p=1/2\).
+
+For any one such finite table take a common Bernstein degree \(m\) so large that all its coefficient arrays are positive. For the monomial \(p^j\) the Bernstein coefficients are \((l)_j/(m)_j\), using falling factorials, uniformly within \(O_j(1/m)\) of \((l/m)^j\). Expand a finite polynomial and use its positive minimum. With \(z=e^{-\beta}\), \(p=z/(1+z)\), clear the rational denominators. Each transition probability is now
+\[
+\frac{\sum_{l=0}^m a_l z^l}{C(1+z)^m},
+\qquad a_l\ \text{nonnegative integers}.
+\]
+Here \(C\) is common to all entries of this output table, and the sum \(\sum_l a_l\) is the same for every visible output and every parent word because of uniformity at \(z=1\). Give each visible letter that many private labels. For the indicated visible output and parent word, assign energy \(l\) to exactly \(a_l\) labels, for instance in numerical order. Future and neighbouring tables see only the visible letters. The combined alphabet is a fixed finite product, and the translated finite energy terms give the desired normalized visible factors after summing the labels. There is no excluded microscopic letter.
+
+More precisely, conditionally on visible letters all private labels are independent with the indicated local laws. This follows already for any finite list by conditioning on all other variables in the full DLR equations. The visible law has the normalized specification. To see it, sum the labels of a finite changed visible set and of every affected child, using the conditional equation on this larger register set with the child visible values fixed when outside the changed set. Conversely insert these independent local kernels into a visible Gibbs law.
+
+In a finite change the label denominators cancel the corresponding normalized visible weights up to parent-independent constants. This proves the full DLR odds. For mixing with a fixed \emph{microscopic} exterior, first sum the interior labels. Condition on a visible inside collar of width exceeding the interaction range, so that unsummed exterior labels have no dependence on the remaining unknowns. Apply the uniform visible estimate there and average the collar. To restore labels in a window include its finite parent neighbourhood in the visible test and sample conditionally. This preserves the same estimate with new constants. Fixed collar distances can be absorbed in the prefactor.
+
+The pressure of these interactions is the sum per site of the logarithms of the constant normalizers \(C(1+z)^m\). Indeed for a box with just its own output factors and exterior parents fixed, chronological summation gives exactly the product of the normalizers. The omitted boundary terms change the log by at most a constant times the surface for each fixed \(\beta\). This pressure is real analytic on the positive axis.
+
+\subsection{A thermometer that can lose its signal}\label{pairscore}
+
+There are two arms of a trial, in perpendicular coordinate planes intersecting at exactly one spatial point, at a single native date. Call this common point the raw corner. The first arm in each panel reads only \(S\)'s in its plane and the second only \(M\)'s in its plane. They use identical hardwired logic from one panel to the next within each arm and independent private gate noise. All public modes on that date are fixed before the private draws. This must hold even when the program is wrong.
+
+For a truncated experiment choose the same fixed input-independent boundary conventions in all panels. At its prescribed output row use a deterministic binary decoder on the actual bits of each arm. Let \(f(x)\) be the conditional expected product of the two signs at treatment \(x\). At most one emitter pair can be used in both arms. Its joint law is affine in \(x\), all other accessible single-arm signs are independent fair signs, and their law and that of the gate maps is unchanged between the treatments. Thus
+\[
+f(x)=f(0)+xg,\qquad g=f(1)-f(0).
+\]
+For the five independent panels of treatments \(p,0,1,1,0\) let the actual products be \(A,L,H,H',L'\), in that order. Put
+\[
+Z(q)=-[A-(1-q)L-qH](H'-L')/4 .
+\]
+Then \(|Z(q)|\le1\) for \(0\le q\le1\), and
+\[
+\mathbb E Z(q)=(q-p)g^2/4.
+\]
+This holds regardless of the gain \(g\), even when the controls are severely damaged. To get an estimate in a favorable direction we will also prove a lower gain alternative. The promotion comparison uses two additional matched panels with identical treatment, in independent slots.
+
+We use the following elementary bound for independent scores in \([-1,1]\), with different means allowed. A deviation of the mean over \(N\) trials by \(h>0\) in a specified direction has probability at most \(\exp(-Nh^2/2)\). The log moment generating function of the centred score has zero value and slope at zero and second derivative equal to the variance under exponential reweighting, at most 1 for an interval of length 2. Thus each exponential moment is at most \(\exp(t^2/2)\). Multiply and optimize. For scores in \([0,1]\) rescaling gives \(\exp(-2Nh^2)\).

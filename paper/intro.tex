@@ -1,0 +1,109 @@
+\section{What changes when the magnet orders}\label{intro}
+
+Cool a sample and ask two questions. Does a distant boundary still select the sign of a spin near the centre? Does the energy density, or any of its temperature derivatives, show a singularity? In the cubic lattice example one answer changes abruptly while the other stays the same. The location of the change is a property of a single list of local energy tables. The list determines the pressure to arbitrary precision. For the halting-probability example no algorithm can compute where magnetic order begins.
+
+Throughout, temperature is parametrized by inverse temperature \(\beta\), increasing from warm to cold. We write \(T\) for the inverse temperature at the onset of order. The ordering temperature \(1/T\) is noncomputable exactly when \(T\) is. A real is left computably enumerable (left-c.e.) if it is the limit of a computable nondecreasing sequence of rationals. A computable real admits approximations with guaranteed error \(2^{-j}\) on input \(j\). The distinction is the error guarantee.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[warm!6] (2.93,-.16) rectangle (7.6,2.81);
+\fill[cold!6] (7.6,-.16) rectangle (13.65,2.81);
+\draw[black!45,dashed] (7.6,-.30)--(7.6,2.96);
+\foreach \x/\t in {2.93/a,7.6/T,13.65/b}{
+ \node at (\x,3.16) {\(\t\)};}
+\node[anchor=west] at (0,3.16) {Increasing \(\beta\)};
+\node[anchor=west] at (0,2.15) {Mean sign};
+\node[anchor=west] at (0,1.27) {Pressure in A};
+\node[anchor=west] at (0,.35) {Pressure in B};
+\draw[warm,line width=1.2pt] (3.21,2.15)--(7.6,2.15);
+\draw[warm,fill=white,line width=.85pt] (7.6,2.15) circle (2.35pt);
+\node[warm,fill=warm!6,inner sep=3pt] at (5.21,2.15) {unique, mean \(0\)};
+\foreach \y/\t in {2.42/{\ge 7/8},1.88/{\le -7/8}}{
+\draw[cold,line width=1.2pt] (7.6,\y)--(13.36,\y);
+\fill[cold] (7.6,\y) circle (2.35pt);
+\node[cold,fill=cold!6,inner sep=2pt] at (10.6,\y) {\(\t\)};}
+\node at (5.21,1.27) {analytic};
+\node at (10.6,1.27) {same analytic function};
+\node at (5.21,.35) {no assertion here};
+\node[cold] at (10.6,.35) {nowhere analytic};
+\draw[black!20] (0,.8)--(13.65,.8);
+\end{tikzpicture}
+\caption{The cubic magnet in A and the higher-dimensional magnet in B order at the same prescribed \(T\). A filled endpoint includes \(T\). The two cold lines indicate bounds on selected pure states. Other Gibbs states may exist. In B even a tiny interval about a cold point contains an obstruction to analytic continuation.}\label{fig:diagram}
+\end{figure}
+
+\subsection{The statements}\label{statements}
+A magnet has a common finite alphabet on \(\Z^d\). Its interaction is the sum of translates of finitely many tables of finite support. In a finite set \(\Lambda\) with exterior \(\eta\), the law \(\mu_\Lambda^\eta\) gives weight \(\exp(-\beta E_\Lambda)\), counting every term meeting \(\Lambda\) once. A Gibbs state has these conditional laws given every exterior, in the sense of the Dobrushin--Lanford--Ruelle (DLR) equations. Purity means extremality among \emph{all} Gibbs states. Write \(P\) for the limit along cubes of log partition function divided by volume, with counting measure and zero field.
+
+Exponential weak mixing means that for some \(c,C>0\) at the specified \(\beta\), every finite \(\Lambda\), every \(F\subset\Lambda\) and every exterior satisfy
+\begin{equation}\label{ewm}
+ \|\mu_{\Lambda,F}^\eta-\mu_F\|_{\tv}\le C|F|\exp[-c\,\mathrm{dist}_\infty(F,\Lambda^c)] .
+\end{equation}
+Here \(\mu\) is the infinite-volume law. The constants may deteriorate on approaching \(T\). An odd sign \(M\) is a one-site variable in \(\{-1,1\}\) negated by an on-site involution preserving every energy table.
+
+Fix any rational \(0<a<b\) and any left-c.e.\ \(T\in(a,b)\).
+
+\begin{headline}[Prescribed onset in three dimensions]\label{A}
+There is a translation-invariant finite-range magnet with finite integer energies and an odd sign \(M\) on \(\Z^3\) with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For \(\beta\in[a,T)\) there is a unique Gibbs state and \eqref{ewm} holds uniformly over all exteriors.
+\item For \(\beta\in[T,b]\) there are translation-invariant pure states \(\mu_+,\mu_-\) exchanged by the involution, with \(\pm\mu_\pm(M)\ge 7/8\).
+\item The pressure is real analytic on a neighborhood of \([a,b]\).
+\end{enumerate}
+\end{headline}
+
+We first prove the same result in dimension \(d_0=25+k\), \(k=6\cdot10^{14}\). That construction also gives two variations. The first changes what the pressure detects.
+
+\begin{headline}[Failure of analyticity]\label{B}
+For the same \(a,T,b\), a magnet of the same type on \(\Z^{d_0}\) satisfies \textup{(i)} and \textup{(ii)} of Theorem~\ref{A} and its pressure is nowhere real analytic on \([T,b]\). This includes failure of any analytic germ at \(T\).
+\end{headline}
+
+The second replaces the single cut by a list of open intervals.
+
+\begin{headline}[Warm sets]\label{C}
+For any relatively effectively open \(G\subseteq[a,b]\), a magnet of the same type on \(\Z^{d_0}\) has uniqueness and \eqref{ewm} on \(G\), two such ordered states on \([a,b]\setminus G\), and analytic pressure. Here \(G\) is the trace of a computably enumerated union of rational open intervals.
+\end{headline}
+
+For a concrete noncomputable instance of Theorem~\ref{A} fix an optimal prefix-free machine \(U\) and take
+\[
+ \Omega_U=\sum_{U(w)\downarrow}2^{-|w|},\qquad T=a+(b-a)\Omega_U .
+\]
+Prefix-freeness bounds the sum by one. Dovetailing all computations gives an increasing rational name. If the sum were computable, one could wait until the unaccounted mass was less than \(2^{-j}\), deciding all halts up to length \(j\). This also shows that neither endpoint is attained. See \cite[Introduction]{calude} for the halting-probability framework. Even without choosing a universal code, one may take \(T=5/4+\sum_{e\in K}4^{-e-2}\) in \((1,2)\), where \(K\) lists the indices of machines halting on a blank tape. After removing earlier digits, the remaining sum when digit \(e\) is absent is at most a third of its weight. Thus computability would decide \(K\).
+
+\subsection{Which parameter is undecidable?}\label{prior}
+A decision problem about a family of models differs from the problem of locating one boundary in a fixed model. And a list of disjoint test intervals can leave open what happens in between. The following distinctions matter even when the same halting problem supplies the input.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+Setting & What varies & What is detected\\
+\midrule
+Quantum phases~\cite{bausch,purcell} & A coupling in a Hamiltonian & A ground-state phase, including a gap transition at \(\Omega\)\\[4pt]
+Ergodicity \cite{busic,forget} & The local update rule & Attraction from all initial laws\\[4pt]
+Noise thresholds \cite{infinite,marsan} & A replacement probability & Alternating ranges of ergodicity and nonergodicity\\[4pt]
+Thermal windows \cite{windows} & Temperature in specified intervals & Mixing or symmetry breaking for one interaction\\[4pt]
+Theorems \ref{A}--\ref{C} & The entire temperature interval & A prescribed onset or an entire mixing set, with order on its complement\\
+\bottomrule
+\end{tabular}
+\caption{The parameter and observable in related constructions. The last two rows concern positive-temperature classical Gibbs states.}\label{landscape}
+\end{table}
+
+For classical magnets, Douglas and Mghirbi \cite[Introduction and Theorem J]{chains} prescribe noncomputable onsets of order using long-range tails or forbidden patterns and give a computability result for periodic finite-range Ising pair ferromagnets with positive rational couplings. With finite energies their construction in \cite[Theorems A--C and Proposition 11.1]{onsets} prescribes the onset of order in a chosen sign. Other components there already admit several Gibbs states below that onset. The warm uniqueness in Theorem~\ref{A} makes \(T\) the point where the \emph{whole} system begins to have more than one equilibrium state.
+
+Bausch, Cubitt and Watson \cite[Theorem 2.1]{bausch} encode a decision problem in a quantum phase diagram. Purcell, Li and Cubitt \cite[Theorem 1]{purcell} locate a single transition between gapped and gapless phases at a halting probability. Here the Hamiltonian is fixed while the Gibbs weight changes with \(\beta\).
+
+For deterministic cellular automata on the line, Bu\v{s}i\'c, Mairesse and Marcovici \cite[arXiv version, Theorem~3.3 and Corollary~3.4]{busic} relate ergodicity to nilpotency and deduce undecidability. Kurdyumov had already proved that ergodicity is undecidable for probabilistic cellular automata \cite[Theorem~14.1]{toom90}. G\'acs \cite[Introduction]{gacs} develops reliable computation with positive noise. Douglas and Mghirbi \cite[main theorem]{forget} prove that ergodicity is undecidable even at a fixed positive rational replacement rate. With the rule fixed instead, Marsan, Sablik and T\"orm\"a \cite[Theorem 3.1]{marsan} obtain two changes of ergodicity, and Douglas and Mghirbi \cite[main theorem]{infinite} obtain infinitely many alternating windows.
+
+Sandhu \cite{Sandhu} varies the finite alphabet with the machine input to make Gibbs uniqueness undecidable at inverse temperature one, whereas here the interaction is fixed and the temperature varies. The two-dimensional thermal construction of \cite[Theorem 2.2 and Corollary 2.3]{windows} encodes programs in separate windows. Theorem~\ref{C} addresses the intervening temperatures as well.
+
+The Gibbs interpretation follows the space--time approach of Lebowitz, Maes and Speer \cite[Introduction]{lms}. Passing from forward forgetting to arbitrary Gibbs boundaries is delicate. The proof in \app{boundary} develops the slab comparison of \cite[\S13]{space} for pairs of fixed inputs. It accommodates a future boundary that can strongly reweight unlikely histories.
+
+\paragraph{How three directions suffice.}\label{idea}
+On the warm side a local comparison can trigger a veto. The veto must travel far enough to stop a distant boundary from choosing the sign. In the first construction the sign depends on many independent copies of the experiment. On the cubic lattice we make each experiment wide in two directions and thin in the third. The sign is passed along that third direction. A path carrying a boundary choice must cross many possible experiments, even though one experiment has very little chance of success.
+
+\paragraph{Reading guide.}\label{guide}
+Section~\ref{factors} explains the pressure formula and \sect{order} gives the first construction. Section~\ref{cubic} proves Theorem~\ref{A}. It isolates the probability estimates for the cubic lattice in Lemma~\ref{source3}. Section~\ref{thermal} can be read independently for the converse under a magnetic gap and the thermal obstructions. Sections~\ref{open} and \ref{companion} prove Theorems~\ref{C} and \ref{B}. Appendices~\ref{boundary}--\ref{machine} develop the boundary comparison, sparse estimates and first program. Appendices~\ref{gas}--\ref{processor} treat the pressure factor. Appendix~\ref{repro} describes the two compiled programs. Appendices~\ref{schedule} and \ref{sheets} give the cubic lattice rule and prove the estimates for it.
+
+\smallskip
+\noindent\textit{Notation.} \(P\) denotes pressure in thermodynamic formulas and a position in voting formulas. \(T\) is the inverse temperature at onset and \(T_i\) is a duration. In \sect{companion}, \(a\) denotes the warm endpoint in \([a,b]\) and the large decay constant of \S D.4 in the wall bound \(e^{-a S_j}\).

@@ -1,0 +1,102 @@
+\section{What thermal measurements can locate}\label{thermal}
+
+This section concerns any finite-range finite-alphabet translation-invariant magnet with rational local energies. Two different facts are useful. Pressure values permit a two-sided numerical approximation. Boundary screening gives only a one-sided certificate for the position of a transition.
+
+\subsection{Pressure and its leading singularities}
+
+\begin{lemma}[Effective surface estimate]\label{pressure}
+The pressure is computable on a compact rational temperature window. At a point of differentiability, every invariant Gibbs state has energy per site \(-P'(\beta)\).
+\end{lemma}
+\begin{proof}
+Tile a large cube by side-\(n\) cubes and a remainder strip. Dropping interactions across the small cube faces changes the energy per site by at most \(C/n\) up to a term vanishing with the outer side. For instance, for a table of norm \(J\) and coordinate spans \(s_i\), at most a fraction \(\sum_i s_i/n\) of translations cross a small cube face, ignoring the outer strip. Sum these bounds over the list. The free log partition of the remainder has absolute value bounded by its size times the sum of the log alphabet size and a uniform energy bound times \(b\), with the same type of boundary allowance. Thus the upper and lower limits lie within \(bC/n\) of the computable side-\(n\) free log partition per site for every \(n\). This gives existence and an effective error. The energy bound also gives a Lipschitz constant. Fixed exteriors cost only an additional surface term.
+
+For fixed exterior, the derivative of the normalized log partition is the negative mean incident energy per site and lies between the two secant slopes at distances \(h\) by convexity. Average the inequalities over the exterior of the Gibbs state at \(\beta\). By the DLR identity and translation invariance the middle term tends to minus its energy density. The secants converge uniformly over exterior words for fixed \(h\). Now let \(h\downarrow0\).
+\end{proof}
+
+The following special cases of the profile theorem of Douglas and Mghirbi \cite[Theorem A]{regular} have a short proof using values alone. Its computability assertion is individual. Finite rational choices in the proof can depend on the function and the singular point.
+
+\begin{theorem}[Finite-order signatures]\label{jets}
+Let \(f\) be computable on a compact rational interval with interior point \(c\). Each of the following local forms makes \(c\) computable. Write \(\sigma=\operatorname{sgn}h\).
+\begin{enumerate}
+\item \(f(c+h)=Q_\sigma(h)+o(|h|^k)\), where the two polynomials of degree at most \(k\) differ.
+\item \(f(c+h)=Q(h)+A_\sigma |h|^\nu+o(|h|^\nu)\), where \(\nu>0\) is nonintegral, \(\deg Q\le\lfloor\nu\rfloor\), and some \(A_\sigma\ne0\).
+\item \(f(c+h)=Q(h)+A h^k\log|h|+B_\sigma h^k+o(|h|^k)\), where \(k\ge1\) is integral, \(\deg Q<k\) and \(A\ne0\).
+\end{enumerate}
+The coefficients, the exponent and the rates in the remainders need not be computable.
+\end{theorem}
+\begin{proof}
+In the first case truncate at the first different coefficient, of order \(j\ge1\) by continuity. Negate the function if necessary so the left coefficient is smaller. Fix a rational strictly separating the two coefficients multiplied by \(j!\), leaving positive rational slack. In a small rational bracket \([l,r]\) about \(c\) of length \(H\), take the \(j\)-th forward difference on the middle third with step \(H/(3j)\) and divide by that step to the \(j\)-th power. If that third is on one side, the polynomial gives the corresponding scaled coefficient. A remainder bounded by \(\epsilon |h|^j\) costs at most \(2^j(3j)^j\epsilon\). Choose the starting bracket and evaluation precision so the combined error is less than the slack. A low answer rules out the middle third lying to the right of \(c\), so discard the left third. A high answer allows discarding the right third. A straddling third survives either choice. Iteration computes \(c\).
+
+For the other forms observe \(x\mapsto f(l+Hx)\) on \([-1,2]\), with \(s=(c-l)/H\). Subtract its degree-\(m\) interpolant at fixed distinct rational nodes, writing \(D\) for this bounded computable linear operation. In the power case take \(m=\lfloor\nu\rfloor\). Consider the compact family
+\[
+ g(x)=a_-(s-x)_+^v+a_+(x-s)_+^v,\quad
+ s\in[0,1],\quad v\in J,\quad \max|a_\pm|=1,
+\]
+where \(J\) is a closed rational subinterval of \((m,m+1)\) containing \(\nu\). In the logarithmic case take \(m=k\) and use
+\[
+ g(x)=a(x-s)^k\log|x-s|+b_{\operatorname{sgn}(x-s)}(x-s)^k,
+\]
+with value zero at the centre and compact rational bounds enclosing the true coefficients and keeping \(|a|\) away from zero. Here \(D\) removes also \(A H^k(x-s)^k\log H\).
+
+Each family is computably continuous in supremum norm. Near zero use the positive lower bound on \(v\), or the explicit decay of \(u^k\log|u|\). Elsewhere elementary evaluation suffices. Each profile has a unique failure of \(C^{m+1}\) in the first family or \(C^k\) in the second, at \(s\). Thus \(\|Dg\|_\infty\) has a positive minimum. Normalized images \(Dg/\|Dg\|_\infty\) with centres at least \(1/4\) apart have a positive separation, since adding a polynomial and multiplying by a nonzero constant preserve the singular point. Fix a positive rational lower bound \(d_0\) for this separation.
+
+Since \(|l+Hx-c|\le2H\), the rescaled remainder after subtraction is uniformly \(o(H^\nu)\) or \(o(H^k)\) over such brackets. Start with a rational bracket so small that all subsequent normalized observations are within \(d_0/4\) of the true normalized profile. The norm of each residual can be computed by uniform approximation, and a positive lower bound found by search. Search dense rational parameters for a normalized image within \(d_0/2\) of the observation. Its centre \(s'\) satisfies \(|s'-s|<1/4\). Intersect the bracket with the interval of radius \(H/4\) about \(l+Hs'\). This halves its length at least and retains \(c\).
+\end{proof}
+
+\begin{corollary}\label{heat}
+At a noncomputable inverse temperature there is no latent heat, no jump between finite one-sided specific heats and no pressure cusp of the power or logarithmic forms in Theorem~\ref{jets}.
+\end{corollary}
+\begin{proof}
+The one-sided slopes of the convex Lipschitz function \(P\) exist and are finite. Unequal slopes give case 1 at order one. Lemma~\ref{pressure} now gives a common energy density. Different finite one-sided limits of \(\beta^2 P''(\beta)\) would give different quadratic coefficients by two one-sided integrations, since \(\beta\) is positive there. The same conclusion holds for distinct one-sided second Peano coefficients. Apply the remaining cases to \(P\) itself.
+\end{proof}
+
+\subsection{Why the direction of continuation matters}
+\begin{theorem}[The warm branch]\label{germ}
+Suppose \(c\) is noncomputable and left-c.e., and \(f\) is computable on a rational neighborhood. If \(f\) agrees just to the left of \(c\) with a real analytic function \(g\) defined across \(c\), then it agrees with \(g\) on a full neighborhood.
+\end{theorem}
+\begin{proof}
+First recover \(g\) effectively on some smaller interval crossing \(c\). Choose a rational centre \(z_0<c\) in the agreement region close enough to have a complex disk of rational radius \(R>c-z_0\) with integer bound \(H\) for the analytic extension. On a small rational interval about \(z_0\), Cauchy estimates give computable bounds for every derivative. Compute the \(j\)-th derivative there at \(z_0\) by forward differences of \(f\). The error after division by the step to power \(j\) is bounded by \(j\) times the step times a bound for derivative \(j+1\), by iterated integration. On a smaller rational disk of radius \(R'\) still reaching past \(c\), the Taylor tail after degree \(n\) is at most \(H(R'/R)^{n+1}/(1-R'/R)\). All finite choices can be built into the procedure.
+
+On a rational interval straddling \(c\) inside this disk, enumerate the rational points where \(|f-g|>0\). They lie to the right. If they approached \(c\), the running minimum would give decreasing upper bounds converging to \(c\). Together with the given left name these compute \(c\). Continuity therefore gives agreement on a right interval too.
+\end{proof}
+
+Theorem~\ref{B} thus forces an obstruction already to continuation from the warm side at a noncomputable cut. It leaves open whether all derivatives at the cut exist and match. A dense set of failures of analyticity on one side settles a question about neighborhoods.
+
+\subsection{Screening a boundary}
+The general relation between warm scales and computability is given in \cite[Theorem G]{regular}. We give the argument for one magnetic observable and obtain explicit bounds in terms of program length. Normalize the interval by \(t=(\beta-a)/(b-a)\) and set \(\alpha=(T-a)/(b-a)\). In the radius-\(n\) cube let \(D_n(t)\) be the maximum minus minimum of the mean of \(M_0\) over all boundary words. For a fixed rational \(m>0\) below the ordered magnitude write
+\[
+ R(t)=\min\{n\ge1:D_n(t)<m\},\qquad \min\varnothing=\infty .
+\]
+For Theorems~\ref{A} and \ref{B} take \(m=3/4\). Let \(B_U(j)\) be the largest natural number output by a halting \(U\)-program of length at most \(j\), with default zero. Denote the shortest program length for \(x\) by \(K_U(x)\).
+
+\begin{theorem}[Screening and the converse]\label{screen}
+Suppose a finite rational magnet has uniqueness and mixing below the cut and states with sign means at least \(m\) and at most \(-m\) from the cut onwards. Then \(\alpha\) is left-c.e. If \(\alpha=\Omega_U\), there is a constant \(c_0\) such that for all sufficiently large \(j\)
+\[
+ \begin{aligned}
+ \alpha-2^{-j}\le t<\alpha&\ \Longrightarrow\ R(t)>B_U(j-c_0),\\
+ 0\le t\le\alpha-2^{-j}&\ \Longrightarrow\ R(t)\le B_U(j+K_U(j)+c_0).
+ \end{aligned}
+\]
+\end{theorem}
+\begin{proof}
+There are finitely many relevant exterior spins. Each conditional mean is a computable ratio of finite sums. Differentiating by covariance gives \(4(b-a)J|B_n|\) as a Lipschitz bound for the oscillation, where \(B_n\) is the cube and \(J\) sums the norms of terms incident on the origin. Conditioning larger cubes on the exterior of smaller ones shows \(D_n\) decreases weakly with \(n\). It tends to zero on the warm side and is at least \(2m\) on the cold side by averaging under the two DLR laws.
+
+Compute \(y_n<\alpha\) at least as large as every point screened by \(n\). Use a rational grid fine enough that variation over a mesh is at most \(m/8\). Accept the largest grid point whose estimate with error at most \(m/8\) is at most \(5m/4\), with fallback zero. Accepted points are warm, and the grid point at or just above a screened point passes. Running maxima yield a left name. In particular a computable uniform bound on the radii up to \(\alpha-2^{-j}\) would compute \(\alpha\).
+
+For the halting probability, enumerate halts until their accumulated mass exceeds \(y_n\). Return one more than the largest output seen, including zero in the maximum. This is a total computable function \(A(n)\). If \(n\) screens any \(t\ge\alpha-2^{-j}\), the remaining mass is less than \(2^{-j}\), so \(K_U(A(n))>j\). But \(K_U(A(n))\le K_U(n)+O(1)\). All larger radii also screen this \(t\). If \(n\le B_U(j-c_0)\), applying the same argument to that larger radius contradicts its description of length at most \(j-c_0\), for large enough \(c_0\).
+
+Conversely the largest multiple of \(2^{-j}\) strictly below \(\alpha\) can be specified by \(j\) bits after a self-delimiting description of \(j\). On the compact interval from zero to this point search for a radius for which \(\max D_n<m\). The strict test is semidecidable by finite grids. Monotonicity and compactness ensure success. The output has complexity at most \(j+K_U(j)+O(1)\) and screens the required interval.
+\end{proof}
+
+The lower bound eventually exceeds any total computable function of \(j\), since one more than its value has a description of length \(K_U(j)+O(1)=O(\log(j+2))\). The bound concerns the worst boundary, without a claim about typical samples. For a general noncomputable cut the argument gives the absence of a computable uniform bound away from the cut as a function of the requested separation. The pointwise lower estimate uses the halting probability.
+
+\begin{corollary}[Comparison from the cold side]\label{coldgerm}
+For \(\alpha=\Omega_U\), suppose a computable function \(f\) in the normalized variable agrees immediately to the right of \(\alpha\) with a real analytic function \(g\) extending across it. For some constant \(c_1\) and all sufficiently large \(j\),
+\[
+ \max_{\alpha-2^{-j}\le t\le\alpha}|f(t)-g(t)|<
+ 2^{-B_U(j-c_1)} .
+\]
+\end{corollary}
+\begin{proof}
+Recover \(g\) from the right as in Theorem~\ref{germ}. Fix a rational \(d>\alpha\) in the agreement interval. Given \(n\), find a rational \(w(n)<\alpha\) with \(\max_{[w(n),d]}|f-g|<2^{-n}\), staying inside the common domain. The increasing name and effective compact maxima allow this search, which terminates by continuity. If \(w(n)\ge\alpha-2^{-j}\), the halting-mass argument of Theorem~\ref{screen} gives \(K_U(n)>j-O(1)\). Taking \(n=B_U(j-c_1)\) rules this out for a large enough fixed \(c_1\). The entire interval in the assertion is therefore covered by the strict estimate.
+\end{proof}

@@ -1,0 +1,187 @@
+\section{A magnet on the cubic lattice}\label{cubic}
+
+There are two obstacles to removing the extra coordinates. In \sect{pairscore} the planes of the two arms intersect at just one point, even if the controller is damaged. And in \sect{order} a path carrying the boundary sign has to survive tests in many independent planes. We replace the first use of dimension by planarity and the second by counting the locations where an experiment could start. The boundary comparison and the conversion to integer energies are common to both constructions.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.23\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+\toprule
+& Independent copies (\sect{order}) & Cubic lattice (\sect{cubic})\\
+\midrule
+Thermal signal & Two arms share at most one input pair & Three arms share at most two complete triples\\[4pt]
+Expected product & Affine in the treatment & Quadratic in the treatment\\[4pt]
+Order update & Four voting directions and neighbours among copies & Two voting directions, with the third direction carrying order\\[4pt]
+Where vetoes act & One date in one copy & One layer across the two long directions\\[4pt]
+Repetition & Independent copies in reach of the path & Translated starts in successive thin regions\\
+\bottomrule
+\end{tabular}
+\caption{How a boundary choice can be stopped. The signal bounds hold even when the local instructions are damaged.}\label{compare3}
+\end{table}
+
+\subsection{Three directions of propagation}\label{directions}
+
+Use coordinates \(x,y,t\). The controller advances in native date \(t\). At one date the private gates advance along \(x\), with the wires in order along \(y\). Together the controller, emitters and private circuits form the \emph{source}. Its visible command at a site can issue a veto \(V=1\). The order bit \(O\) advances along \(y\), crossing the narrow dimension of the computing regions. The source never reads \(O\).
+
+In each residue modulo \(B=10^6\) write \(y=y_0+Bs\). One order step increases \(s\) by one. In \(P=(x,t)\) we use a threshold vote, a variant of Toom's eroder rule \cite[Example~1]{toom80}. Form three groups of six offsets by adding \((0,k)\), \(0\le k<6\), to each of
+\begin{equation}\label{votes3}
+ (0,100),\qquad (100,200),\qquad (0,300).
+\end{equation}
+An offset \(z\) votes for 1 if \(O=1\) and \(V=0\) at \((P+z,s-1)\) in the same residue. Propose 1 on at least twelve votes and 0 otherwise. Apply the uniform replacement of \sect{energy}. Use the same form of noise independently on public tracks and private gates, with a separate choice of rate for order.
+
+All these edges increase
+\[
+                 1000t+100x+y+\text{phase},
+\]
+with phases \(0,10,20,30\) for control, emission, private gates and order respectively. A control step from the preceding date has spatial radius at most four. A private step from the preceding row moves at most one wire, and matches of instructions on the same row inspect public data at distance at most two in \(y\). Even \(305\cdot1000+100\cdot100<B\). The coefficient of \(y\) makes the height primitive. Thus \sect{directed} and Theorem~\ref{pair} apply with two transverse coordinates. To control every Gibbs boundary it suffices to show that the disagreement probability from two arbitrary fixed entrances on common maps is \(o(m^{-2})\) at height distance \(m\), uniformly in both words and the test location.
+
+\subsection{A planar thermometer}\label{sensor3}
+
+The new emitter supplies three signs. Keep \(p=(1+e^\beta)^{-1}\) and \(p_*=(1+e^T)^{-1}\). In a panel of treatment \(u\in[0,1]\) their law is
+\[
+ \Pr(s_1,s_2,s_3)=\frac{1+\lambda(2u-1)s_1s_2s_3}{8},
+ \qquad \lambda=(1-2p)^2/2 .
+\]
+Each proper marginal is a product of fair signs. At a given date all public choices precede the private draws. Panels use identical instructions and independent randomness. There are three colors, one per arm. A gate can use only its own color and panel. A star at a row delivers one component of a fresh triple to each of three consecutive positions in order. Only stars access emitters.
+
+A row consists of disjoint singletons, adjacent pairs of one color and stars. Require matching half or third requests, ignoring separate read flags. Reset malformed blocks. Store all three binary slots at each position, resetting unused slots to constants before independent replacement. Read the actual slot of the requested color on the preceding row even when its instruction was damaged. For a clipped calculation keep the actual public instructions, use the same fixed zero exterior bits in every panel and include an entire star at any retained port, discarding unused outputs.
+
+\begin{lemma}[Three arms on one row]\label{quadratic}
+Apply deterministic binary decoders of the respective colors on three disjoint intervals of the same last row of a clipped calculation. Given the past and the public instructions of this date, the expected product of their signs is
+\[
+                       f(u)=a_0+a_1u+a_2u^2 .
+\]
+The coefficients are common to the panels, even for incorrect instructions.
+\end{lemma}
+\begin{proof}
+Draw a two-wire operation as a disk joining all four ports for connectivity. Order is preserved outside disks. At a position used by a different color the requested input is a reset leaf. Draw it just inside the consuming disk, joining uses of the same leaf. Each position supplies at most one block in the next row. Unused terminal slots can likewise be drawn as leaves above the row. The resulting graph is planar.
+
+Join the terminals of each decoder above its interval. Trace their ancestors back up to, but excluding, star centres. This gives three disjoint connected branch sets. Three stars each meeting all three sets would give a \(K_{3,3}\) minor by contraction and deletion. Such a minor is impossible, since a simple planar bipartite graph with six vertices has at most eight edges. Every other star enters only through a proper marginal. The expectation therefore contains at most two affine factors in \(u\).
+\end{proof}
+
+Write \(R(u)\) for a panel product. With fresh panels at every occurrence, including the independent repeat \(L'\), set
+\begin{equation}\label{score3}
+ L(v)=4R(v/2)-R(v)-3R(0),\qquad Z(q)=[qL(1)-L(p)]L'(1)/128 .
+\end{equation}
+The quadratic term cancels. Thus \(\E L(v)=va_1\), \(|Z(q)|\le1\) for \(0\le q\le1\), and
+\[
+                      \E Z(q)=(q-p)a_1^2/128 .
+\]
+The nine thermal panels suffice even though the device has no numerical input for \(p\). It receives the signs from the indicated emitter laws. In a faithful transmission the product at the raw star has mean \(\lambda(2u-1)\). Fix rational \(0<\ell<\min_{[a,b]}\lambda\). If the conditional probability of any thermal product differing from its raw value is at most \(\ell/32\), the change in the linear coefficient is at most \(2(4+1+3)\ell/32\), so \(|a_1|\ge\ell\). Two further independent panels at \(u=1/2\) supply a promotion test. Their products are identically distributed given the instructions. The ordered pair \(+,-\) has probability at most \(1/4\), exactly \(1/4\) at the raw star.
+
+\subsection{Scales and decisions}\label{scales3}
+
+Let \(W\) be a sufficiently large power of two and \(U=W^{10000}\). At rank \(i\ge0\), with \(n=n_0+i,\ h=n^4\), the relative sizes in \(x,y,t\) are
+\[
+ b_i=U^h,\qquad w_i=W^h=b_i^{.0001},\qquad H_i=b_i^{1.01}.
+\]
+Let \(X_i,Y_i,T_i\) be the products of the respective sizes at ranks below \(i\), with empty products one. The box dimensions and volume are
+\[
+ K_i=(X_i,Y_i,T_i)=(X_i,X_i^{.0001},X_i^{1.01}),\qquad V_i=X_i^{2.0101}.
+\]
+Here \(T_i\) is a duration. A rank-\(i\) period of work on the \(i\)-grid lasts \(H_i\) steps of length \(T_i\). Its physical box has dimensions \(K_{i+1}\). Every physical point is a possible spatial corner and interface date. The rule has no preferred origin.
+
+As in \sect{order}, run the enumerator for \(n\) steps. Denote the last completed nonincreasing upper dyadic for \(p_*\) by \(u_i\), initially \(1/2\). Compute these bounds by outward evaluation on the increasing name of \(T\) and running minima. Put \(q_i=u_i+1/n\), except on a fixed initial plateau of ranks with \(q_i=3/4\). Now use the smaller margin \(v=n^{-3}\) and fix rational \(0<c<\ell^2/512\). Each list requires all its receipts.
+\begin{itemize}
+\item Continue on a mean of at least \(cv\) in \(N=n^{20}\) trials of \(Z(q_i+3v)\).
+\item Report on a mean of at least \(cv\) in \(N\) trials of \(-Z(q_i+v)\).
+\item Promote on at least \(.999 M_i\) ordered successes in \(M_i=\lceil1.30\log_2 b_i\rceil\) trials.
+\end{itemize}
+Ordinary work simulates one step of the next rank and requires continuation to issue a new word. A germ starts a special period. It can authorize a sheet of vetoes by report alone. It can start the next special period only by both continuation and promotion. Table~\ref{timeline3} in \sect{period3} gives the order of these operations.
+
+Continuation is favorable for \(p\le q_i+2v\) and adverse for \(p\ge q_i+4v\). Report is favorable for \(p\ge q_i+2v\) and adverse for \(p\le q_i\). Thus every report is adverse at \(p\le p_*\). For \(p>p_*\) let \(j\) be the first report-favorable rank. All earlier continuations are favorable. At rank \(j+1\) continuation is already adverse, since \(j\) is beyond the plateau and \(1/n-1/(n+1)>4/(n+1)^3\). This bounds the region in which we have to exclude interference.
+
+\subsection{What one sheet must do}\label{block3}
+
+A veto sheet lies at a single \(y\). Figure~\ref{fig:sheet} shows how order crosses it and where vetoes can be missing.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=stealth]
+\begin{scope}
+\node at (3.05,3.12) {Thin boxes at fixed \(t\)};
+\draw[->] (0,0)--(0,2.67) node[left] {\(y\)};
+\draw[->] (0,0)--(6.1,0) node[below] {\(x\)};
+\foreach \h in {.48,1.29,2.1}{
+ \begin{scope}[shift={(0,\h)}]
+ \draw[black!55,fill=black!4] (.36,-.18) rectangle (5.76,.18);
+ \draw[cold,line width=1.6pt] (1.71,0)--(4.41,0);
+ \end{scope}}
+\draw[warm,->,line width=1.1pt] (2.88,.13)--(2.88,2.68);
+\node[anchor=west,warm] at (3.04,2.59) {increasing \(s\)};
+\node at (3.05,-.43) {private rows};
+\end{scope}
+\begin{scope}[shift={(7.55,0)}]
+\node at (3,3.12) {One sheet at fixed \(y\)};
+\draw[->] (0,0)--(0,2.67) node[left] {\(t\)};
+\draw[->] (0,0)--(6,0) node[below] {\(x\)};
+\draw[cold,fill=cold!14] (.3,.24) rectangle (4.3,2.53);
+\filldraw[fill=white,draw=warm] (.3,.78) rectangle (4.3,1.03);
+\draw[warm] (4.3,.905)--(4.66,.905) node[right,black] {seam band};
+\filldraw[fill=white,draw=warm] (2.7,1.9) ellipse (.21 and .16);
+\draw[warm] (2.91,1.9)--(4.66,1.9) node[right,black] {local hole};
+\node at (3,-.43) {controller dates increase upwards};
+\end{scope}
+\end{tikzpicture}
+\caption{Each order step advances \(s\) by one and \(y\) by \(10^6\), with offsets in \(x,t\) given by \eqref{votes3}. Many thin boxes fit along \(y\). The dark segments show the middle half of each box in \(x\). A fault can leave a local hole. A scheduling seam can interrupt the entire width, requiring the separate band estimate in \sect{erosion3}. Distances are schematic.}\label{fig:sheet}
+\end{figure}
+
+Mark the order replacements, then mark an output if at least two predecessor groups contain a mark. Use the least forward closure. At an unmarked 1 at most six of the twelve or more successes can have marked parents. We can follow an unmarked successful vote backwards, one order step at a time.
+
+Fix a warm parameter and put \(D=\lfloor X_{j+1}/10^6\rfloor\). At an order date \(s_0\) take a square in \(P\) of radius \(10000D\) in maximum norm. Initialize an auxiliary field to \(1_{\{V=0\}}\). For \(D\) steps shrink the square by 305 each step. Set the field to 1 at a replacement or on at least twelve predecessor ones, and to 0 otherwise. Call the test \emph{blocking} if no path through its ones with the voter steps goes from within \(3000D\) of the centre at the top back to the initial date.
+
+After the first step this field dominates every actual order configuration on the shrinking squares. An unmarked 1 in the specified top region would give a path of unmarked successes, with its last vote seeing no veto at \(s_0\). This would contradict blocking, whatever the earlier order values.
+
+A proposed start specifies the location of a germ and the successive promotion stars through rank \(j-1\). Call the start \emph{planted} when independent replacement puts a germ in its designated track there and each of those raw stars gives the ordered pair \(+,-\). No subsequent public action is prescribed. These flags and stars use distinct randomizers. The probability is
+\begin{equation}\label{plant3}
+ \pi=\rho\,4^{-\sum_{i<j}M_i},\qquad
+ \rho=\Pr(\text{replacement to germ})\ge b_0^{-A_0-2048}.
+\end{equation}
+Here the source replacement floor is \(b_0^{-A_0}\), and the initial track has \(2048\log_2 b_0\) bits. A start for a given square and date is \emph{good} if, given the source, the test fails with probability at most \(\zeta\) over fresh order flags. Goodness depends only on a finite veto pattern. Call the other starts bad.
+
+\begin{lemma}[Source and sheet estimates]\label{source3}
+For arbitrarily small fixed \(\zeta,\varepsilon>0\) the rule of \app{schedule} can be chosen with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item At every parameter there is a translation-invariant forward source on the independent maps. Finite resampling changes only finitely many outputs almost surely. On the warm side the source has exponential fixed-pair forgetting.
+\item At every parameter the marks from replacements alone have probability less than \(1/16\) at a given site. The same bound holds on the cold side, including the cut, for the two-group closure with vetoes included as primary errors. Except with probability smaller than every inverse power of \(m\), every voter path of length \(m\) from a fixed site, in either direction, spends less than \(1/8\) of its length in the respective error cover.
+\item For a warm test a fixed fraction of the \(X_{j+1}T_{j+1}\) translations along \(x,t\) place the intended sheet over the square with the required margins. For any \(r\) specified such starts with disjoint sufficiently large constant enlargements of their \(K_{j+2}\) boxes, conditional on their plants, the probability that all \(r\) are bad is at most \(\varepsilon^r\). Two distinct translations of the same chain share at most one forced star per promotion date of the first.
+\end{enumerate}
+\end{lemma}
+
+Appendix~\ref{schedule} builds the controller using the packet argument of \sect{packets} and binary agreement of \sect{binary}. It gives a new schedule and guards for the new commands and replies. Appendix~\ref{sheets} proves the lemma. In particular the disjointness in (iii) concerns the small source boxes. The order tests themselves may overlap.
+
+\subsection{Many chances to stop a path}\label{traverse3}
+
+Consider a specified interval of \(6D\) backward order steps. Round the initial \(P\) to a square of side \(D\). There are at most a constant \(C_9\) possible next squares by bounded speed. A blocking test centred at the initial square's corner with \(s_0\) between \(2D\) and \(4D\) steps back prevents a traversal by unmarked ones. Indeed the point \(D\) steps above \(s_0\) is then within \(D+305\cdot3D<3000D\) of the corner.
+
+The printed \(y\) is a fixed translate of the germ coordinate. In that middle range put disjoint intervals of physical \(y\)-length \(Y_{j+1}\), spaced by \(C_{10}Y_{j+2}\) with \(C_{10}\) larger than the support constants in Lemma~\ref{source3}. Each interval gives one opportunity. Keep only print coordinates on the correct residue. Enlarged source boxes for different opportunities are disjoint in \(y\), including across consecutive traversals. There are \(m_*\ge c_{10}D/Y_{j+2}\) opportunities per traversal. Combining the three translations gives \(N_*\asymp V_{j+1}\) different physical starts per opportunity. Trim to common counts.
+
+Put \(\mu=N_*\pi\). With a sufficiently long initial plateau, uniformly in possible \(j\) as \(n_0\) increases,
+\begin{equation}\label{mass3}
+ 4^j\mu=o(1),\qquad \mu\ge X_{j+1}^{-.75},\qquad m_*\mu\longrightarrow\infty .
+\end{equation}
+Indeed the promotion factor lies between \(4^{-j}X_j^{-2.60}\) and \(X_j^{-2.60}\). The main exponent in \(X_{j+1}\) is \(2.0101-2.60=-.5899\). The plateau makes \((A_0+2048)\log b_0\le .05\log X_{j+1}\) and \(\log b_j/\log X_{j+1}<.01\), by summing fourth powers. Also \(j\log4<.01\log X_{j+1}\) for large \(n_0\). Finally \(Y_{j+2}=X_{j+2}^{.0001}\) while \(D\) grows linearly in \(X_{j+1}\).
+
+Distinct starts have independent germ flags. Each shared star multiplies their joint plant probability relative to the product by at most four. The first two inclusion--exclusion terms therefore bound the probability of a plant in an opportunity from below by \(\mu-4^j\mu^2/2\ge\mu/2\). These raw existence events are independent across opportunities.
+
+For a fixed sequence of \(k'\) traversal squares put \(m=k'm_*\). Except with probability \(e^{-c_{12}m\mu}\), at least \(m\mu/4\) opportunities have plants, by the independent Bernoulli lower tail bound. For example apply Markov's inequality to \(2^{-N'}\) for the count \(N'\), using \(\E 2^{-N'}\le e^{-m\mu/4}\). For any specified \(r\) opportunities the probability that each contains a bad planted start is at most \((\mu\varepsilon)^r\). Sum over one location per opportunity using Lemma~\ref{source3}(iii), leaving every other possible plant unrestricted. For \(r=\lceil m\mu/8\rceil\) the union bound gives \((8e\varepsilon)^r\).
+
+Good starts could be concentrated in a few traversals. Apply these two estimates to each subset of \(\lceil k'/2\rceil\) traversals. The probability that at least half lack a good start is at most
+\[
+                       2^{k'+1}\exp(-c_{13} k'm_*\mu).
+\]
+Now fix the source and take the first good test in each available traversal. These selected order cones are disjoint in order dates. Failure in all of at least \(k'/2\) tests costs at most \(\zeta^{k'/2}\). Choose \(C_9\sqrt{\zeta}<1/10\) and \(\varepsilon\) small, then use \eqref{mass3}. Summing both costs over at most \(C_9^{k'}\) deterministic square sequences still gives exponential decay in \(k'\), hence in path length at fixed warm parameter. This calculation never conditions the source on a path selected by the dynamics.
+
+\subsection{From traversal to the Gibbs states}\label{finish3}
+\begin{proof}[Proof of Theorem~\ref{A}]
+Start two histories at arbitrary fixed entrances in the common height, with common maps. Couple the stationary source of Lemma~\ref{source3} on the same maps. Its entrance is independent of the future randomizers. In a small final fraction of the ancestor cone all three sources agree except with exponentially small probability by (i) and a polynomial union bound. Include the fixed test enlargements.
+
+In a still smaller final cone an unmarked 1 in either history requires an unmarked path through a number of full traversals proportional to the height distance \(m\), with a constant depending on \(D\). Every voter step decreases height by a bounded positive amount going backwards. Thus all tests fit by taking the fractions small. Use \sect{traverse3} on the stationary source and the common order flags, unconditionally, and sum over possible tips. Except with exponentially small probability every 1 there is marked. A surviving difference now needs a path of earlier differences, each marked since one value is 1. Marks started at an entrance are contained in the full least closure of the extended replacement field. Part (ii) excludes this path faster than every inverse power of \(m\).
+
+This verifies (A1) of Theorem~\ref{pair} with transverse dimension two. Its future-boundary comparison gives uniqueness and \eqref{ewm} for visible registers. Section~\ref{energy} transfers both to arbitrary microscopic exteriors, including pins on labels.
+
+For \(p\le p_*\) take the reference source and independent order maps. Start each residue at successively earlier order dates with all ones or all zeros. The rule is monotone for fixed source and maps, so the upper histories decrease to a limit and the lower histories increase to a limit. The limiting laws are invariant under all translations, since a shift only permutes residues and shifts their starting dates by bounded amounts. Earlier orders use only earlier source registers and order maps in the common height. Joint freshness passes from finite starts to the limits, so \sect{directed} gives DLR laws.
+
+A loss of 1 without replacement needs at least seven failed votes, hence two groups, counting vetoed locations as errors. A gain from 0 needs successes in two groups even if all vetoes are ignored. By (ii) the respective errors have probability less than \(1/16\), uniformly in the starting dates and in the limits. Resampling finitely many maps has only finitely many direct effects by (i). Every further order difference requires a predecessor difference and lies in one of the two error covers before and after resampling. By (ii), summability and countability, their union admits no arbitrarily long path from any site in either direction. Finite branching gives finite total effects. The conditional variance and tail argument of \sect{purity} now proves extremality among all DLR laws, also after adding labels and taking independent products.
+
+The treatments \(0,1/2,1,p/2,p\) make the emitter entries polynomials in \(p\) with rational coefficients, strictly positive on \([0,1]\) and uniform at \(1/2\). Apply \sect{energy} and take two copies as in \sect{sign}. Sum each matching pair of terms in a single table on the combined support. Exchange copies and flip the independent fair zero-energy tie bit. The sign of \sect{sign} has mean equal to the difference of the two order means, of magnitude at least \(7/8\) in the opposite products. Warm errors add, and the pressure is twice the sum of log normalizers plus \(\log 2\), analytic throughout the positive axis. At \(\beta=T\) we have \(p=p_*\), so every report is still adverse and the cold argument applies directly.
+\end{proof}

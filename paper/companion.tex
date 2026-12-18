@@ -1,0 +1,79 @@
+\section{How a dilute gas changes the pressure}\label{companion}
+
+The analytic formula in \sect{factors} relied on cancellation when summing the last date. To disturb that cancellation, give a small extra weight to a calculation with a prescribed start and a tested final row. We want this contribution at infinitely many sizes. It must be small enough for far boundaries to be forgotten, yet change sufficiently rapidly with temperature to prevent analytic continuation.
+
+We use the \(d_0\)-dimensional magnet of Proposition~\ref{first}. Take a second system, denoted \(B\), in the original 25 directions. It has no order register. In a character expansion of its positive local weights, matching edge colors select hollow boxes. We call their boundary layers walls. A wall fixes the input on one face and reads \(n_j\) answers on the opposite face. Each failed answer costs a factor \(1/2\). A box may enclose other boxes. Their effect is included in the test law.
+
+Precisely, \app{gas} gives a scalar gas of placements, with incompatibility meaning that two walls share a site. Its pressure \(g\) differs from \(P_B\) by an analytic function. If \(S_j,V_j\) are the wall size and box volume, the activity of a translate of shape \(j\) is
+\[
+ z_j=\eta^{S_j}R_j,\qquad \eta=\lambda(1-2p)^2,\qquad
+ R_j=\E\,2^{-\#\{\text{failed answers}\}} .
+\]
+The expectation uses the ordinary untested interior, including the smaller gas. The small rational \(\lambda>0\) is fixed. For boundary estimates, a wall enclosing even one fixed exterior spin cannot be summed using this formula until that obstruction has been accounted for. Section D.5 conditions on the occupied exceptional boxes first.
+
+The next argument explains why it suffices to distinguish two temperatures by the much smaller factor \(R_j\) after dividing out the wall cost.
+Work on \(I=[a,b]\), using a slightly larger positive compact interval for local estimates. All logarithms are natural.
+
+\subsection{The analytic criterion}
+
+\begin{proposition}[A sufficient change in the test weight]\label{criterion}
+Let \(S_j,V_j,n_j\) be wall size, volume, and number of tested positions. Assume the scale conditions of \app{gas}, \(n_j\to\infty\), \(n_j\le S_j\). Let \(\theta\) be an interior point of \(I\). Suppose along a subsequence with \(j\to\infty\) there are \(d_j>0\) tending to zero and constants \(A>B\ge0\) such that
+\[
+\begin{aligned}
+R_j(\beta)&\le e^{-A n_j} &\quad (\theta-2d_j\le\beta\le\theta-d_j),\\
+R_j(\theta+d_j)&\ge e^{-B n_j},\\
+d_j S_j V_{j-1}^2&=o(n_j).
+\end{aligned}                                                       \tag{M1}
+\]
+Then the full pressure is not real analytic at \(\theta\). \end{proposition}
+We prove the proposition in two steps. The first separates one size from the full pressure. The second uses analyticity to compare its values across the short interval.
+
+\subsection{Removing the analytic cost of a single wall}
+
+Denote the scalar gas pressure through size \(j-1\) by \(g_{<j}\) and that of the whole gas by \(g\). Write \(Q_j\) for the infinite-volume quotient on deleting the placements of smaller shapes incompatible with one specified translate of shape \(j\). There are constants \(c,C>0\), independent of \(j\), such that on a complex disk of radius \(\rho_j=c V_{j-1}^{-2}\) centred anywhere in \(I\),
+\[
+|g_{<j}|\le C,\qquad |\log Q_j|\le c_a S_j .
+\]
+Indeed \(Z_i^f,Z_i\) for \(i<j\) are sums of nonnegative terms at real parameters. They can be expanded recursively into products of native probabilities, constants and powers of \(\eta\) with at most \(O(V_i)\) factors, because distinct selected wall sites are disjoint and each remaining site is used at most once. Zero summands from the prescriptions are identically zero. Nonzero local terms have bounded complex logarithmic derivatives on a fixed neighbourhood of \(I\).
+
+Thus at distance \(r\) the relative change of either sum is at most \(\exp(C_1 V_i r)-1\), with no inverse probability for an unlikely test. This is small throughout the stated disk. All activities satisfy the small complex bounds of \S D.4, with a fixed slack in the exponent, and that section proves the two assertions. The analytic branch of \(\log\eta\) is bounded on the same disks.
+
+On the real axis we have the uniform estimate
+\[
+\frac{g-g_{<j}}{\eta^{S_j}Q_j}
+= R_j+O(e^{-c_2 S_j}).                          \tag{M2}
+\]
+To verify it introduce a common independent complex activity \(u\) for shape \(j\) only, keeping smaller shapes fixed and omitting all larger ones. The derivative of the divided log sum at zero is the average of the exclusion quotients for placements of \(j\), by inserting just one wall. For fixed \(j\), the boundary fraction vanishes and the interior averages converge to \(Q_j\) by locality in \S D.4. The pressure is bounded and holomorphic for \(|u|\le e^{-a S_j}\) with \(a\) large but fixed.
+
+The Taylor remainder for \(u=\eta^{S_j} R_j\) is at most \(C |u|^2 e^{2aS_j}\), taking \(\sup_I\eta<e^{-4a}\). Divide by \(\eta^{S_j}Q_j\) and use \(Q_j\ge e^{-c_a S_j}\). The omitted pressure tail is bounded by \(\sum_{i>j} 2e^{-(a-1)S_i}\) by sequential insertion, since smaller activities are unchanged. The wall growth ratio tends to infinity and \(\inf_I\eta>0\), proving (M2). The exponent \(c_2\) can be taken bigger than 2. The wall tests here always have \(R_j\ge 2^{-n_j}\). For (M1) we may decrease \(A\) to at most \(\log 2\) if needed, since larger values are impossible.
+
+\subsection{Propagating a small value}
+
+Suppose \(g\) has a holomorphic extension on a disk about \(\theta\). For large \(j\) define \(F_j\) by the left side of (M2) on the disk of radius \(\rho_j\) there. Its complex sup norm is at most \(e^{C_3 S_j}\). On the diameter its absolute value is at most 2. On the short left segment in (M1) it is at most \(2e^{-A n_j}\). On the right at the specified point it is at least \(\frac12 e^{-B n_j}\).
+
+For completeness we give the comparison argument that uses only the little-oh in (M1). On the concentric half-radius disk,
+\[
+\log |F_j(\theta+x+iy)|\le \log 2+C_4 S_j |y|/\rho_j .
+\]
+Indeed use the subharmonic maximum principle in each half-disk. On the upper unit half-disk the harmonic majorant for indicator of the semicircle is \(2\arg((1+z)/(1-z))/\pi\), bounded by a constant times the height on the half-radius disk. The lower half follows by reflection. Boundary endpoints can be excluded by vanishing positive multiples of logarithmic barriers. In particular on any disk of fixed radius \(L\) in the rescaled coordinate \(z=(\beta-\theta)/d_j\) the bound is \(o(n_j)\), by (M1).
+
+On the plane slit along \([-2,-1]\), the function
+\[
+h(z)=\log\left|v+\sqrt{v^2-1}\right|,\qquad v=2z+3,
+\]
+where the root is asymptotic to \(v\) at infinity, is positive harmonic, vanishes continuously on the slit and tends to infinity uniformly at infinity. This follows also by taking the root of \(w+w^{-1}=2v\) with \(|w|>1\). On the disk \(|z|<L\) minus the slit use the majorant
+\[
+\log 2-A n_j + (A n_j+o(n_j))\, h(z)/\min_{|\zeta|=L}h(\zeta)
+\]
+for the log modulus in the rescaled coordinate, choosing the last error nonnegative and large enough for the circle. At \(z=1\) first choose \(L\) so \(A(1-h(1)/\min h)>B\), then let \(j\) grow. This contradicts the lower bound. The analytic edge and private-state contributions of \S D.2 cannot remove this obstruction. This proves Proposition~\ref{criterion}. \hfill\(\square\)
+
+\subsection{The scales and the product}\label{product}
+\begin{proof}[Completion of the proof of Theorem~\ref{B}]
+Take \(I=[a,b]\). Use the same approximation program for both factors. In \app{geometry}, every interior dyadic \(\theta\) occurs infinitely often as a target. The corresponding rank \(r=r_j\) has spatial pitch \(L=L_r\). Take \(d_j=L^{-30000}\). The number of answers is \((L^{1000000}/L^{1000})^{24}\), while \(S_j\) is asymptotic to a fixed multiple of \(L^{24000000}\). Consequently \(S_j/n_j=O(L^{24000})\), and the spacing of the ranks gives \(V_{j-1}^2=L^{o(1)}\).
+
+For any fixed \(\theta\in(T,b)\) in this list, both test intervals eventually lie on the cold side. A site in each experiment can sample for \(L^{100000}\) steps of its own rank. Section F.5 gives (M1) with exponents \(1/2\) and \(1/10\). The preceding criterion excludes an analytic germ at each such \(\theta\). Every neighbourhood of every point of \([T,b]\) contains one of them. This argument needs no rate of approach of the program to \(T\).
+
+Section F.3 verifies the erasure hypotheses of \app{gas}. Sections D.5--D.6 therefore give warm uniqueness and mixing for \(B\) and an invariant pure law at every cold point. Put one copy of \(B\) on each parallel slice of the first 25 coordinates, independently of the magnet \(A\) of Proposition~\ref{first}. Add the interactions and leave \(B\) unchanged by the symmetry. There is one site of \(B\) per full lattice site, so the pressure is \(P_A+P_B\). An analytic summand cannot restore an analytic germ.
+
+Finite-volume laws factor even in punctured domains. A test site's distance to the exterior within its slice is at least its full distance to the exterior. Summing the errors gives \eqref{ewm}. At a cold point use the same pure law of \(B\) in every slice. Products with either ordered state are invariant and pure by the finite-resampling argument of \S D.6. Their signs have the original expectations.
+\end{proof}

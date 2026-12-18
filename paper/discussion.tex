@@ -1,0 +1,14 @@
+\section{Open questions}\label{discussion}
+
+\paragraph{The plane.}\label{plane}
+Can the conclusions of Theorem~\ref{A} hold on \(\Z^2\)? There is a particular obstacle to dropping one voting coordinate. A translation-invariant monotone binary update of finite range on a line that preserves both constants sends each increasing step to a translate of itself, by comparison with its shifts and constancy of its tails. The same holds for the decreasing step. Write \(v_+,v_-\) for the two displacements. For an interval longer than twice the range, the length changes by \(v_--v_+\) for a droplet of ones and by \(v_+-v_-\) for a droplet of zeros. One kind therefore stays long forever. Thus a rule of this kind cannot erode finite errors in both constant backgrounds as required in \sect{erosion3}. Other alphabets and more general planar interactions remain possible.
+
+\paragraph{Smoothness.}
+Must the zero-field pressure of a finite rational magnet be \(C^\infty\) at a noncomputable cut of this kind? Theorem~\ref{jets} compares expansions if they exist. It supplies no missing derivative. Theorem~\ref{B} excludes a convergent local power series representing the pressure, which is compatible with smoothness.
+
+\paragraph{Local resources.}
+What alphabet, range and number of interaction terms suffice? One can ask separately how few energy values are necessary and how small a translation cell can carry the computation. Even in three dimensions the construction leaves considerable room between a finite specification and an economical one.
+
+\section*{How this work was done}\label{method}
+\addcontentsline{toc}{section}{How this work was done}
+The construction starts from normalized stochastic tables. Two features can then be studied separately, namely how a history retains its boundary and how much the sum over histories weighs. Integer labels turn the tables into energy terms. A second sum, over edge characters, inserts the closed walls in the pressure example. The finite programs specify individual local operations. The arguments for arbitrary ranks use induction on the scale and probability bounds on families of possible errors. Appendix~\ref{repro} gives the inputs and arithmetic for the two higher-dimensional instruction strings. The cubic lattice construction specifies the local rule directly by the schedules of \app{schedule}.
